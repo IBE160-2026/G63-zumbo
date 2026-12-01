@@ -814,6 +814,8 @@ slik at jeg kan gå gjennom dem mot sjekklisten (SM-4).
 **Og** skriptet kjøres ikke av pytest, og testene virker uten nøkkel (NFR-10)
 **Og** en test sjekker at alle 10 filene finnes, er på høyst 120 ord og har riktig modellnavn (FR-20)
 
+*Endret 1. desember 2026: Irenes beslutning.* Forklaringene er laget med Claude Code via abonnementet, med modellen Claude Opus 5.5 (`claude-opus-5-5`), i stedet for Haiku (`claude-haiku-5-5`) via API-et, fordi Irene ikke vil betale utover abonnementet. Det trengs derfor ingen KI-nøkkel og ingen kall til Anthropics API. `backend/scripts/lag_ki_prompter.py` bygger prompten for hvert utvalg med appens egen kode (`Tjeneste.svar` og `ki.lag_prompt` med `prompts/forklaring.md`) fra de lagrede API-svarene. Claude Code svarer på hver prompt uten å se fasiten. Prompt og svar lagres i én fil per utvalg i `backend/tests/fixtures/ki/testsett/` med modell og dato, og samles i `docs/ki-forklaringer.md`. Testen sjekker at alle 10 filene finnes, at svarene er på høyst 120 ord, at modellnavnet er riktig, og at prompten er den appen lager i dag.
+
 ### Story 7.5: Gå gjennom KI-forklaringene (Irene)
 
 Som Irene

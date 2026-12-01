@@ -1,0 +1,64 @@
+{
+ "nr": 7,
+ "virus": "rsv",
+ "sesong": "2026/2027",
+ "aldersgruppe": "80+",
+ "kilde": "Hentet manuelt fra statistikk.fhi.no 1.12.2026 (Statistikk per sykdomstilfelle, Non-Sentinel). FHI sist oppdatert 26.11.2026.",
+ "hentet": "2026-12-01",
+ "fhi_sist_oppdatert": "2026-11-26",
+ "regneark": "fasit-inn/rsv-80-aar.xlsx",
+ "regel_for_tallene": "RSV 80+ er allerede én rad, «RS-virus (A+B)»",
+ "andel": "Påvisninger delt på testede, ganget med 100, med fire desimaler.",
+ "uker": [
+  {
+   "uke": "2026-w40",
+   "påvisninger": 1,
+   "testede": 671,
+   "andel": 0.149
+  },
+  {
+   "uke": "2026-w41",
+   "påvisninger": 2,
+   "testede": 729,
+   "andel": 0.2743
+  },
+  {
+   "uke": "2026-w42",
+   "påvisninger": 1,
+   "testede": 703,
+   "andel": 0.1422
+  },
+  {
+   "uke": "2026-w43",
+   "påvisninger": 0,
+   "testede": 743,
+   "andel": 0.0
+  },
+  {
+   "uke": "2026-w44",
+   "påvisninger": 0,
+   "testede": 745,
+   "andel": 0.0
+  },
+  {
+   "uke": "2026-w45",
+   "påvisninger": 1,
+   "testede": 823,
+   "andel": 0.1215
+  },
+  {
+   "uke": "2026-w46",
+   "påvisninger": 1,
+   "testede": 815,
+   "andel": 0.1227
+  }
+ ],
+ "sum": {
+  "uker": 7,
+  "påvisninger": 6,
+  "testede": 5229
+ },
+ "forventet_varsel": [
+  "R1"
+ ]
+}

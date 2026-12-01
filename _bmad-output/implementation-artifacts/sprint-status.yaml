@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-20-2026 23:52
-last_updated: 12-01-2026 19:02
+last_updated: 12-01-2026 19:53
 project: fhi-helsedata
 project_key: NOKEY
 tracking_system: file-system
@@ -64,7 +64,7 @@ development_status:
   3-6-begrepsforklaringer-i-appen: done
   3-7-tilgjengelighet-og-mobil: done
   3-8-forside-med-viruskort: done
-  3-9-les-mer-hos-fhi: review
+  3-9-les-mer-hos-fhi: done
   epic-3-retrospective: optional
 
   epic-4: done
@@ -88,8 +88,8 @@ development_status:
 
   epic-7: in-progress
   7-1-velge-de-10-testspørsmålene-og-hente-fasit-irene: done
-  7-2-testsettet-for-tall-og-kildehenvisning: review
-  7-3-testsettet-for-varsel: review
+  7-2-testsettet-for-tall-og-kildehenvisning: done
+  7-3-testsettet-for-varsel: done
   7-4-lagre-ki-forklaringer-for-testsettet: backlog
   7-5-gå-gjennom-ki-forklaringene-irene: backlog
   7-6-endelig-readme-testet-fra-en-ny-klone: backlog

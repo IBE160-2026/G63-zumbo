@@ -38,7 +38,7 @@ from backend.begreper import BEGREPER, TYNT_DATAGRUNNLAG
 from backend.config import Innstillinger
 from backend.domene import (
     ALDERSGRUPPER,
-    FELLES_FHI_LENKER,
+    FHI_LENKER,
     MALER,
     STANDARD_ALDERSGRUPPE,
     VIRUS,
@@ -371,7 +371,7 @@ def lag_app(
                 # Boksen «Les mer hos FHI» (FR-28): de felles lenkene og siden
                 # om viruset i Smittevernhåndboka, rett fra domenemodellen.
                 "fhi_lenker": (
-                    [*FELLES_FHI_LENKER, virus.smittevernhåndbok] if virus else []
+                    [*FHI_LENKER.felles, virus.smittevernhåndbok] if virus else []
                 ),
                 "sesonger": sesonger,
                 "aldersgrupper": alder_valg,

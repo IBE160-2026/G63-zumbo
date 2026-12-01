@@ -84,59 +84,72 @@ TABELLER = MappingProxyType(
 )
 """Tabellene i v1. Kildetekstene er ordrett fra FHIs metadata (addendum, story 1.4)."""
 
-VIRUS = MappingProxyType(
-    {
-        "influensa": Virus(
-            "influensa",
-            "Influensa",
-            724,
-            Lenke(
+
+@dataclass(frozen=True)
+class FhiLenker:
+    """Alle faste lenker til FHI i appen (FR-28)."""
+
+    felles: tuple[Lenke, ...]
+    """Lenkene i boksen «Les mer hos FHI» på alle virussidene."""
+    smittevernhåndbok: Mapping[str, Lenke]
+    """Virusnøkkel → siden om viruset i Smittevernhåndboka."""
+
+
+FHI_LENKER = FhiLenker(
+    felles=(
+        Lenke(
+            "Statusrapporter om luftveisinfeksjoner",
+            "https://www.fhi.no/publ/statusrapporter/luftveisinfeksjoner/",
+            "FHI oppdaterer tallene hver torsdag rundt kl. 13.",
+        ),
+        Lenke(
+            "Sesongrapport 2025–2026",
+            "https://www.fhi.no/publ/2026/"
+            "luftveisinfeksjoner-i-norge-sesongen-2025-2026/",
+        ),
+        Lenke(
+            "Luftveisinfeksjoner (temaside)",
+            "https://www.fhi.no/sm/luftveisinfeksjoner/",
+        ),
+    ),
+    smittevernhåndbok=MappingProxyType(
+        {
+            "influensa": Lenke(
                 "Om influensa (Smittevernhåndboka, for helsepersonell)",
                 "https://www.fhi.no/sm/smittevernhandboka/sykdommer-a-a/influensa/",
             ),
-        ),
-        "rsv": Virus(
-            "rsv",
-            "RSV",
-            729,
-            Lenke(
+            "rsv": Lenke(
                 "Om RS-virusinfeksjon (Smittevernhåndboka, for helsepersonell)",
                 "https://www.fhi.no/sm/smittevernhandboka/sykdommer-a-a/"
                 "rs-virusinfeksjon/",
             ),
+            "sars-cov-2": Lenke(
+                "Om covid-19 (Smittevernhåndboka, for helsepersonell)",
+                "https://www.fhi.no/sm/smittevernhandboka/sykdommer-a-a/covid-19/",
+            ),
+        }
+    ),
+)
+"""Alle lenkene til FHI står her og ingen andre steder (FR-28).
+
+Bare lenkene Irene valgte 1. desember 2026. Utsiktene for 2025–26 er ikke med,
+fordi de gjelder forrige sesong. Appen henter ikke innhold fra sidene."""
+
+VIRUS = MappingProxyType(
+    {
+        "influensa": Virus(
+            "influensa", "Influensa", 724, FHI_LENKER.smittevernhåndbok["influensa"]
         ),
+        "rsv": Virus("rsv", "RSV", 729, FHI_LENKER.smittevernhåndbok["rsv"]),
         "sars-cov-2": Virus(
             "sars-cov-2",
             "SARS-CoV-2",
             731,
-            Lenke(
-                "Om covid-19 (Smittevernhåndboka, for helsepersonell)",
-                "https://www.fhi.no/sm/smittevernhandboka/sykdommer-a-a/covid-19/",
-            ),
+            FHI_LENKER.smittevernhåndbok["sars-cov-2"],
         ),
     }
 )
 """Virus → tabell (FR-2) og siden om viruset i Smittevernhåndboka (FR-28)."""
-
-FELLES_FHI_LENKER = (
-    Lenke(
-        "Statusrapporter om luftveisinfeksjoner",
-        "https://www.fhi.no/publ/statusrapporter/luftveisinfeksjoner/",
-        "FHI oppdaterer tallene hver torsdag rundt kl. 13.",
-    ),
-    Lenke(
-        "Sesongrapport 2025–2026",
-        "https://www.fhi.no/publ/2026/luftveisinfeksjoner-i-norge-sesongen-2025-2026/",
-    ),
-    Lenke(
-        "Luftveisinfeksjoner (temaside)",
-        "https://www.fhi.no/sm/luftveisinfeksjoner/",
-    ),
-)
-"""Lenkene i boksen «Les mer hos FHI» på alle virussidene (FR-28).
-
-Bare lenkene Irene valgte 1. desember 2026. Utsiktene for 2025–26 er ikke med,
-fordi de gjelder forrige sesong."""
 
 ALDERSGRUPPER = MappingProxyType(
     {

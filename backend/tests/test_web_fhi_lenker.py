@@ -145,8 +145,21 @@ def test_hvert_virus_har_nøyaktig_én_lenke_til_smittevernhåndboka() -> None:
 
 
 def test_de_felles_lenkene_i_domenemodellen() -> None:
-    assert [(l.tekst, l.adresse) for l in domene.FELLES_FHI_LENKER] == FELLES
-    assert [l.merknad for l in domene.FELLES_FHI_LENKER] == [TORSDAG, None, None]
+    felles = domene.FHI_LENKER.felles
+    assert [(lenke.tekst, lenke.adresse) for lenke in felles] == FELLES
+    assert [lenke.merknad for lenke in felles] == [TORSDAG, None, None]
+
+
+def test_alle_lenkene_står_i_én_konstant() -> None:
+    """Hvert virus henter lenken sin fra `FHI_LENKER`, og ingen andre steder i
+    domenemodellen har en adresse til fhi.no."""
+    lenker = domene.FHI_LENKER
+    assert set(lenker.smittevernhåndbok) == set(domene.VIRUS)
+    for nøkkel, virus in domene.VIRUS.items():
+        assert virus.smittevernhåndbok is lenker.smittevernhåndbok[nøkkel]
+    kilde = Path(domene.__file__).read_text(encoding="utf-8")
+    antall = len(lenker.felles) + len(lenker.smittevernhåndbok)
+    assert kilde.count("https://www.fhi.no/") == antall
 
 
 def test_ukjent_virus_viser_ikke_boksen(klient: TestClient) -> None:

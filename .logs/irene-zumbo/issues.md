@@ -88,3 +88,8 @@
 - [x] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — story 3.9 står fortsatt som `review` i sprint-status, selv om #84 er merget (løst 2026-12-01)
 - [ ] 2026-12-01 [skjermbilder-utvikling](955-2026-12-01-19-54-03-skjermbilder-utvikling.md) — `epic-3` står som `in-progress` selv om alle stories i epic 3 er done
 - [ ] 2026-12-01 [skjermbilder-utvikling](955-2026-12-01-19-54-03-skjermbilder-utvikling.md) — Chromium-nedlasting utenfor repoet i `~/Library/Caches/ms-playwright/` (fra før regelen om å holde alt i arbeidsmappen)
+- [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — bekrefte fasitforslagene i brukertestmanuset (#76) før testen, særlig «rundt 1 % i mai» (uke 19 er 1,0 %)
+- [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — bestemme om AD-3 beholdes (lukk #79) eller endres (se docs/pr-oversikt.md i #90)
+- [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — mobil ved 200 % tekst: ord deles midt i, forsiden ruller vannrett, aldersgruppevalget kuttes (#91)
+- [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — tabellen på mobil viser ikke at kolonnen «Andel positive» finnes til høyre (#91)
+- [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — ingen lagret API-svar for influensa 2026/2027, så kortet på forsiden kan ikke vises med lagrede data i skjermbildeskriptet

@@ -356,6 +356,36 @@ tbody tr.markert td {
   cursor: wait;
 }
 
+/* --- Les mer hos FHI (FR-28) ---
+   Hvit bakgrunn og en strek i hovedfargen til venstre. Lenkene har
+   hovedfargen og er understreket, og «(fhi.no)» står som tekst, så det er
+   tydelig at de går til FHI uten å bruke bare farge. Ingen nye farger, så
+   kontrasten er dekket av testene i test_stil.py. */
+.fhi-lenker {
+  background: var(--bakgrunn);
+  border-left: 4px solid var(--hovedfarge);
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+}
+
+.fhi-lenker ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.fhi-lenker li {
+  margin-bottom: 0.5rem;
+}
+
+.fhi-lenker .lenkedomene {
+  font-size: 0.9rem;
+}
+
+.fhi-lenker .lenkemerknad {
+  display: block;
+  font-size: 0.9rem;
+}
+
 /* --- Begrepsforklaringer --- */
 
 .begreper details {

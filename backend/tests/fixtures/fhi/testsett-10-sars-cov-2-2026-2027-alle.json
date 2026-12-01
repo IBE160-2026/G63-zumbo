@@ -1,0 +1,142 @@
+{
+ "hentet": "2026-12-01T13:24:16Z",
+ "svar": {
+  "class": "dataset",
+  "version": "2.0",
+  "href": null,
+  "label": "RESPIaggr SARS-CoV-2 antall og andel",
+  "updated": "2026-11-26T11:36:28.421886+00:00",
+  "source": null,
+  "id": [
+   "aldersgruppe",
+   "dateusedforstatistics",
+   "surveillancetype",
+   "MEASURE_TYPE"
+  ],
+  "size": [
+   1,
+   7,
+   1,
+   3
+  ],
+  "role": {
+   "time": null,
+   "geo": [],
+   "metric": [
+    "MEASURE_TYPE"
+   ]
+  },
+  "dimension": {
+   "aldersgruppe": {
+    "label": "Aldersgruppe",
+    "category": {
+     "index": [
+      "Alle"
+     ],
+     "label": {
+      "Alle": "Alle aldersgr."
+     }
+    }
+   },
+   "dateusedforstatistics": {
+    "label": "År og uke",
+    "category": {
+     "index": [
+      "2026-w40",
+      "2026-w41",
+      "2026-w42",
+      "2026-w43",
+      "2026-w44",
+      "2026-w45",
+      "2026-w46"
+     ],
+     "label": {
+      "2026-w40": "2026-w40",
+      "2026-w41": "2026-w41",
+      "2026-w42": "2026-w42",
+      "2026-w43": "2026-w43",
+      "2026-w44": "2026-w44",
+      "2026-w45": "2026-w45",
+      "2026-w46": "2026-w46"
+     }
+    }
+   },
+   "surveillancetype": {
+    "label": "Overvåkingstype",
+    "category": {
+     "index": [
+      "NONSTL"
+     ],
+     "label": {
+      "NONSTL": "Non-Sentinel"
+     }
+    }
+   },
+   "MEASURE_TYPE": {
+    "label": "Måltall",
+    "category": {
+     "index": [
+      "Detections",
+      "Tests",
+      "pos_rate"
+     ],
+     "label": {
+      "Detections": "Påvisninger",
+      "Tests": "Testede",
+      "pos_rate": "Andel (%)"
+     },
+     "unit": {
+      "Detections": {
+       "decimals": 0,
+       "label": "Antall",
+       "symbol": null,
+       "position": null
+      },
+      "Tests": {
+       "decimals": 0,
+       "label": "Antall",
+       "symbol": null,
+       "position": null
+      },
+      "pos_rate": {
+       "decimals": 2,
+       "label": "Prosent",
+       "symbol": "%",
+       "position": "End"
+      }
+     }
+    }
+   }
+  },
+  "value": [
+   128,
+   5586,
+   2.291443,
+   153,
+   5680,
+   2.693662,
+   167,
+   5841,
+   2.859099,
+   232,
+   6012,
+   3.858949,
+   260,
+   6196,
+   4.196256,
+   303,
+   6297,
+   4.811815,
+   400,
+   5957,
+   6.714789
+  ],
+  "status": "",
+  "extension": {
+   "flags": {
+    "index": [],
+    "label": {}
+   }
+  }
+ }
+}

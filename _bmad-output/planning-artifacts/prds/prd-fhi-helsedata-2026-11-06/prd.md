@@ -59,7 +59,7 @@ Disse begrepene brukes likt i hele PRD-en og i stories og kode.
 - **Virus** — Influensa, RSV eller SARS-CoV-2. Hvert virus har én FHI-tabell (se kapittel 4).
 - **Sesong** — Uke 40 ett år til og med uke 20 året etter, skrevet som «2025/2026». For sesongen som pågår, slutter perioden ved siste publiserte uke.
 - **Uke** — ISO-uke, slik FHI bruker den (for eksempel `2025-w50`).
-- **Test** — Én PCR-analyse for viruset, telt i uka prøven ble tatt (prøvedato) (FHIs måltall «Testede»). Tallene teller analyser, ikke personer, og samme person kan telles flere ganger. Kilde: FHIs statusrapport for luftveisinfeksjoner, metodebeskrivelsen. *Endret 24. november 2026: Irenes kontroll mot FHIs metodebeskrivelse.*
+- **Test** — Én person testet for viruset i løpet av en uke (FHIs måltall «Testede»). Samme person telles bare én gang per uke. Kilde: FHIs statistikkbank, «Om dataene». Statusrapportens tabell 2 teller PCR-analyser og har høyere tall. *Endret 1. desember 2026: Irenes kontroll av tallene mot statistikkbanken og statusrapporten. Erstatter kilden fra 24. november (#59).*
 - **Positiv prøve** — En påvisning av viruset (FHIs måltall «Påvisninger»).
 - **Andel positive** — Positive prøver delt på tester, ganget med 100, for én uke.
 - **Aldersgruppe** — Alle, 0–4, 5–14, 15–29, 30–64, 65–79 eller 80+ år.
@@ -437,6 +437,18 @@ En testperson sa 25. november 2026, ordrett: «at appen mangler overganger som e
 - Gamle adresser med valg sendes videre til resultatsiden, så ingen lenker blir ødelagt.
 - Alt virker med tastatur og på mobil, med de samme fargene og skriftene som resten av appen (NFR-4, NFR-5, NFR-11).
 
+#### FR-28: Les mer hos FHI
+
+*Endret 1. desember 2026: Irenes beslutning.*
+
+Hver virusside viser en boks «Les mer hos FHI» med faste lenker til FHI.
+
+- Alle tre virussidene har de samme tre lenkene: «Statusrapporter om luftveisinfeksjoner» (https://www.fhi.no/publ/statusrapporter/luftveisinfeksjoner/) med teksten «FHI oppdaterer tallene hver torsdag rundt kl. 13.», «Sesongrapport 2025–2026» (https://www.fhi.no/publ/2026/luftveisinfeksjoner-i-norge-sesongen-2025-2026/) og «Luftveisinfeksjoner (temaside)» (https://www.fhi.no/sm/luftveisinfeksjoner/).
+- I tillegg har hver side én lenke til Smittevernhåndboka, og den gjelder alltid viruset på siden: «Om influensa (Smittevernhåndboka, for helsepersonell)» (https://www.fhi.no/sm/smittevernhandboka/sykdommer-a-a/influensa/), «Om RS-virusinfeksjon (Smittevernhåndboka, for helsepersonell)» (https://www.fhi.no/sm/smittevernhandboka/sykdommer-a-a/rs-virusinfeksjon/) eller «Om covid-19 (Smittevernhåndboka, for helsepersonell)» (https://www.fhi.no/sm/smittevernhandboka/sykdommer-a-a/covid-19/).
+- Lenkene viser tydelig at de går til FHI, med de samme fargene som resten av appen og kontrast etter NFR-4.
+- Appen henter ikke innhold fra disse sidene og tolker dem ikke. Boksen gir ingen nye nettkall.
+- Utsiktene for sesongen 2025–26 er ikke med, fordi de gjelder forrige sesong.
+
 ## 7. Ikke-funksjonelle krav
 
 #### NFR-1: Virker uten KI-nøkkel
@@ -516,6 +528,7 @@ Hentet fra `docs/sjekkliste.md` og bekreftet av gruppen 20. november 2026. Hoved
 - Knappen «Hent nyeste tall nå» (FR-25, lagt til 20. november 2026).
 - Teksten «Hvorfor ikke bare spørre en chatbot?» (FR-26, lagt til 24. november 2026, på forsiden fra 25. november 2026).
 - Forside med viruskort og egen resultatside (FR-27, lagt til 25. november 2026).
+- Boksen «Les mer hos FHI» med faste lenker (FR-28, endret 1. desember 2026: Irenes beslutning).
 
 **Strekkmål**
 - Mal 2, sammenligning av sesonger (FR-23, FR-24).
@@ -533,7 +546,7 @@ Hentet fra `docs/sjekkliste.md` og bekreftet av gruppen 20. november 2026. Hoved
 
 **Hovedkriterier**
 
-- **SM-1: Korrekte tall.** Et fast testsett med 10 malspørsmål fordelt på influensa, RSV og SARS-CoV-2, med fasit hentet manuelt fra FHI. Mål: 10 av 10 gir samme tall som fasiten. Automatiske tester mot lagrede API-svar. Validerer FR-2, FR-3, FR-4, FR-6.
+- **SM-1: Korrekte tall.** Et fast testsett med 10 malspørsmål fordelt på influensa, RSV og SARS-CoV-2, med fasit hentet manuelt fra FHI. Mål: 10 av 10 gir samme tall som fasiten. Automatiske tester mot lagrede API-svar. For utvalg i sesongen som pågår, er kravet at fasiten og API-svaret er fra samme FHI-oppdatering (samme «sist oppdatert»), ikke at de er hentet samme dag. Testen sjekker at API-svaret er hentet før neste oppdatering torsdag kl. 13. *Endret 1. desember 2026: Irenes beslutning.* Validerer FR-2, FR-3, FR-4, FR-6.
 - **SM-2: Kildehenvisning.** Mål: 100 % av svarene i testsettet har korrekt kildehenvisning. Automatiske tester. Validerer FR-12.
 - **SM-3: Riktig varsel.** Testsettet har utvalg som kan velges i appen, både der varselet skal vises og der det ikke skal vises. Eksempler på utvalg som kan gi varsel er smale aldersgrupper tidlig i sesongen som pågår (R1, for eksempel RSV 80+ år i 2026/2027) og sesongen 2024/2025, som alltid gir varsel etter R5. De konkrete tilfellene bekreftes når testsettet lages fra ekte tall. R2 og R3 slår ikke inn i ekte data per 20.11.2026 (se kapittel 6.5), så de testes bare med konstruerte data. Grensetilfellene for hver regel (19/20 positive, 20 %/25 % uker med færre enn 30 tester, 20 %/30 % manglende uker, 2/3 uker) testes med konstruerte testdata i `tests/fixtures/`. Mål: riktig varsel med riktig begrunnelse i alle tilfeller. Automatiske tester. Validerer FR-14–FR-19.
 - **SM-4: Forklaringens kvalitet.** KI-forklaringene i testsettet vurderes mot sjekklisten i FR-21. Mål: alle består. Manuell gjennomgang av lagrede forklaringer. Validerer FR-20, FR-21.

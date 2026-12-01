@@ -80,3 +80,5 @@
 - [ ] 2026-12-01 [les-mer-hos-fhi](958-2026-12-01-11-52-11-les-mer-hos-fhi.md) — to torsdagstekster på resultatsiden («publiserer … hver torsdag» og «oppdaterer … rundt kl. 13»); Irene avgjør om én skal bort
 - [ ] 2026-12-01 [les-mer-hos-fhi](958-2026-12-01-11-52-11-les-mer-hos-fhi.md) — «Sesongrapport 2025–2026» vises for alle sesonger og må byttes når neste sesongrapport kommer
 - [ ] 2026-12-01 [les-mer-hos-fhi](958-2026-12-01-11-52-11-les-mer-hos-fhi.md) — boksen «Les mer hos FHI» er ikke sjekket for hånd på mobil (360 piksler)
+- [ ] 2026-12-01 [tester-er-personer-per-uke](957-2026-12-01-12-30-00-tester-er-personer-per-uke.md) — Irene: se gjennom PR #85 (ikke merget)
+- [ ] 2026-12-01 [tester-er-personer-per-uke](957-2026-12-01-12-30-00-tester-er-personer-per-uke.md) — Irene: egen promptregel mot å summere testede over uker som «antall personer»?

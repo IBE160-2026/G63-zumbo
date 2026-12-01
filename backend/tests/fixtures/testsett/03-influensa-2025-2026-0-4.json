@@ -1,0 +1,218 @@
+{
+ "nr": 3,
+ "virus": "influensa",
+ "sesong": "2025/2026",
+ "aldersgruppe": "0-4",
+ "kilde": "Hentet manuelt fra statistikk.fhi.no 1.12.2026 (Statistikk per sykdomstilfelle, Non-Sentinel). FHI sist oppdatert 26.11.2026.",
+ "hentet": "2026-12-01",
+ "fhi_sist_oppdatert": "2026-11-26",
+ "regneark": "fasit-inn/influensa-0-4-aar.xlsx",
+ "regel_for_tallene": "Influensa = A + B",
+ "andel": "Påvisninger delt på testede, ganget med 100, med fire desimaler.",
+ "uker": [
+  {
+   "uke": "2025-w40",
+   "påvisninger": 3,
+   "testede": 464,
+   "andel": 0.6466
+  },
+  {
+   "uke": "2025-w41",
+   "påvisninger": 8,
+   "testede": 502,
+   "andel": 1.5936
+  },
+  {
+   "uke": "2025-w42",
+   "påvisninger": 9,
+   "testede": 476,
+   "andel": 1.8908
+  },
+  {
+   "uke": "2025-w43",
+   "påvisninger": 7,
+   "testede": 470,
+   "andel": 1.4894
+  },
+  {
+   "uke": "2025-w44",
+   "påvisninger": 29,
+   "testede": 544,
+   "andel": 5.3309
+  },
+  {
+   "uke": "2025-w45",
+   "påvisninger": 25,
+   "testede": 599,
+   "andel": 4.1736
+  },
+  {
+   "uke": "2025-w46",
+   "påvisninger": 59,
+   "testede": 558,
+   "andel": 10.5735
+  },
+  {
+   "uke": "2025-w47",
+   "påvisninger": 81,
+   "testede": 558,
+   "andel": 14.5161
+  },
+  {
+   "uke": "2025-w48",
+   "påvisninger": 109,
+   "testede": 593,
+   "andel": 18.3811
+  },
+  {
+   "uke": "2025-w49",
+   "påvisninger": 228,
+   "testede": 751,
+   "andel": 30.3595
+  },
+  {
+   "uke": "2025-w50",
+   "påvisninger": 342,
+   "testede": 920,
+   "andel": 37.1739
+  },
+  {
+   "uke": "2025-w51",
+   "påvisninger": 335,
+   "testede": 884,
+   "andel": 37.8959
+  },
+  {
+   "uke": "2025-w52",
+   "påvisninger": 144,
+   "testede": 467,
+   "andel": 30.8351
+  },
+  {
+   "uke": "2026-w01",
+   "påvisninger": 114,
+   "testede": 491,
+   "andel": 23.2179
+  },
+  {
+   "uke": "2026-w02",
+   "påvisninger": 85,
+   "testede": 477,
+   "andel": 17.8197
+  },
+  {
+   "uke": "2026-w03",
+   "påvisninger": 120,
+   "testede": 612,
+   "andel": 19.6078
+  },
+  {
+   "uke": "2026-w04",
+   "påvisninger": 119,
+   "testede": 804,
+   "andel": 14.801
+  },
+  {
+   "uke": "2026-w05",
+   "påvisninger": 142,
+   "testede": 852,
+   "andel": 16.6667
+  },
+  {
+   "uke": "2026-w06",
+   "påvisninger": 119,
+   "testede": 871,
+   "andel": 13.6625
+  },
+  {
+   "uke": "2026-w07",
+   "påvisninger": 112,
+   "testede": 892,
+   "andel": 12.5561
+  },
+  {
+   "uke": "2026-w08",
+   "påvisninger": 95,
+   "testede": 924,
+   "andel": 10.2814
+  },
+  {
+   "uke": "2026-w09",
+   "påvisninger": 95,
+   "testede": 816,
+   "andel": 11.6422
+  },
+  {
+   "uke": "2026-w10",
+   "påvisninger": 53,
+   "testede": 838,
+   "andel": 6.3246
+  },
+  {
+   "uke": "2026-w11",
+   "påvisninger": 39,
+   "testede": 786,
+   "andel": 4.9618
+  },
+  {
+   "uke": "2026-w12",
+   "påvisninger": 33,
+   "testede": 729,
+   "andel": 4.5267
+  },
+  {
+   "uke": "2026-w13",
+   "påvisninger": 9,
+   "testede": 683,
+   "andel": 1.3177
+  },
+  {
+   "uke": "2026-w14",
+   "påvisninger": 6,
+   "testede": 388,
+   "andel": 1.5464
+  },
+  {
+   "uke": "2026-w15",
+   "påvisninger": 5,
+   "testede": 425,
+   "andel": 1.1765
+  },
+  {
+   "uke": "2026-w16",
+   "påvisninger": 8,
+   "testede": 431,
+   "andel": 1.8561
+  },
+  {
+   "uke": "2026-w17",
+   "påvisninger": 3,
+   "testede": 411,
+   "andel": 0.7299
+  },
+  {
+   "uke": "2026-w18",
+   "påvisninger": 2,
+   "testede": 403,
+   "andel": 0.4963
+  },
+  {
+   "uke": "2026-w19",
+   "påvisninger": 3,
+   "testede": 386,
+   "andel": 0.7772
+  },
+  {
+   "uke": "2026-w20",
+   "påvisninger": 3,
+   "testede": 335,
+   "andel": 0.8955
+  }
+ ],
+ "sum": {
+  "uker": 33,
+  "påvisninger": 2544,
+  "testede": 20340
+ },
+ "forventet_varsel": []
+}

@@ -18,6 +18,18 @@ Hver fil har samme format som cachen (AD-4):
 | `731-dimensjoner.json` | `GET https://statistikk-data.fhi.no/api/open/v1/msis/Table/731/dimension` | 25.11.2026 |
 | `731-sars-cov-2-2025-2026-alle-nonstl.json` | `POST https://statistikk-data.fhi.no/api/open/v1/msis/Table/731/data`, se kroppen under | 25.11.2026 |
 
+## Testsettet (story 7.2)
+
+`testsett-NN-<virus>-<sesong>-<alder>.json` er API-svarene for de 10 utvalgene i
+testsettet, og `testsett-<tabell>-dimensjoner.json` er dimensjonslistene. Alle
+er hentet 1.12.2026 med `scripts/hent_testsett.py`, som går gjennom `fhi.py`
+(AD-3). Hentetidspunktet står i `hentet` i hver fil. Skriptet stoppet uten å
+lagre hvis siste uke i API-et ikke var `2026-w46`, siste uke i fasiten. Alle
+svarene har `updated` 26.11.2026, samme FHI-oppdatering som fasiten i
+`../testsett/`. Forespørselen er den samme som appen sender (se under), med
+ukene i sesongen frem til `2026-w46`. Hent dem ikke på nytt: etter torsdag
+3.12.2026 kl. 13 er de fra en annen oppdatering enn fasiten.
+
 Kroppen i `POST`-forespørselen, sendt med `Content-Type: application/json`.
 Alle dimensjoner må være med. `…` står for resten av ukene: i den ekte
 forespørselen er `values` alle de 33 ukene fra `2025-w40` til `2026-w20`, i

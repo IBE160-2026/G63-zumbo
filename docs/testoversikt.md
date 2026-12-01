@@ -2,7 +2,7 @@
 
 *Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker. Oppdatert igjen samme dag: «Les mer hos FHI» (story 3.9) og testsettet mot fasiten (story 7.2 og 7.3).*
 
-Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 552 testfunksjoner i 31 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
+Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 553 testfunksjoner i 31 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
 
 **Merking:**
 
@@ -644,8 +644,9 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 - ⚠️ `test_neste_oppdatering_etter_26_november_er_3_desember_kl_13`: Hjelpefunksjonen `_neste_oppdatering` i testfila finner torsdagen etter. Den tester ikke appen.
 - ◦ `test_sesongen_som_pågår_er_hentet_før_neste_oppdatering`: For utvalg 6, 7 og 10 er API-svaret hentet etter FHIs oppdatering og før torsdag 3.12.2026 kl. 13.
 - ◦ `test_tre_utvalg_er_fra_sesongen_som_pågår`: Utvalg 6, 7 og 10 er fra sesongen som pågår.
-- `test_tallene_på_siden_er_like_fasiten`: Tester, positive prøver og andel i tabellen på siden er like fasiten for hver uke (SM-1).
+- `test_tallene_på_siden_er_like_fasiten`: Tester, positive prøver og andel i tabellen på siden er like fasiten for hver uke (SM-1). Andelen regnes fra fasitens påvisninger og testede.
 - `test_tjenesten_gir_samme_tall_som_fasiten`: Dataserien fra `tjeneste` har de samme ukene og tallene som fasiten.
+- `test_appen_ber_fhi_om_utvalget_i_fasiten`: Appen ber FHI om aldersgruppen, filtrene og ukene i fasiten, så et galt utvalg ikke kan gi riktige tall.
 - `test_kildehenvisningen_er_riktig`: Kildehenvisningen på siden har riktig tabell og hentetidspunkt (SM-2).
 - ◦ `test_fasiten_har_varselet_fra_bestillingen`: Fasiten har R5 for utvalg 1, 4 og 8, R1 for utvalg 7 og ingen varsel for de andre.
 - `test_reglene_gir_forventet_varsel_og_regel`: R1–R5 gir forventet varsel og regel for hvert utvalg (SM-3).
@@ -694,4 +695,4 @@ Disse testene sjekker testoppsettet i `pyproject.toml` (sperren mot nett), ikke 
 
 - ⚠️ **3 tester** kan ikke feile på grunn av appen: `test_setningstellingen`, `test_kontrastberegningen` og `test_neste_oppdatering_etter_26_november_er_3_desember_kl_13`. Alle tester en hjelpefunksjon i selve testfila. De er likevel nyttige, fordi andre tester bruker hjelpefunksjonene.
 - ◦ **37 tester** kan nesten ikke feile. De sjekker fixturene, README, testsettets fasit og lagrede API-svar, `.env.example`, testoppsettet eller en fast verdi (for eksempel at tidsgrensen er 10 sekunder).
-- Resten, 512 tester, kjører koden i appen.
+- Resten, 513 tester, kjører koden i appen.

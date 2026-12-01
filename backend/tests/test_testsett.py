@@ -111,9 +111,12 @@ def _sti(nr: int) -> str:
     return f"/resultat?{urlencode(parametre)}"
 
 
-def _andel(verdi: float) -> str:
-    """Fasitens andel med én desimal, avrundet halvt opp, slik siden skriver den."""
-    avrundet = Decimal(str(verdi)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+def _andel(påvisninger: int, testede: int) -> str:
+    """Andelen regnet ut fra fasitens påvisninger og testede, med én desimal,
+    avrundet halvt opp, slik siden skriver den. Regnes fra tallene og ikke fra
+    fasitens `andel`, som allerede er avrundet til fire desimaler."""
+    eksakt = Decimal(påvisninger * 100) / Decimal(testede)
+    avrundet = eksakt.quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
     return f"{avrundet}".replace(".", ",") + f"{NB}%"
 
 
@@ -247,7 +250,7 @@ def test_tallene_på_siden_er_like_fasiten(
         assert rad[1:] == [
             _tall(uke["testede"]),
             _tall(uke["påvisninger"]),
-            _andel(uke["andel"]),
+            _andel(uke["påvisninger"], uke["testede"]),
         ], uke["uke"]
 
 
@@ -267,6 +270,39 @@ def test_tjenesten_gir_samme_tall_som_fasiten(
     assert appen == [
         (u["uke"], u["påvisninger"], u["testede"]) for u in FASIT[nr]["uker"]
     ]
+
+
+ALDERSKODE = {"alle": "Alle", "0-4": "0-4 år", "80+": "80+ år"}
+"""FHIs kode for aldersgruppene i testsettet, skrevet ut her."""
+
+FASTE_FILTRE = {
+    724: {"influenzatypeandsubtype": ["A+B"], "surveillancetype": ["NONSTL"]},
+    729: {"rsvtype": ["A+B"], "surveillancetype": ["NONSTL"]},
+    731: {"surveillancetype": ["NONSTL"]},
+}
+"""Totalen for virustypen og vanlig klinisk praksis (fixtures/fhi/README.md)."""
+
+
+@pytest.mark.parametrize("nr", NUMRE)
+def test_appen_ber_fhi_om_utvalget_i_fasiten(
+    nr: int, tmp_path: Path, fhi_mock: respx.MockRouter
+) -> None:
+    """Mocken svarer på alle kall, så testen sjekker at appen ba om riktig
+    aldersgruppe, filtre og uker. Ellers kunne et galt utvalg gi riktige tall."""
+    _klient(nr, tmp_path, fhi_mock)
+    tjeneste = Tjeneste(Innstillinger(None, "modell", tmp_path))
+    tjeneste.svar(_utvalg(nr), _tid(_api(nr)["hentet"]))
+    (kall,) = [k for k in fhi_mock.calls if k.request.method == "POST"]
+    filtre = {
+        d["code"]: d["values"] for d in json.loads(kall.request.content)["dimensions"]
+    }
+    fasit = FASIT[nr]
+    assert filtre == {
+        "dateusedforstatistics": [u["uke"] for u in fasit["uker"]],
+        "aldersgruppe": [ALDERSKODE[fasit["aldersgruppe"]]],
+        **FASTE_FILTRE[_utvalg(nr).tabell],
+        "MEASURE_TYPE": ["Detections", "Tests", "pos_rate"],
+    }
 
 
 # --- Kildehenvisningen (7.2, SM-2) ---

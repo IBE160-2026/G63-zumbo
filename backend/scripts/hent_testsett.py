@@ -5,9 +5,10 @@ Kjøres én gang for hånd, aldri fra testene:
     uv run python scripts/hent_testsett.py 6 7 10
     uv run python scripts/hent_testsett.py 1 2 3 4 5 8 9
 
-Kjør fra `backend/`. Uten tall hentes alle 10. Skriptet henter først
-dimensjonslisten for tabellen og stopper uten å lagre noe hvis siste uke i
-API-et ikke er `SISTE_UKE`, den siste uka i Irenes fasit. Hvert svar lagres i
+Kjør fra `backend/`. Uten tall hentes alle 10. For hver tabell henter skriptet
+først dimensjonslisten og stopper hvis siste uke i API-et ikke er `SISTE_UKE`,
+den siste uka i Irenes fasit. Da lagres ingenting mer, men filer for tabeller
+som alt er hentet i samme kjøring, blir liggende. Hvert svar lagres i
 `tests/fixtures/fhi/` med hentetidspunktet, i samme format som cachen (AD-4).
 Kallene går gjennom `fhi.py` (AD-3).
 """

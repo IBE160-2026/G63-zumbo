@@ -23,8 +23,11 @@ Hver fil har samme format som cachen (AD-4):
 `testsett-NN-<virus>-<sesong>-<alder>.json` er API-svarene for de 10 utvalgene i
 testsettet, og `testsett-<tabell>-dimensjoner.json` er dimensjonslistene. Alle
 er hentet 1.12.2026 med `scripts/hent_testsett.py`, som går gjennom `fhi.py`
-(AD-3). Hentetidspunktet står i `hentet` i hver fil. Skriptet stoppet uten å
-lagre hvis siste uke i API-et ikke var `2026-w46`, siste uke i fasiten. Alle
+(AD-3). Hentetidspunktet står i `hentet` i hver fil. Skriptet stopper uten å
+lagre mer hvis siste uke i API-et ikke er `2026-w46`, siste uke i fasiten.
+Utvalg 6, 7 og 10 ble hentet først (13:24:15–16Z). Dimensjonslistene for 729
+og 731 ble hentet på nytt i den andre kjøringen (13:24:19Z), også med siste
+uke `2026-w46`. Alle
 svarene har `updated` 26.11.2026, samme FHI-oppdatering som fasiten i
 `../testsett/`. Forespørselen er den samme som appen sender (se under), med
 ukene i sesongen frem til `2026-w46`. Hent dem ikke på nytt: etter torsdag

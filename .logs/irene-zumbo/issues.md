@@ -82,7 +82,9 @@
 - [ ] 2026-12-01 [les-mer-hos-fhi](958-2026-12-01-11-52-11-les-mer-hos-fhi.md) — boksen «Les mer hos FHI» er ikke sjekket for hånd på mobil (360 piksler)
 - [x] 2026-12-01 [tester-er-personer-per-uke](957-2026-12-01-12-30-00-tester-er-personer-per-uke.md) — Irene: se gjennom PR #85 (ikke merget) (løst 2026-12-01)
 - [x] 2026-12-01 [tester-er-personer-per-uke](957-2026-12-01-12-30-00-tester-er-personer-per-uke.md) — Irene: egen promptregel mot å summere testede over uker som «antall personer»? (løst 2026-12-01)
-- [ ] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — Irene: se gjennom PR #87 (ikke merget)
+- [x] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — Irene: se gjennom PR #87 (ikke merget) (løst 2026-12-01)
 - [ ] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — API-svarene i testsettet må ikke hentes på nytt etter torsdag 3.12.2026 kl. 13
 - [ ] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — `hent_testsett.py` og `lag_fasit.py` har ingen egne tester
-- [ ] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — story 3.9 står fortsatt som `review` i sprint-status, selv om #84 er merget
+- [x] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — story 3.9 står fortsatt som `review` i sprint-status, selv om #84 er merget (løst 2026-12-01)
+- [ ] 2026-12-01 [skjermbilder-utvikling](955-2026-12-01-19-54-03-skjermbilder-utvikling.md) — `epic-3` står som `in-progress` selv om alle stories i epic 3 er done
+- [ ] 2026-12-01 [skjermbilder-utvikling](955-2026-12-01-19-54-03-skjermbilder-utvikling.md) — Chromium-nedlasting utenfor repoet i `~/Library/Caches/ms-playwright/` (fra før regelen om å holde alt i arbeidsmappen)

@@ -2,7 +2,7 @@
 
 *Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`).*
 
-Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 529 testfunksjoner i 29 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
+Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 530 testfunksjoner i 29 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
 
 **Merking:**
 
@@ -23,7 +23,8 @@ Ingen tester er uten `assert` eller `pytest.raises`.
 - `test_nøklene_er_unike_og_gyldige_som_html_id`: Nøklene er unike og kan brukes som `id` i HTML.
 - `test_varselets_begrep_finnes`: Begrepet «For tynt datagrunnlag» finnes.
 - `test_overvåkingstype_nevner_klinisk_praksis_og_fyrtårnsystemet`: Forklaringen av overvåkingstype nevner vanlig klinisk praksis og fyrtårnsystemet.
-- `test_test_og_positiv_prøve_sier_at_samme_person_kan_telles_flere_ganger`: Forklaringen av test sier at samme person kan telles flere ganger.
+- `test_test_og_positiv_prøve_sier_at_en_person_telles_én_gang_per_uke`: Forklaringen av test sier at tester er personer, og at en person telles én gang per uke.
+- `test_andel_positive_regner_av_de_testede`: Forklaringen av andel positive regner av de testede, ikke av prøvene.
 - `test_begreper_importerer_bare_standardbiblioteket`: `begreper.py` importerer bare fra Pythons standardbibliotek.
 
 ## config (`backend/config.py`)

@@ -70,10 +70,22 @@ def test_overvåkingstype_nevner_klinisk_praksis_og_fyrtårnsystemet() -> None:
     assert "Fyrtårnsystemet" in tekst
 
 
-def test_test_og_positiv_prøve_sier_at_samme_person_kan_telles_flere_ganger() -> None:
-    """Tallene teller analyser, ikke personer (PRD kapittel 3, «Test»)."""
+def test_test_og_positiv_prøve_sier_at_en_person_telles_én_gang_per_uke() -> None:
+    """Tester er personer testet per uke (PRD kapittel 3, «Test»).
+
+    Endret 1. desember 2026: Irenes kontroll mot FHIs statistikkbank.
+    """
     tekst = next(b.tekst for b in BEGREPER if b.navn == "Test og positiv prøve")
-    assert "telles da flere ganger" in tekst
+    assert tekst.startswith("Tester er antall personer som ble testet")
+    assert "bare én gang per uke" in tekst
+    assert "prøver som et laboratorium" not in tekst
+
+
+def test_andel_positive_regner_av_de_testede() -> None:
+    tekst = next(b.tekst for b in BEGREPER if b.navn == "Andel positive")
+    assert "prosent av de testede som hadde en positiv prøve" in tekst
+    assert "1 000 personer testet" in tekst
+    assert "prøvene som var positive" not in tekst
 
 
 # --- Ren kjerne (AD-1) ---

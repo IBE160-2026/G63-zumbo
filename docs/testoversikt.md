@@ -1,8 +1,8 @@
 # Testoversikt
 
-*Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive».*
+*Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker.*
 
-Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 530 testfunksjoner i 29 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
+Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 531 testfunksjoner i 29 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
 
 **Merking:**
 
@@ -334,6 +334,7 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 - `test_prompten_kan_fylles_ut_med_format`: Prompten kan fylles ut med `format` uten krøllparenteser igjen.
 - ◦ `test_prompten_ber_om_norsk_og_høyst_120_ord`: Promptteksten ber om norsk og høyst 120 ord.
 - ◦ `test_prompten_ber_ki_en_ikke_nevne_hentetidspunktet`: Promptteksten ber KI-en ikke nevne hentetidspunktet.
+- ◦ `test_prompten_forbyr_å_summere_testede_over_flere_uker`: Promptteksten forbyr å legge sammen testede over flere uker, rett etter linjen om tester.
 
 ## formatering (`backend/formatering.py`)
 

@@ -76,9 +76,13 @@
 - [ ] 2026-11-26 [kommentarsjekk-tidslinje-testoversikt](960-2026-11-26-00-36-04-kommentarsjekk-tidslinje-testoversikt.md) — Irene: se gjennom PR #82 og #83 (ikke merget)
 - [x] 2026-11-26 [kommentarsjekk-tidslinje-testoversikt](960-2026-11-26-00-36-04-kommentarsjekk-tidslinje-testoversikt.md) — fasitskjemaet har ikke egne kolonner for sesong og aldersgruppe; Irene avgjør om de trengs (løst 2026-11-28: kolonnene lagt til i PR #82)
 - [ ] 2026-11-26 [kommentarsjekk-tidslinje-testoversikt](960-2026-11-26-00-36-04-kommentarsjekk-tidslinje-testoversikt.md) — testene merket ⚠️ og ◦ i testoversikten: Irene avgjør om noen skal skrives om eller fjernes
-- [ ] 2026-12-01 [les-mer-hos-fhi](958-2026-12-01-11-52-11-les-mer-hos-fhi.md) — Irene: se gjennom PR #84 (ikke merget)
+- [x] 2026-12-01 [les-mer-hos-fhi](958-2026-12-01-11-52-11-les-mer-hos-fhi.md) — Irene: se gjennom PR #84 (ikke merget) (løst 2026-12-01)
 - [ ] 2026-12-01 [les-mer-hos-fhi](958-2026-12-01-11-52-11-les-mer-hos-fhi.md) — to torsdagstekster på resultatsiden («publiserer … hver torsdag» og «oppdaterer … rundt kl. 13»); Irene avgjør om én skal bort
 - [ ] 2026-12-01 [les-mer-hos-fhi](958-2026-12-01-11-52-11-les-mer-hos-fhi.md) — «Sesongrapport 2025–2026» vises for alle sesonger og må byttes når neste sesongrapport kommer
 - [ ] 2026-12-01 [les-mer-hos-fhi](958-2026-12-01-11-52-11-les-mer-hos-fhi.md) — boksen «Les mer hos FHI» er ikke sjekket for hånd på mobil (360 piksler)
-- [ ] 2026-12-01 [tester-er-personer-per-uke](957-2026-12-01-12-30-00-tester-er-personer-per-uke.md) — Irene: se gjennom PR #85 (ikke merget)
-- [ ] 2026-12-01 [tester-er-personer-per-uke](957-2026-12-01-12-30-00-tester-er-personer-per-uke.md) — Irene: egen promptregel mot å summere testede over uker som «antall personer»?
+- [x] 2026-12-01 [tester-er-personer-per-uke](957-2026-12-01-12-30-00-tester-er-personer-per-uke.md) — Irene: se gjennom PR #85 (ikke merget) (løst 2026-12-01)
+- [x] 2026-12-01 [tester-er-personer-per-uke](957-2026-12-01-12-30-00-tester-er-personer-per-uke.md) — Irene: egen promptregel mot å summere testede over uker som «antall personer»? (løst 2026-12-01)
+- [ ] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — Irene: se gjennom PR #87 (ikke merget)
+- [ ] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — API-svarene i testsettet må ikke hentes på nytt etter torsdag 3.12.2026 kl. 13
+- [ ] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — `hent_testsett.py` og `lag_fasit.py` har ingen egne tester
+- [ ] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — story 3.9 står fortsatt som `review` i sprint-status, selv om #84 er merget

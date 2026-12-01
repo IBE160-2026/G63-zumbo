@@ -139,6 +139,24 @@
 </section>
 {% endif %}
 
+{% if fhi_lenker %}
+{#- Faste lenker til FHI (FR-28). Appen henter ikke innhold fra sidene.
+    Den siste lenken er siden om viruset i Smittevernhåndboka. -#}
+<section class="fhi-lenker" aria-labelledby="fhilenketittel">
+  <h2 id="fhilenketittel">Les mer hos FHI</h2>
+  <ul>
+    {% for lenke in fhi_lenker %}
+    <li>
+      <a href="{{ lenke.adresse }}">{{ lenke.tekst }}</a> <span class="lenkedomene">(fhi.no)</span>
+      {%- if lenke.merknad %}
+      <span class="lenkemerknad">{{ lenke.merknad }}</span>
+      {%- endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 <section class="begreper" aria-labelledby="begrepstittel">
   <h2 id="begrepstittel">Hva betyr ordene?</h2>
   {% for begrep in begreper %}

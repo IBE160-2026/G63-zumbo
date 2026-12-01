@@ -60,3 +60,9 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Private notater, ikke i git
+notater/
+
+# Git worktrees, og nettleser og uv-mellomlager for skjermbildeskriptet
+.worktrees/

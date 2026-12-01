@@ -69,5 +69,22 @@
 - [ ] 2026-11-26 [ny-klone-ukjent-mal-fhi-kall-og-status](962-2026-11-26-00-05-26-ny-klone-ukjent-mal-fhi-kall-og-status.md) — hvis PR #79 merges: oppdatere AD-3 i arkitekturen og akseptkriteriene i epics.md (siste publiserte uke kommer fra datasvaret); forslag til tekst står i PR-en
 - [ ] 2026-11-26 [ny-klone-ukjent-mal-fhi-kall-og-status](962-2026-11-26-00-05-26-ny-klone-ukjent-mal-fhi-kall-og-status.md) — sjekke på nytt mot ekte FHI at datakallet for hele sesongen bare gir publiserte uker, og 400 når ingen er publisert (før story 8.3 eller i epic 7)
 - [ ] 2026-11-26 [ny-klone-ukjent-mal-fhi-kall-og-status](962-2026-11-26-00-05-26-ny-klone-ukjent-mal-fhi-kall-og-status.md) — `docs/ki-logg.md` har bare to oppføringer (kriterium 1, 30 %); Irene bestemmer om den fylles ut eller lenker til `.logs/`
-- [ ] 2026-11-26 [ny-klone-ukjent-mal-fhi-kall-og-status](962-2026-11-26-00-05-26-ny-klone-ukjent-mal-fhi-kall-og-status.md) — arkitektur §6 (mappestruktur) er utdatert: maler, `formatering.py`, `scripts/`, `[tool.vercel]`
+- [ ] 2026-11-26 [ny-klone-ukjent-mal-fhi-kall-og-status](962-2026-11-26-00-05-26-ny-klone-ukjent-mal-fhi-kall-og-status.md) — arkitektur §6 (mappestruktur) er utdatert: maler, `formatering.py`, `scripts/`, `[tool.vercel]` (rettet i PR #83; lukkes når PR-en er merget)
 - [ ] 2026-11-26 [ny-klone-ukjent-mal-fhi-kall-og-status](962-2026-11-26-00-05-26-ny-klone-ukjent-mal-fhi-kall-og-status.md) — story 7.6 (#37): automatisk test av kommandoene i README-en, og notat i #37 om testen fra en ny klone
+- [ ] 2026-11-26 [mulighetsstudie-flere-registre](961-2026-11-26-00-11-48-mulighetsstudie-flere-registre.md) — Irene: lese og vurdere mulighetsstudien i PR #81 (ikke merget)
+- [ ] 2026-11-26 [mulighetsstudie-flere-registre](961-2026-11-26-00-11-48-mulighetsstudie-flere-registre.md) — spørre FHI om lav dekning i SYSVAK før ca. 2020 skyldes registreringen, og om det finnes en stabil måte å finne NGS-tabellene for hver sesong på
+- [ ] 2026-11-26 [kommentarsjekk-tidslinje-testoversikt](960-2026-11-26-00-36-04-kommentarsjekk-tidslinje-testoversikt.md) — Irene: se gjennom PR #82 og #83 (ikke merget)
+- [x] 2026-11-26 [kommentarsjekk-tidslinje-testoversikt](960-2026-11-26-00-36-04-kommentarsjekk-tidslinje-testoversikt.md) — fasitskjemaet har ikke egne kolonner for sesong og aldersgruppe; Irene avgjør om de trengs (løst 2026-11-28: kolonnene lagt til i PR #82)
+- [ ] 2026-11-26 [kommentarsjekk-tidslinje-testoversikt](960-2026-11-26-00-36-04-kommentarsjekk-tidslinje-testoversikt.md) — testene merket ⚠️ og ◦ i testoversikten: Irene avgjør om noen skal skrives om eller fjernes
+- [x] 2026-12-01 [les-mer-hos-fhi](958-2026-12-01-11-52-11-les-mer-hos-fhi.md) — Irene: se gjennom PR #84 (ikke merget) (løst 2026-12-01)
+- [ ] 2026-12-01 [les-mer-hos-fhi](958-2026-12-01-11-52-11-les-mer-hos-fhi.md) — to torsdagstekster på resultatsiden («publiserer … hver torsdag» og «oppdaterer … rundt kl. 13»); Irene avgjør om én skal bort
+- [ ] 2026-12-01 [les-mer-hos-fhi](958-2026-12-01-11-52-11-les-mer-hos-fhi.md) — «Sesongrapport 2025–2026» vises for alle sesonger og må byttes når neste sesongrapport kommer
+- [ ] 2026-12-01 [les-mer-hos-fhi](958-2026-12-01-11-52-11-les-mer-hos-fhi.md) — boksen «Les mer hos FHI» er ikke sjekket for hånd på mobil (360 piksler)
+- [x] 2026-12-01 [tester-er-personer-per-uke](957-2026-12-01-12-30-00-tester-er-personer-per-uke.md) — Irene: se gjennom PR #85 (ikke merget) (løst 2026-12-01)
+- [x] 2026-12-01 [tester-er-personer-per-uke](957-2026-12-01-12-30-00-tester-er-personer-per-uke.md) — Irene: egen promptregel mot å summere testede over uker som «antall personer»? (løst 2026-12-01)
+- [x] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — Irene: se gjennom PR #87 (ikke merget) (løst 2026-12-01)
+- [ ] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — API-svarene i testsettet må ikke hentes på nytt etter torsdag 3.12.2026 kl. 13
+- [ ] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — `hent_testsett.py` og `lag_fasit.py` har ingen egne tester
+- [x] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — story 3.9 står fortsatt som `review` i sprint-status, selv om #84 er merget (løst 2026-12-01)
+- [ ] 2026-12-01 [skjermbilder-utvikling](955-2026-12-01-19-54-03-skjermbilder-utvikling.md) — `epic-3` står som `in-progress` selv om alle stories i epic 3 er done
+- [ ] 2026-12-01 [skjermbilder-utvikling](955-2026-12-01-19-54-03-skjermbilder-utvikling.md) — Chromium-nedlasting utenfor repoet i `~/Library/Caches/ms-playwright/` (fra før regelen om å holde alt i arbeidsmappen)

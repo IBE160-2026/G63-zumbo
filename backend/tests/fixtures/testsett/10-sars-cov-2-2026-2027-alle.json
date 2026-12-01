@@ -1,0 +1,62 @@
+{
+ "nr": 10,
+ "virus": "sars-cov-2",
+ "sesong": "2026/2027",
+ "aldersgruppe": "alle",
+ "kilde": "Hentet manuelt fra statistikk.fhi.no 1.12.2026 (Statistikk per sykdomstilfelle, Non-Sentinel). FHI sist oppdatert 26.11.2026.",
+ "hentet": "2026-12-01",
+ "fhi_sist_oppdatert": "2026-11-26",
+ "regneark": "fasit-inn/sars-cov-2-alle.xlsx",
+ "regel_for_tallene": "SARS-CoV-2 er én rad",
+ "andel": "Påvisninger delt på testede, ganget med 100, med fire desimaler.",
+ "uker": [
+  {
+   "uke": "2026-w40",
+   "påvisninger": 128,
+   "testede": 5586,
+   "andel": 2.2914
+  },
+  {
+   "uke": "2026-w41",
+   "påvisninger": 153,
+   "testede": 5680,
+   "andel": 2.6937
+  },
+  {
+   "uke": "2026-w42",
+   "påvisninger": 167,
+   "testede": 5841,
+   "andel": 2.8591
+  },
+  {
+   "uke": "2026-w43",
+   "påvisninger": 232,
+   "testede": 6012,
+   "andel": 3.8589
+  },
+  {
+   "uke": "2026-w44",
+   "påvisninger": 260,
+   "testede": 6196,
+   "andel": 4.1963
+  },
+  {
+   "uke": "2026-w45",
+   "påvisninger": 303,
+   "testede": 6297,
+   "andel": 4.8118
+  },
+  {
+   "uke": "2026-w46",
+   "påvisninger": 400,
+   "testede": 5957,
+   "andel": 6.7148
+  }
+ ],
+ "sum": {
+  "uker": 7,
+  "påvisninger": 1643,
+  "testede": 41569
+ },
+ "forventet_varsel": []
+}

@@ -1,0 +1,62 @@
+{
+ "nr": 6,
+ "virus": "rsv",
+ "sesong": "2026/2027",
+ "aldersgruppe": "alle",
+ "kilde": "Hentet manuelt fra statistikk.fhi.no 1.12.2026 (Statistikk per sykdomstilfelle, Non-Sentinel). FHI sist oppdatert 26.11.2026.",
+ "hentet": "2026-12-01",
+ "fhi_sist_oppdatert": "2026-11-26",
+ "regneark": "fasit-inn/rsv-alle.xlsx",
+ "regel_for_tallene": "RSV alle aldre = A + B + Ukjent",
+ "andel": "Påvisninger delt på testede, ganget med 100, med fire desimaler.",
+ "uker": [
+  {
+   "uke": "2026-w40",
+   "påvisninger": 7,
+   "testede": 5472,
+   "andel": 0.1279
+  },
+  {
+   "uke": "2026-w41",
+   "påvisninger": 6,
+   "testede": 5496,
+   "andel": 0.1092
+  },
+  {
+   "uke": "2026-w42",
+   "påvisninger": 4,
+   "testede": 5682,
+   "andel": 0.0704
+  },
+  {
+   "uke": "2026-w43",
+   "påvisninger": 6,
+   "testede": 5820,
+   "andel": 0.1031
+  },
+  {
+   "uke": "2026-w44",
+   "påvisninger": 13,
+   "testede": 5975,
+   "andel": 0.2176
+  },
+  {
+   "uke": "2026-w45",
+   "påvisninger": 16,
+   "testede": 6107,
+   "andel": 0.262
+  },
+  {
+   "uke": "2026-w46",
+   "påvisninger": 18,
+   "testede": 5694,
+   "andel": 0.3161
+  }
+ ],
+ "sum": {
+  "uker": 7,
+  "påvisninger": 70,
+  "testede": 40246
+ },
+ "forventet_varsel": []
+}

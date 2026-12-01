@@ -82,6 +82,10 @@ def test_test_og_positiv_prøve_sier_at_en_person_telles_én_gang_per_uke() -> N
 
 
 def test_andel_positive_regner_av_de_testede() -> None:
+    """Andelen er positive prøver av de testede (PRD kapittel 3, «Andel positive»).
+
+    Endret 1. desember 2026: Irenes kontroll mot FHIs statistikkbank.
+    """
     tekst = next(b.tekst for b in BEGREPER if b.navn == "Andel positive")
     assert "prosent av de testede som hadde en positiv prøve" in tekst
     assert "1 000 personer testet" in tekst

@@ -35,20 +35,20 @@ BEGREPER: tuple[Begrep, ...] = (
         "andel-positive",
         "Andel positive",
         (
-            "Andel positive viser hvor mange prosent av prøvene som var positive. "
-            "Ble 1 000 prøver undersøkt og viruset funnet i 50 av dem, er andelen 5"
-            " %. Andelen påvirkes av hvem som blir testet og kan endre seg selv om "
-            "smitten ikke gjør det."
+            "Andel positive viser hvor mange prosent av de testede som hadde en "
+            "positiv prøve. Ble 1 000 personer testet og viruset funnet hos 50 av "
+            "dem, er andelen 5 %. Andelen påvirkes av hvem som blir testet og kan "
+            "endre seg selv om smitten ikke gjør det."
         ),
     ),
     Begrep(
         "test-og-positiv-prove",
         "Test og positiv prøve",
         (
-            "Tester er antall prøver som et laboratorium undersøkte for viruset den"
-            " uka. Samme person kan bli testet flere ganger og telles da flere "
-            "ganger. En positiv prøve betyr at viruset ble funnet, men den sier "
-            "ikke hvor syk personen var."
+            "Tester er antall personer som ble testet for viruset den uka. En "
+            "person telles bare én gang per uke, men kan telles igjen en annen uke."
+            " En positiv prøve betyr at viruset ble funnet, men den sier ikke hvor "
+            "syk personen var."
         ),
     ),
     Begrep(

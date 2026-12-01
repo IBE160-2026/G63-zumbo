@@ -44,6 +44,7 @@ Dette dokumentet deler kravene i PRD-en (med addendum) og beslutningene i arkite
 - FR-25: Siden viser hentetidspunkt og at FHI publiserer hver torsdag. Knappen «Hent nyeste tall nå» henter på nytt uten mellomlagring, er deaktivert mens hentingen pågår, faller tilbake til FR-8 ved feil, gjenbruker KI-forklaringen når tallene er uendret og kan brukes med tastatur.
 - FR-26: Nederst på siden står den faste teksten «Hvorfor ikke bare spørre en chatbot?» (lagt til 24. november 2026: Irenes beslutning). Fra 25. november 2026 står den på forsiden (FR-27).
 - FR-27: Appen har en forside med introtekst og tre viruskort med andelen positive i siste uke med tall. Et klikk på et kort åpner en egen resultatside for viruset (lagt til 25. november 2026: Irenes beslutning etter tilbakemelding fra testperson).
+- FR-28: Hver virusside viser en boks «Les mer hos FHI» med tre felles lenker og én lenke til Smittevernhåndboka for viruset på siden. Appen henter ikke innhold fra sidene og tolker dem ikke (endret 1. desember 2026: Irenes beslutning).
 
 ### Ikke-funksjonelle krav
 
@@ -96,7 +97,7 @@ Det finnes ikke noe eget UX-dokument. Kravene til utseende og oppførsel står i
 - Faste frister: mal 1 for influensa virker senest 2. desember (ellers droppes RSV, SARS-CoV-2 og mal 2), appen er ferdig senest 6. desember, og innleveringen er 15. desember.
 - Brukertestingen legges til 2.–3. desember og flyttes fram hvis mal 1 blir ferdig tidligere.
 - Mal 2 er strekkmål. Vercel er valgfritt, som i AD-11.
-- Testspørsmålene bruker i hovedsak avsluttede sesonger (2024/2025 og 2025/2026). For spørsmål om sesongen som pågår, hentes fasit og lagrede svar samme dag, og datoen står i fila.
+- Testspørsmålene bruker i hovedsak avsluttede sesonger (2024/2025 og 2025/2026). For spørsmål om sesongen som pågår, er fasit og lagrede svar fra samme FHI-oppdatering (samme «sist oppdatert»), og datoene står i filene. *Endret 1. desember 2026: Irenes beslutning.*
 - README lages i epic 1 og oppdateres i hver story som endrer installering, oppstart, konfigurasjon eller tester. Epic 7 har den endelige README-en, testet fra en ny klone.
 - Hver story har sine egne automatiske tester i akseptansekriteriene. Epic 7 er bare det samlede testsettet med 10 spørsmål og fasit (SM-1–SM-4).
 - Egne stories for Irene: kildehenvisning for tabell 724, tekstene til begrepsforklaringene, godkjenning av prompten (Claude skriver et utkast), testspørsmål med fasit, brukertesting og gjennomgang av KI-forklaringene (SM-4).
@@ -125,6 +126,7 @@ Det finnes ikke noe eget UX-dokument. Kravene til utseende og oppførsel står i
 | FR-25 | 4 | «Hent nyeste tall nå» |
 | FR-26 | 3 | Teksten «Hvorfor ikke bare spørre en chatbot?» (story 3.7, flyttet til forsiden i story 3.8) |
 | FR-27 | 3 | Forside med viruskort og egen resultatside (story 3.8) |
+| FR-28 | 3 | Boksen «Les mer hos FHI» (story 3.9) |
 | NFR-1, NFR-2 | 4 | Uten nøkkel, forklaringen lastes etter siden |
 | NFR-3 | 3, 5 | Norske tekster, retting etter brukertesting |
 | NFR-4–NFR-7, NFR-11 | 3 | Tilgjengelighet og mobil |
@@ -147,7 +149,7 @@ Appen kan hente, mellomlagre og tolke influensatall for et utvalg, og avgjør me
 
 ### Epic 3: Influensa på skjermen
 Brukeren kan velge utvalg og se graf, tabell, varsel, kildehenvisning og begrepsforklaringer, også på mobil og med tastatur. Veiledende: 26.–28. november.
-**Dekker:** FR-1, FR-3–FR-5, FR-8 (melding), FR-9–FR-13, FR-19, FR-26, FR-27, NFR-3–NFR-7, NFR-11, AD-8, AD-9
+**Dekker:** FR-1, FR-3–FR-5, FR-8 (melding), FR-9–FR-13, FR-19, FR-26, FR-27, FR-28, NFR-3–NFR-7, NFR-11, AD-8, AD-9
 
 ### Epic 4: KI-forklaring og nyeste tall
 Brukeren får en kort KI-forklaring med kilde, og kan hente nyeste tall fra FHI. Appen virker uten KI-nøkkel. Etter denne epicen er mal 1 for influensa ferdig. **Fast frist: 2. desember.** Veiledende: 29. november–2. desember.
@@ -555,6 +557,28 @@ slik at appen har tydelige overganger og gir meg noe med en gang (FR-27).
 
 ---
 
+### Story 3.9: Les mer hos FHI
+
+*Endret 1. desember 2026: Irenes beslutning.*
+
+Som Sara
+vil jeg se faste lenker til FHIs egne sider om viruset jeg ser på,
+slik at jeg vet hvor jeg kan lese mer hos kilden (FR-28).
+
+**Akseptansekriterier:**
+
+**Gitt** at Sara åpner resultatsiden for influensa, RSV eller SARS-CoV-2
+**Når** siden vises
+**Så** har den en boks «Les mer hos FHI» med lenkene «Statusrapporter om luftveisinfeksjoner» (med teksten «FHI oppdaterer tallene hver torsdag rundt kl. 13.»), «Sesongrapport 2025–2026» og «Luftveisinfeksjoner (temaside)» (FR-28)
+**Og** boksen har én lenke til Smittevernhåndboka for viruset på siden og ikke for de to andre (FR-28)
+**Og** lenken til Smittevernhåndboka hører til viruset i domenemodellen, på samme sted som tabellnummeret, og malen sammenligner ikke tekst (FR-28)
+**Og** lenkene viser tydelig at de går til FHI, med de eksisterende fargene og kontrast etter NFR-4
+**Og** appen henter ikke innhold fra sidene, og boksen gir ingen nye nettkall (FR-28)
+**Og** utsiktene for 2025–26 er ikke med
+**Og** tester uten nett dekker de felles lenkene, den riktige lenken for hvert av de tre virusene og at hvert virus har nøyaktig én lenke til Smittevernhåndboka
+
+---
+
 ## Epic 4: KI-forklaring og nyeste tall
 
 Brukeren får en kort KI-forklaring med kilde, og kan hente nyeste tall fra FHI. Appen virker uten KI-nøkkel. Etter denne epicen er mal 1 for influensa ferdig. **Fast frist: 2. desember.** Veiledende: 29. november–2. desember.
@@ -746,7 +770,7 @@ slik at jeg kan vise at appen gir riktige tall (SM-1, PRD åpent spørsmål 3).
 **Og** spørsmålene bruker i hovedsak de avsluttede sesongene 2024/2025 og 2025/2026
 **Og** testsettet har både utvalg med varsel (for eksempel 2024/2025 med R5) og uten varsel (SM-3)
 **Og** for hvert utvalg står fasiten (tester, positive og andel per uke, og forventet varsel med regel) i `tests/fixtures/testsett/`, hentet manuelt fra FHIs nettsider, med hentedato i fila
-**Og** for et spørsmål om sesongen som pågår, er fasiten og det lagrede API-svaret hentet samme dag, og datoen står i begge filene
+**Og** for et spørsmål om sesongen som pågår, er fasiten og det lagrede API-svaret fra samme FHI-oppdatering (samme «sist oppdatert»), ikke nødvendigvis samme dag, og datoene står i begge filene. *Endret 1. desember 2026: Irenes beslutning.*
 
 ### Story 7.2: Testsettet for tall og kildehenvisning
 
@@ -760,7 +784,7 @@ slik at jeg kan vise at 10 av 10 svar har riktige tall og riktig kilde (SM-1, SM
 **Når** API-svarene for de 10 utvalgene er lagret i `tests/fixtures/fhi/`
 **Så** gir en parametrisert test for hvert utvalg samme tall som fasiten (SM-1, FR-6)
 **Og** kildehenvisningen er riktig i alle 10 (SM-2, FR-12)
-**Og** for utvalg i sesongen som pågår, er API-svaret hentet samme dag som fasiten, og testen sjekker at datoene i de to filene er like
+**Og** for utvalg i sesongen som pågår, er API-svaret fra samme FHI-oppdatering som fasiten, og testen sjekker at det er hentet før neste oppdatering torsdag kl. 13. *Endret 1. desember 2026: Irenes beslutning.*
 **Og** testene kjører uten nett (NFR-10)
 
 ### Story 7.3: Testsettet for varsel

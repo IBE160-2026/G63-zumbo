@@ -5,6 +5,8 @@ FHI mockes med `respx`. Ingen test når nettet (`--disable-socket`).
 
 import ast
 import json
+import re
+import sys
 import threading
 import time
 from pathlib import Path
@@ -295,9 +297,34 @@ def test_bare_fhi_py_kaller_fhi() -> None:
         str(fil.relative_to(SRC))
         for fil in SRC.rglob("*.py")
         if "statistikk-data" in fil.read_text(encoding="utf-8")
-        or "fhi.no" in fil.read_text(encoding="utf-8")
     ]
     assert treff == ["fhi.py"]
+
+
+def test_andre_fhi_adresser_er_bare_lenker_i_domenemodellen() -> None:
+    """Lenkene i «Les mer hos FHI» (FR-28) vises bare og hentes aldri.
+
+    De står i `domene.py`, som ikke importerer noe som kan gjøre nettkall.
+    Andre moduler har ingen adresser til fhi.no.
+    """
+    treff = sorted(
+        str(fil.relative_to(SRC))
+        for fil in SRC.rglob("*.py")
+        if "fhi.no" in fil.read_text(encoding="utf-8")
+    )
+    assert treff == ["domene.py", "fhi.py"]
+    domene_kilde = (SRC / "domene.py").read_text(encoding="utf-8")
+    importert: set[str] = set()
+    for node in ast.walk(ast.parse(domene_kilde)):
+        if isinstance(node, ast.Import):
+            importert |= {a.name.split(".")[0] for a in node.names}
+        elif isinstance(node, ast.ImportFrom):
+            importert.add((node.module or "").split(".")[0])
+    # Den rene kjernen importerer bare standardbiblioteket (AD-3).
+    assert importert <= set(sys.stdlib_module_names) | {"__future__", ""}
+    adresser = re.findall(r'"(https?://[^"]*fhi\.no[^"]*)"', domene_kilde)
+    assert adresser
+    assert all(a.startswith("https://www.fhi.no/") for a in adresser)
 
 
 def _importerer_httpx(fil: Path) -> bool:

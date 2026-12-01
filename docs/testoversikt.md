@@ -1,8 +1,8 @@
 # Testoversikt
 
-*Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker.*
+*Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker. Oppdatert igjen samme dag: «Les mer hos FHI» (story 3.9) og testsettet mot fasiten (story 7.2 og 7.3).*
 
-Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 531 testfunksjoner i 29 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
+Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 553 testfunksjoner i 31 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
 
 **Merking:**
 
@@ -122,8 +122,9 @@ Ingen tester er uten `assert` eller `pytest.raises`.
 - `test_hodene_ber_om_json`: Kallet sender `Accept`, `Content-Type` og `User-Agent`.
 - `test_dimensjonslisten_gir_også_fhiutilgjengelig`: Feil ved henting av dimensjonslisten gir også `FhiUtilgjengelig`.
 - ◦ `test_fhiutilgjengelig_er_ikke_en_valueerror`: `FhiUtilgjengelig` er ikke en `ValueError`.
-- `test_bare_fhi_py_kaller_fhi`: Bare `fhi.py` har FHIs adresse.
+- `test_bare_fhi_py_kaller_fhi`: Bare `fhi.py` har adressen til FHIs API (`statistikk-data`).
 - `test_bare_fhi_py_importerer_httpx`: Bare `fhi.py` importerer `httpx`.
+- `test_andre_fhi_adresser_er_bare_lenker_i_domenemodellen`: Andre fhi.no-adresser står bare i `domene.py`, som bare importerer standardbiblioteket.
 - `test_rsv_hentes_fra_tabell_729_med_rsvtype_og_nonstl`: RSV hentes fra tabell 729 med `rsvtype` A+B og vanlig klinisk praksis.
 - `test_rsv_svar_fra_feil_tabell_gir_fhiutilgjengelig`: Et RSV-svar fra feil tabell gir `FhiUtilgjengelig`.
 - `test_dimensjonslisten_for_729`: Dimensjonslisten for 729 gir siste uke og sesonger.
@@ -599,6 +600,17 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 - `test_uendrede_tall_gir_ikke_nytt_kall_til_claude`: Uendrede tall gir ikke nytt kall til Claude.
 - `test_endrede_tall_gir_ny_forklaring`: Endrede tall gir ny forklaring.
 
+### Les mer hos FHI – `test_web_fhi_lenker.py`
+
+- `test_de_tre_felles_lenkene_finnes_på_hver_virusside`: De tre felles lenkene og torsdagsteksten står i boksen på hver virusside.
+- `test_virussiden_har_bare_sin_egen_lenke_til_smittevernhåndboka`: Hver virusside har sin egen lenke til Smittevernhåndboka og ikke de to andre.
+- `test_lenkene_viser_at_de_går_til_fhi`: Alle lenkene går til fhi.no og er merket «(fhi.no)».
+- ◦ `test_hvert_virus_har_nøyaktig_én_lenke_til_smittevernhåndboka`: Hvert virus i domenemodellen har nøyaktig én lenke til Smittevernhåndboka, og ingen deler lenke.
+- ◦ `test_de_felles_lenkene_i_domenemodellen`: De felles lenkene i domenemodellen har Irenes tekster og adresser.
+- `test_alle_lenkene_står_i_én_konstant`: Alle lenkene står i `FHI_LENKER`, og hvert virus peker dit.
+- `test_ukjent_virus_viser_ikke_boksen`: Et ukjent virus viser ikke boksen.
+- `test_boksen_bruker_bare_farger_som_kontrasttestene_dekker`: Boksen bruker bare farger som kontrasttestene dekker.
+
 ### Stil og tilgjengelighet – `test_stil.py`
 
 - ⚠️ `test_kontrastberegningen`: Hjelpefunksjonen `kontrast` i testfila regner kontrast riktig. Den tester ikke appen.
@@ -621,6 +633,24 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 - `test_kortene_står_i_rutenett_og_er_én_lenke`: Kortene står i rutenett, og hvert kort er én lenke.
 - `test_varselet_er_rosa_med_ramme_og_ikon_i_rød_1`: Varselet er rosa med ramme og ikon i FHIs Rød 1.
 - `test_markert_rad_er_ikke_bare_farge`: En markert rad vises med mer enn farge.
+
+## Testsettet mot fasiten (story 7.2 og 7.3)
+
+`test_testsett.py`. Fasiten står i `tests/fixtures/testsett/`, og API-svarene i `tests/fixtures/fhi/testsett-*.json`. De parametriserte testene kjører for alle 10 utvalgene.
+
+- ◦ `test_testsettet_har_10_utvalg_med_alle_tre_virus`: Fasiten har 10 utvalg med influensa, RSV og SARS-CoV-2.
+- ◦ `test_fasitfila_sier_hvor_og_når_den_er_hentet`: Hver fasitfil har kilden, hentedatoen, FHIs «sist oppdatert» og summer som stemmer med ukene.
+- ◦ `test_api_svaret_er_fra_samme_fhi_oppdatering_som_fasiten`: API-svaret har samme «sist oppdatert» som fasiten.
+- ⚠️ `test_neste_oppdatering_etter_26_november_er_3_desember_kl_13`: Hjelpefunksjonen `_neste_oppdatering` i testfila finner torsdagen etter. Den tester ikke appen.
+- ◦ `test_sesongen_som_pågår_er_hentet_før_neste_oppdatering`: For utvalg 6, 7 og 10 er API-svaret hentet etter FHIs oppdatering og før torsdag 3.12.2026 kl. 13.
+- ◦ `test_tre_utvalg_er_fra_sesongen_som_pågår`: Utvalg 6, 7 og 10 er fra sesongen som pågår.
+- `test_tallene_på_siden_er_like_fasiten`: Tester, positive prøver og andel i tabellen på siden er like fasiten for hver uke (SM-1). Andelen regnes fra fasitens påvisninger og testede.
+- `test_tjenesten_gir_samme_tall_som_fasiten`: Dataserien fra `tjeneste` har de samme ukene og tallene som fasiten.
+- `test_appen_ber_fhi_om_utvalget_i_fasiten`: Appen ber FHI om aldersgruppen, filtrene og ukene i fasiten, så et galt utvalg ikke kan gi riktige tall.
+- `test_kildehenvisningen_er_riktig`: Kildehenvisningen på siden har riktig tabell og hentetidspunkt (SM-2).
+- ◦ `test_fasiten_har_varselet_fra_bestillingen`: Fasiten har R5 for utvalg 1, 4 og 8, R1 for utvalg 7 og ingen varsel for de andre.
+- `test_reglene_gir_forventet_varsel_og_regel`: R1–R5 gir forventet varsel og regel for hvert utvalg (SM-3).
+- `test_siden_viser_varsel_bare_for_de_fire`: Siden viser varsel med riktig begrunnelse for de fire, og ikke for de seks andre.
 
 ## Skriptet for demo (`backend/scripts/vis_forklaring.py`)
 
@@ -659,10 +689,10 @@ Disse testene sjekker testoppsettet i `pyproject.toml` (sperren mot nett), ikke 
 
 ### `test_fixturemapper.py`
 
-- ◦ `test_fixturemappe_finnes`: Mappene `fhi`, `ki` og `konstruert` finnes under `tests/fixtures`.
+- ◦ `test_fixturemappe_finnes`: Mappene `fhi`, `ki`, `konstruert` og `testsett` finnes under `tests/fixtures`.
 
 ## Sammendrag av merkingen
 
-- ⚠️ **2 tester** kan ikke feile på grunn av appen: `test_setningstellingen` og `test_kontrastberegningen`. Begge tester en hjelpefunksjon i selve testfila. De er likevel nyttige, fordi andre tester bruker hjelpefunksjonene.
-- ◦ **28 tester** kan nesten ikke feile. De sjekker fixturene, README, `.env.example`, testoppsettet eller en fast verdi (for eksempel at tidsgrensen er 10 sekunder).
-- Resten, 499 tester, kjører koden i appen.
+- ⚠️ **3 tester** kan ikke feile på grunn av appen: `test_setningstellingen`, `test_kontrastberegningen` og `test_neste_oppdatering_etter_26_november_er_3_desember_kl_13`. Alle tester en hjelpefunksjon i selve testfila. De er likevel nyttige, fordi andre tester bruker hjelpefunksjonene.
+- ◦ **37 tester** kan nesten ikke feile. De sjekker fixturene, README, testsettets fasit og lagrede API-svar, `.env.example`, testoppsettet eller en fast verdi (for eksempel at tidsgrensen er 10 sekunder).
+- Resten, 513 tester, kjører koden i appen.

@@ -97,7 +97,7 @@ Det finnes ikke noe eget UX-dokument. Kravene til utseende og oppførsel står i
 - Faste frister: mal 1 for influensa virker senest 2. desember (ellers droppes RSV, SARS-CoV-2 og mal 2), appen er ferdig senest 6. desember, og innleveringen er 15. desember.
 - Brukertestingen legges til 2.–3. desember og flyttes fram hvis mal 1 blir ferdig tidligere.
 - Mal 2 er strekkmål. Vercel er valgfritt, som i AD-11.
-- Testspørsmålene bruker i hovedsak avsluttede sesonger (2024/2025 og 2025/2026). For spørsmål om sesongen som pågår, hentes fasit og lagrede svar samme dag, og datoen står i fila.
+- Testspørsmålene bruker i hovedsak avsluttede sesonger (2024/2025 og 2025/2026). For spørsmål om sesongen som pågår, er fasit og lagrede svar fra samme FHI-oppdatering (samme «sist oppdatert»), og datoene står i filene. *Endret 1. desember 2026: Irenes beslutning.*
 - README lages i epic 1 og oppdateres i hver story som endrer installering, oppstart, konfigurasjon eller tester. Epic 7 har den endelige README-en, testet fra en ny klone.
 - Hver story har sine egne automatiske tester i akseptansekriteriene. Epic 7 er bare det samlede testsettet med 10 spørsmål og fasit (SM-1–SM-4).
 - Egne stories for Irene: kildehenvisning for tabell 724, tekstene til begrepsforklaringene, godkjenning av prompten (Claude skriver et utkast), testspørsmål med fasit, brukertesting og gjennomgang av KI-forklaringene (SM-4).
@@ -770,7 +770,7 @@ slik at jeg kan vise at appen gir riktige tall (SM-1, PRD åpent spørsmål 3).
 **Og** spørsmålene bruker i hovedsak de avsluttede sesongene 2024/2025 og 2025/2026
 **Og** testsettet har både utvalg med varsel (for eksempel 2024/2025 med R5) og uten varsel (SM-3)
 **Og** for hvert utvalg står fasiten (tester, positive og andel per uke, og forventet varsel med regel) i `tests/fixtures/testsett/`, hentet manuelt fra FHIs nettsider, med hentedato i fila
-**Og** for et spørsmål om sesongen som pågår, er fasiten og det lagrede API-svaret hentet samme dag, og datoen står i begge filene
+**Og** for et spørsmål om sesongen som pågår, er fasiten og det lagrede API-svaret fra samme FHI-oppdatering (samme «sist oppdatert»), ikke nødvendigvis samme dag, og datoene står i begge filene. *Endret 1. desember 2026: Irenes beslutning.*
 
 ### Story 7.2: Testsettet for tall og kildehenvisning
 
@@ -784,7 +784,7 @@ slik at jeg kan vise at 10 av 10 svar har riktige tall og riktig kilde (SM-1, SM
 **Når** API-svarene for de 10 utvalgene er lagret i `tests/fixtures/fhi/`
 **Så** gir en parametrisert test for hvert utvalg samme tall som fasiten (SM-1, FR-6)
 **Og** kildehenvisningen er riktig i alle 10 (SM-2, FR-12)
-**Og** for utvalg i sesongen som pågår, er API-svaret hentet samme dag som fasiten, og testen sjekker at datoene i de to filene er like
+**Og** for utvalg i sesongen som pågår, er API-svaret fra samme FHI-oppdatering som fasiten, og testen sjekker at det er hentet før neste oppdatering torsdag kl. 13. *Endret 1. desember 2026: Irenes beslutning.*
 **Og** testene kjører uten nett (NFR-10)
 
 ### Story 7.3: Testsettet for varsel

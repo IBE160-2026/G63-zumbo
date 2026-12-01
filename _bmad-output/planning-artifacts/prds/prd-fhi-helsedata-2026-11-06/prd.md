@@ -437,6 +437,18 @@ En testperson sa 25. november 2026, ordrett: «at appen mangler overganger som e
 - Gamle adresser med valg sendes videre til resultatsiden, så ingen lenker blir ødelagt.
 - Alt virker med tastatur og på mobil, med de samme fargene og skriftene som resten av appen (NFR-4, NFR-5, NFR-11).
 
+#### FR-28: Les mer hos FHI
+
+*Endret 1. desember 2026: Irenes beslutning.*
+
+Hver virusside viser en boks «Les mer hos FHI» med faste lenker til FHI.
+
+- Alle tre virussidene har de samme tre lenkene: «Statusrapporter om luftveisinfeksjoner» (https://www.fhi.no/publ/statusrapporter/luftveisinfeksjoner/) med teksten «FHI oppdaterer tallene hver torsdag rundt kl. 13.», «Sesongrapport 2025–2026» (https://www.fhi.no/publ/2026/luftveisinfeksjoner-i-norge-sesongen-2025-2026/) og «Luftveisinfeksjoner (temaside)» (https://www.fhi.no/sm/luftveisinfeksjoner/).
+- I tillegg har hver side én lenke til Smittevernhåndboka, og den gjelder alltid viruset på siden: «Om influensa (Smittevernhåndboka, for helsepersonell)» (https://www.fhi.no/sm/smittevernhandboka/sykdommer-a-a/influensa/), «Om RS-virusinfeksjon (Smittevernhåndboka, for helsepersonell)» (https://www.fhi.no/sm/smittevernhandboka/sykdommer-a-a/rs-virusinfeksjon/) eller «Om covid-19 (Smittevernhåndboka, for helsepersonell)» (https://www.fhi.no/sm/smittevernhandboka/sykdommer-a-a/covid-19/).
+- Lenkene viser tydelig at de går til FHI, med de samme fargene som resten av appen og kontrast etter NFR-4.
+- Appen henter ikke innhold fra disse sidene og tolker dem ikke. Boksen gir ingen nye nettkall.
+- Utsiktene for sesongen 2025–26 er ikke med, fordi de gjelder forrige sesong.
+
 ## 7. Ikke-funksjonelle krav
 
 #### NFR-1: Virker uten KI-nøkkel
@@ -516,6 +528,7 @@ Hentet fra `docs/sjekkliste.md` og bekreftet av gruppen 20. november 2026. Hoved
 - Knappen «Hent nyeste tall nå» (FR-25, lagt til 20. november 2026).
 - Teksten «Hvorfor ikke bare spørre en chatbot?» (FR-26, lagt til 24. november 2026, på forsiden fra 25. november 2026).
 - Forside med viruskort og egen resultatside (FR-27, lagt til 25. november 2026).
+- Boksen «Les mer hos FHI» med faste lenker (FR-28, endret 1. desember 2026: Irenes beslutning).
 
 **Strekkmål**
 - Mal 2, sammenligning av sesonger (FR-23, FR-24).

@@ -74,5 +74,11 @@
 - [ ] 2026-11-26 [mulighetsstudie-flere-registre](961-2026-11-26-00-11-48-mulighetsstudie-flere-registre.md) — Irene: lese og vurdere mulighetsstudien i PR #81 (ikke merget)
 - [ ] 2026-11-26 [mulighetsstudie-flere-registre](961-2026-11-26-00-11-48-mulighetsstudie-flere-registre.md) — spørre FHI om lav dekning i SYSVAK før ca. 2020 skyldes registreringen, og om det finnes en stabil måte å finne NGS-tabellene for hver sesong på
 - [ ] 2026-11-26 [kommentarsjekk-tidslinje-testoversikt](960-2026-11-26-00-36-04-kommentarsjekk-tidslinje-testoversikt.md) — Irene: se gjennom PR #82 og #83 (ikke merget)
-- [ ] 2026-11-26 [kommentarsjekk-tidslinje-testoversikt](960-2026-11-26-00-36-04-kommentarsjekk-tidslinje-testoversikt.md) — fasitskjemaet har ikke egne kolonner for sesong og aldersgruppe; Irene avgjør om de trengs
+- [x] 2026-11-26 [kommentarsjekk-tidslinje-testoversikt](960-2026-11-26-00-36-04-kommentarsjekk-tidslinje-testoversikt.md) — fasitskjemaet har ikke egne kolonner for sesong og aldersgruppe; Irene avgjør om de trengs (løst 2026-11-28: kolonnene lagt til i PR #82)
 - [ ] 2026-11-26 [kommentarsjekk-tidslinje-testoversikt](960-2026-11-26-00-36-04-kommentarsjekk-tidslinje-testoversikt.md) — testene merket ⚠️ og ◦ i testoversikten: Irene avgjør om noen skal skrives om eller fjernes
+- [ ] 2026-12-01 [les-mer-hos-fhi](958-2026-12-01-11-52-11-les-mer-hos-fhi.md) — Irene: se gjennom PR #84 (ikke merget)
+- [ ] 2026-12-01 [les-mer-hos-fhi](958-2026-12-01-11-52-11-les-mer-hos-fhi.md) — to torsdagstekster på resultatsiden («publiserer … hver torsdag» og «oppdaterer … rundt kl. 13»); Irene avgjør om én skal bort
+- [ ] 2026-12-01 [les-mer-hos-fhi](958-2026-12-01-11-52-11-les-mer-hos-fhi.md) — «Sesongrapport 2025–2026» vises for alle sesonger og må byttes når neste sesongrapport kommer
+- [ ] 2026-12-01 [les-mer-hos-fhi](958-2026-12-01-11-52-11-les-mer-hos-fhi.md) — boksen «Les mer hos FHI» er ikke sjekket for hånd på mobil (360 piksler)
+- [ ] 2026-12-01 [tester-er-personer-per-uke](957-2026-12-01-12-30-00-tester-er-personer-per-uke.md) — Irene: se gjennom PR #85 (ikke merget)
+- [ ] 2026-12-01 [tester-er-personer-per-uke](957-2026-12-01-12-30-00-tester-er-personer-per-uke.md) — Irene: egen promptregel mot å summere testede over uker som «antall personer»?

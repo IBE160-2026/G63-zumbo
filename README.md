@@ -11,7 +11,8 @@ KI-assistert applikasjon for å utforske FHIs åpne statistikk om smittsomme syk
 Appen viser hvor stor andel av testene for influensa, RSV og koronavirus (SARS-CoV-2) som var positive, uke for uke, for hele Norge. Den er laget for folk uten medisinsk bakgrunn, for eksempel studenter som skriver om beredskap.
 
 - Forsiden har ett kort per virus med andelen positive i den siste uka med tall.
-- Et klikk på et kort åpner resultatsiden. Der kan du velge sesong og aldersgruppe og se en graf, en tabell, korte forklaringer av ordene og en kildehenvisning.
+- Et klikk på et kort åpner siden for viruset. Der kan du velge sesong og aldersgruppe og se en graf, en tabell, korte forklaringer av ordene og en kildehenvisning.
+- Hver virusside har en boks «Les mer hos FHI» med faste lenker til FHIs rapporter og Smittevernhåndboka. Appen henter ikke innhold fra sidene (FR-28).
 - Appen sier fra med et varsel når tallene er for usikre til å trekke konklusjoner, og forklarer hvorfor. Reglene for varselet står i koden (`kontrollregler.py`), ikke i KI-en.
 - En kort forklaring med enkle ord skrives av KI (Claude) hvis du har en KI-nøkkel. Uten nøkkel virker alt annet.
 
@@ -31,7 +32,7 @@ Tallene er ukentlige for hele landet fra uke 40 i 2024, fra vanlig klinisk praks
 
 - Bare tre virus, og bare tall fra uke 40 i 2024 og senere. Eldre tall finnes bare på bestilling fra FHI.
 - Bare hele landet, ingen fylker.
-- Tallene teller tester, ikke personer.
+- Tester er personer som ble testet den uka. En person telles bare én gang per uke, men kan telles igjen en annen uke. Derfor kan tester fra flere uker ikke legges sammen til et antall personer.
 - Appen er ikke en offisiell kilde, gir ingen råd om smittevern og spår ikke hvordan smitten vil utvikle seg.
 - Appen kjøres lokalt. Publisering på Vercel er valgfritt (story 8.3) og ikke gjort.
 - Sammenligning av to sesonger (mal 2) er et strekkmål og ikke bygget.
@@ -87,6 +88,8 @@ Fra `backend/`:
 
     uv run uvicorn backend.web:app --reload
 
+Vil du åpne appen på en telefon på samme Wi-Fi, for eksempel i en brukertest, legger du til `--host 0.0.0.0` og åpner maskinens IP-adresse med `:8000` på telefonen.
+
 Vent til terminalen skriver `Application startup complete`, og åpne så http://127.0.0.1:8000 i nettleseren. Er port 8000 i bruk, legger du til `--port 8002` og åpner http://127.0.0.1:8002. Forsiden på `/` viser ett kort per virus med andelen positive i siste uke med tall. Trykk på et kort for å åpne resultatsiden på `/resultat`, der du kan endre sesong og aldersgruppe. Gamle adresser med valg (`/?mal=…`) sendes videre til `/resultat`. Appen starter uten `.env`. `--reload` starter appen på nytt når koden endres. Stopp den med Ctrl+C. Første gang tar forsiden et sekund eller to, fordi tallene hentes fra FHI. Det krever nett.
 
 ### KI-nøkkel er valgfri
@@ -117,6 +120,19 @@ Vil du se de tre utfallene uten en ekte nøkkel, starter du appen med en falsk C
 
 Åpne så http://127.0.0.1:8001 (port 8001, så den ikke kolliderer med den vanlige appen), og trykk på et viruskort. Tallene hentes fra FHI som vanlig, men Claude kalles aldri, og mellomlageret er en midlertidig mappe, så den falske forklaringen havner ikke i `.cache/ki/`. Stopp med Ctrl+C.
 
+### Testsettet med fasit
+
+`backend/tests/test_testsett.py` sammenligner appen med Irenes fasit for 10 utvalg (story 7.1–7.3): tallene uke for uke, kildehenvisningen og varselet. Fasiten er hentet for hånd fra statistikk.fhi.no og ligger i `backend/tests/fixtures/testsett/`, og regnearkene den er laget fra ligger i `fasit-inn/`. De lagrede API-svarene for de samme utvalgene ligger i `backend/tests/fixtures/fhi/testsett-*.json`. Testsettet kjører med de andre testene, uten nett.
+
+### Skript
+
+Skriptene i `backend/scripts/` kjøres for hånd fra `backend/`, aldri av testene:
+
+- `vis_forklaring.py`: appen med en falsk Claude (se over).
+- `hent_testsett.py`: henter og lagrer FHIs API-svar for de 10 utvalgene i testsettet. Krever nett.
+- `lag_fasit.py`: skriver fasiten fra regnearkene i `fasit-inn/` (`uv run --script scripts/lag_fasit.py`).
+- `skjermbilder_utvikling.py`: skjermbilder av appen ved milepæler, i `docs/skjermbilder/utvikling/`. Krever Playwright og Chromium; se toppen av skriptet.
+
 ### Mellomlager
 
 Svar fra FHI lagres i `.cache/` i reporoten. Tall du har sett før, brukes uten nytt kall, også når FHI er nede (da merket «sist lagrede»), og tall som er 24 timer eller eldre, hentes på nytt (`tjeneste.py`, story 2.9). Knappen «Hent nyeste tall nå» under tabellen henter tallene fra FHI med en gang, uten å bruke de lagrede, og lagrer dem med nytt hentetidspunkt (`POST /hent-nyeste`, story 4.6). FHI publiserer nye tall hver torsdag. Svarer ikke FHI, vises de sist lagrede tallene. Er tallene de samme som før, brukes den lagrede KI-forklaringen. Vil du ha mellomlageret et annet sted, setter du `CACHE_DIR` i `.env` eller i miljøet. En relativ sti regnes fra reporoten. På Vercel (miljøvariabelen `VERCEL` finnes) brukes `/tmp/fhi-helsedata-cache` når `CACHE_DIR` ikke er satt. KI-forklaringer lagres i `ki/` i den samme mappen, og de samme tallene gir den samme forklaringen uten nytt kall til Claude (story 4.4). En ny prompt, et nytt ukeformat (`UKEFORMAT` i `ki.py`) eller en annen modell gir en ny forklaring. Mappen kan slettes når som helst; alt hentes på nytt.
@@ -124,7 +140,8 @@ Svar fra FHI lagres i `.cache/` i reporoten. Tall du har sett før, brukes uten 
 ## Struktur
 
 - `backend/`: Python-prosjektet (uv). Koden ligger i `backend/src/backend/`, testene i `backend/tests/`.
-- `docs/`: prosjektdokumentasjon (product brief, sjekkliste, KI-logg)
+- `docs/`: prosjektdokumentasjon (product brief, sjekkliste, KI-logg, testoversikt, brukertest og skjermbilder)
+- `fasit-inn/`: Irenes regneark med fasiten for testsettet
 - `_bmad-output/`: planleggingen (PRD, arkitektur, epics og stories) og specene for hver story
 - `.github/workflows/`: den automatiske sjekken med pytest og ruff
 - `.logs/`: logg over arbeidsøktene og åpne punkter

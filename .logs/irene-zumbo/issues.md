@@ -88,3 +88,6 @@
 - [x] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — story 3.9 står fortsatt som `review` i sprint-status, selv om #84 er merget (løst 2026-12-01)
 - [ ] 2026-12-01 [skjermbilder-utvikling](955-2026-12-01-19-54-03-skjermbilder-utvikling.md) — `epic-3` står som `in-progress` selv om alle stories i epic 3 er done
 - [ ] 2026-12-01 [skjermbilder-utvikling](955-2026-12-01-19-54-03-skjermbilder-utvikling.md) — Chromium-nedlasting utenfor repoet i `~/Library/Caches/ms-playwright/` (fra før regelen om å holde alt i arbeidsmappen)
+- [ ] 2026-12-02 [tester-pr-oppdatering-forslag-innleveringssjekk](952-2026-12-02-22-10-28-tester-pr-oppdatering-forslag-innleveringssjekk.md) — velge løsninger i docs/brukertest-forslag.md etter alle brukertestene
+- [ ] 2026-12-02 [tester-pr-oppdatering-forslag-innleveringssjekk](952-2026-12-02-22-10-28-tester-pr-oppdatering-forslag-innleveringssjekk.md) — avlesning-cache/ i hovedmappen er rester fra avlesningen 2.12 og kan slettes etter brukertesten
+- [ ] 2026-12-02 [tester-pr-oppdatering-forslag-innleveringssjekk](952-2026-12-02-22-10-28-tester-pr-oppdatering-forslag-innleveringssjekk.md) — følge README fra en ny klone etter endringene i #77 (story 7.6), før 6.12

@@ -22,13 +22,13 @@ Fem personer uten medisinsk bakgrunn prøver appen én og én. Hver får én opp
 - [ ] Testpersoner kan bruke egen telefon på samme Wi-Fi (appen startet med `--host 0.0.0.0`).
 - [ ] Start hver testperson på forsiden.
 
-| Oppgave | Fasit (skrives før testen) | Status |
-|---|---|---|
-| 1. Influensa 2025/2026, alle aldre | Hovedtrekk: andelen positive stiger gjennom høsten til toppen på 28,8 % i uke 51, og faller så utover våren til rundt 1 % i mai (0,9 % i uke 18, 1,0 % i uke 19 og 0,8 % i uke 20). Varsel: nei. | Forslag – Irene bekrefter før testen |
-| 2. Influensa 2024/2025, alle aldre | Hovedtrekk: toppen er 34,6 % i uke 8 i 2025, altså senere og høyere enn i 2025/2026. Varsel: ja, fordi perioden går over 1. mars 2025 (R5), så tallene før og etter kan ikke sammenlignes direkte. | Forslag – Irene bekrefter før testen |
-| 3. RSV, 0–4 år, sesongen som pågår | Fylles inn fra appen samme dag: andel i siste uke med tall … % (uke …). Varsel: … | Forslag – Irene bekrefter før testen |
-| 4. «Andel positive» | Hvor mange prosent av de testede som hadde en positiv prøve. | Forslag – Irene bekrefter før testen |
-| 5. Kilde og tidspunkt | Kilde: FHIs kildetekst slik appen viser den under grafen og tabellen, for influensa: «Kilde: MSIS-labdatabase og Referanselaboratoriet for influensa, Folkehelseinstituttet (FHI). Tabell 724 «RESPIaggr Influensa antall og andel».» (RSV: tabell 729, SARS-CoV-2: tabell 731.) Tidspunkt: Fylles inn fra appen samme dag. | Forslag – Irene bekrefter før testen |
+| Oppgave | Fasit (skrives før testen) |
+|---|---|
+| 1. Influensa 2025/2026, alle aldre | Hovedtrekk: andelen positive stiger gjennom høsten til toppen på 28,8 % i uke 51, og faller så utover våren til rundt 1 % i mai (0,9 % i uke 18, 1,0 % i uke 19 og 0,8 % i uke 20). Varsel: nei. |
+| 2. Influensa 2024/2025, alle aldre | Hovedtrekk: toppen er 34,6 % i uke 8 i 2025, altså senere og høyere enn i 2025/2026. Varsel: ja, fordi perioden går over 1. mars 2025 (R5), så tallene før og etter kan ikke sammenlignes direkte. |
+| 3. RSV, 0–4 år, sesongen som pågår | Andel i siste uke med tall: 3,1 % (uke 46, 12 positive av 393 testede). Varsel: nei. Lest av appen 2.12.2026 kl. 12:48. |
+| 4. «Andel positive» | Hvor mange prosent av de testede som hadde en positiv prøve. |
+| 5. Kilde og tidspunkt | Kilde slik appen viser den på RSV-siden: «Kilde: MSIS-labdatabase og Referanselaboratoriet for RS-virus, Folkehelseinstituttet (FHI). Tabell 729 «RESPIaggr RSV antall og andel».» Tidspunkt: «Hentet 02.12.2026 kl. 12:48.» (Influensa: tabell 724, SARS-CoV-2: tabell 731.) Lest av appen 2.12.2026 kl. 12:48. |
 
 ## Introduksjon (les høyt)
 

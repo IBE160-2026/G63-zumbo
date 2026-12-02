@@ -45,10 +45,34 @@ def test_hver_tekst_har_høyst_tre_setninger(begrep: begreper.Begrep) -> None:
     assert 1 <= setninger(begrep.tekst) <= 3, begrep.tekst
 
 
-def test_setningstellingen() -> None:
-    assert setninger("Én. To? Tre!") == 3
-    assert setninger("Perioden går over 1. mars 2025. Da kom alle med.") == 2
-    assert setninger("Andelen er 5 %. Den kan endre seg.") == 2
+SETNINGSSTARTER = {
+    "andel-positive": ["Andel positive viser", "Ble 1 000", "Andelen påvirkes"],
+    "test-og-positiv-prove": ["Tester er antall", "En person telles", "En positiv"],
+    "sesong": ["En sesong går", "Det er omtrent", "FHIs egne ukerapporter"],
+    "aldersgruppe": ["Du kan se", "Virus rammer", "Jo smalere"],
+    "overvakingstype": ["Appen viser tall", "Fyrtårnsystemet er", "Appen bruker"],
+    "msis": ["MSIS står for", "Laboratoriene sender", "Appen viser bare"],
+    "tynt-datagrunnlag": ["Varselet betyr", "Det kan skyldes", "Da kom alle"],
+}
+"""Begynnelsen på hver setning i appens begrepstekster, talt for hånd.
+
+«Ble 1 000 personer», «5 %» og «1. mars 2025» står midt i en setning og er
+de vanskelige tilfellene for `setninger`."""
+
+
+@pytest.mark.parametrize("begrep", BEGREPER, ids=lambda b: b.nøkkel)
+def test_setningstellingen(begrep: begreper.Begrep) -> None:
+    """`setninger` teller setningene i appens egne tekster riktig.
+
+    Testen bruker tekstene i `begreper.py`, ikke egne eksempler. Den feiler
+    hvis en tekst får en setning mer eller mindre uten at lista over er rettet,
+    og hvis `setninger` teller feil, for eksempel deler ved «1. mars».
+    """
+    starter = SETNINGSSTARTER[begrep.nøkkel]
+    assert begrep.tekst.startswith(starter[0]), begrep.tekst
+    for start in starter[1:]:
+        assert re.search(rf"[.!?] {re.escape(start)}", begrep.tekst), start
+    assert setninger(begrep.tekst) == len(starter), begrep.tekst
 
 
 def test_nøklene_er_unike_og_gyldige_som_html_id() -> None:

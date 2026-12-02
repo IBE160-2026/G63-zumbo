@@ -87,11 +87,29 @@ def kontrast(a: str, b: str) -> float:
     return (lys + 0.05) / (mørk + 0.05)
 
 
-def test_kontrastberegningen() -> None:
-    assert kontrast("#000000", "#FFFFFF") == pytest.approx(21)
-    assert kontrast("#FFFFFF", "#FFFFFF") == pytest.approx(1)
-    # Kjent verdi: #767676 er den lyseste grå med 4,5:1 mot hvitt.
-    assert kontrast("#767676", "#FFFFFF") == pytest.approx(4.54, abs=0.01)
+@pytest.mark.parametrize(
+    ("forgrunn", "bakgrunn", "forventet"),
+    [
+        ("--tekst", "--bakgrunn", 15.91),
+        ("--hovedfarge", "--bakgrunn", 5.63),
+        ("--varselfarge", "--bakgrunn", 4.50),
+        ("--tekst", "--varselbakgrunn", 11.44),
+        ("--varsellenke", "--varselbakgrunn", 7.58),
+        ("--varselfarge", "--varselbakgrunn", 3.24),
+        ("--hovedfarge", "--varselbakgrunn", 4.05),
+    ],
+)
+def test_kontrastberegningen(forgrunn: str, bakgrunn: str, forventet: float) -> None:
+    """`kontrast` gir riktig verdi for fargene i appens `style.css`.
+
+    De forventede verdiene er regnet ut på forhånd med formelen i WCAG 2.1,
+    uavhengig av `kontrast`, for fargene slik de står i stilen 2.12.2026.
+    Testen feiler hvis en farge i stilen endres, eller hvis `luminans` eller
+    `kontrast` regner feil. `test_kontrasten_holder_grensene` sjekker bare at
+    grensen holder, og ville ikke merket en feil som gir for høy kontrast.
+    """
+    v = variabler()
+    assert kontrast(v[forgrunn], v[bakgrunn]) == pytest.approx(forventet, abs=0.01)
 
 
 def test_fargene_er_fhis_palett() -> None:

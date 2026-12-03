@@ -76,9 +76,9 @@ development_status:
   4-6-hente-nyeste-tall-nå: done
   epic-4-retrospective: optional
 
-  epic-5: backlog
+  epic-5: in-progress
   5-1-brukertesting-med-fem-personer-irene: backlog
-  5-2-skrive-om-ord-etter-brukertestingen: backlog
+  5-2-skrive-om-ord-etter-brukertestingen: in-progress
   epic-5-retrospective: optional
 
   epic-6: done

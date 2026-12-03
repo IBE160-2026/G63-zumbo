@@ -71,13 +71,16 @@
 {% if resultat.regelutslag %}
 <section class="varsel" aria-labelledby="varseltittel">
   <h2 id="varseltittel"><span class="varselikon" aria-hidden="true">⚠︎</span> For tynt datagrunnlag</h2>
-  <p>Tallene bør tolkes med forsiktighet fordi:</p>
-  <ul>
+  {#- Begrunnelsen står først, og første setning er uthevet. «Hva betyr
+      dette?» står nederst (Irenes beslutning 3.12.2026, funn 2 løsning B). -#}
+  <ul class="begrunnelser">
     {% for utslag in resultat.regelutslag %}
-    <li>{{ utslag.tekst }}</li>
+    {% set første, resten = utslag.tekst|første_setning %}
+    <li><strong>{{ første }}</strong>{% if resten %} {{ resten }}{% endif %}</li>
     {% endfor %}
   </ul>
-  <p><a href="#{{ tynt_datagrunnlag }}" class="begrepslenke">Hva betyr dette?</a></p>
+  <p>Tallene bør derfor tolkes med forsiktighet.</p>
+  <p class="varselbegrep"><a href="#{{ tynt_datagrunnlag }}" class="begrepslenke">Hva betyr dette?</a></p>
 </section>
 {% endif %}
 {% if resultat.serie|har_andel %}
@@ -88,22 +91,34 @@
     <canvas id="graf" role="img" aria-label="{{ alternativ }}" data-tekst-x="Uke" data-tekst-y="Andel positive (%)" data-tekst-usikker="usikker uke" data-tekst-tester="Tester" data-tekst-positive="Positive prøver" data-tekst-andel="Andel positive">{{ alternativ }}</canvas>
   </div>
   <p class="grafreserve">{{ alternativ }}</p>
+  {#- Symbolene forklares bare når det finnes usikre uker (Irenes beslutning
+      3.12.2026, funn 3 løsning A). Uten usikre uker kan en uke likevel mangle
+      andel når antall positive er skjult. -#}
+  {% if har_usikker %}
   <p class="grafforklaring"><span aria-hidden="true">●</span> Sikker uke <span aria-hidden="true">○</span> Usikker uke: færre enn 30 tester eller flere positive prøver enn tester. Uker uten andel (skjult antall tester eller 0 tester) gir brudd i linjen.</p>
+  {% else %}
+  <p class="grafforklaring">Alle ukene har nok tester.{% if uker|selectattr("andel", "none")|list %} Uker med skjulte tall gir brudd i linjen.{% endif %}</p>
+  {% endif %}
   <script type="application/json" id="grafdata">{{ resultat.serie|grafdata|tojson }}</script>
 </figure>
 {% endif %}
 
 <section class="tall" aria-labelledby="tabelltittel">
   <h2 id="tabelltittel">Tallene uke for uke</h2>
+  {#- Hintet vises bare når tabellen er bredere enn boksen. app.js fjerner
+      `hidden` (Irenes beslutning 3.12.2026, funn 4b løsning A). -#}
+  <p class="rullehint" hidden>Rull sidelengs i tabellen for å se alle kolonnene <span aria-hidden="true">→</span></p>
   <div class="tabellboks" role="region" aria-labelledby="tabelltekst" tabindex="0">
     <table>
       <caption id="tabelltekst">{{ resultat.utvalg|utvalgstekst }}</caption>
       <thead>
         <tr>
+          {#- «Andel positive» er andre kolonne, så den synes uten å rulle
+              (funn 4b løsning B). -#}
           <th scope="col">Uke</th>
+          <th scope="col">Andel positive</th>
           <th scope="col">Tester</th>
           <th scope="col">Positive prøver</th>
-          <th scope="col">Andel positive</th>
         </tr>
       </thead>
       <tbody>
@@ -113,9 +128,9 @@
             {%- if u.usikker %}<span aria-hidden="true">*</span><span class="for-skjermleser"> (usikker uke)</span>{% endif %}
             {%- if u.flere_positive_enn_tester %}<span aria-hidden="true">†</span><span class="for-skjermleser"> (flere positive prøver enn tester)</span>{% endif -%}
           </th>
+          <td>{{ u|andelstekst }}</td>
           <td>{{ u.tester|tall }}</td>
           <td>{{ u.positive|tall }}</td>
-          <td>{{ u|andelstekst }}</td>
         </tr>
         {% endfor %}
       </tbody>

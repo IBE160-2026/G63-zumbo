@@ -189,7 +189,7 @@ def test_hint_når_tabellen_kan_rulles_sidelengs() -> None:
     assert mal.index('class="rullehint"') < mal.index('class="tabellboks"')
     kode = (STATIC / "app.js").read_text(encoding="utf-8")
     assert 'document.querySelector(".rullehint")' in kode
-    assert "hint.hidden = boks.scrollWidth <= boks.clientWidth;" in kode
+    assert "hint.hidden = boks.scrollWidth - boks.clientWidth <= 1;" in kode
     assert "font-size: 0.9rem" in _blokk(".rullehint")
 
 

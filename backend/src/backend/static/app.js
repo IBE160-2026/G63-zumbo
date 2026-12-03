@@ -29,7 +29,8 @@
     return;
   }
   const oppdater = () => {
-    hint.hidden = boks.scrollWidth <= boks.clientWidth;
+    // 1 px slingringsmonn, fordi bredden rundes til hele piksler.
+    hint.hidden = boks.scrollWidth - boks.clientWidth <= 1;
   };
   oppdater();
   if ("ResizeObserver" in window) {

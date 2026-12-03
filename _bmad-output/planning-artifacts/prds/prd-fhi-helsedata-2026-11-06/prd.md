@@ -126,7 +126,7 @@ Hovedskjermen er én side. Fra 25. november 2026 er dette resultatsiden, og appe
 │    Aldersgruppe: [ Alle aldersgrupper ▾ ]        [ Vis tallene ]   │
 ├────────────────────────────────────────────────────────────────────┤
 │ ⚠ 2  VARSEL: For tynt datagrunnlag                                 │
-│    • [fet] Utvalget har bare 6 positive prøver. [/fet] Minst 20.   │
+│    • [fet]Utvalget har bare 6 positive prøver.[/fet] Det trengs …  │
 │    Tallene bør derfor tolkes med forsiktighet.                     │
 │    [ Hva betyr dette? ]                                            │
 ├──────────────────────────────────────────┬─────────────────────────┤

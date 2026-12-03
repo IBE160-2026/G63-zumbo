@@ -242,7 +242,9 @@ def første_setning(tekst: str) -> tuple[str, str]:
     første setning (Irenes beslutning 3.12.2026, funn 2 løsning B).
 
     En setning slutter med punktum, mellomrom og stor bokstav, så «1. mars»
-    deles ikke. Teksten selv endres ikke, og KI-prompten bruker den hele.
+    deles ikke. En setning som begynner med et tall, regnes derfor ikke som ny
+    setning. Ingen av regeltekstene i R1–R5 gjør det. Teksten selv endres ikke,
+    og KI-prompten bruker den hele.
     """
     deler = _SETNINGSSLUTT.split(tekst, maxsplit=1)
     if len(deler) == 1:

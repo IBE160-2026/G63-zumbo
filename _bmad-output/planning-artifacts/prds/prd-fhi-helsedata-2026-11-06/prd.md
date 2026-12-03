@@ -126,16 +126,16 @@ Hovedskjermen er én side. Fra 25. november 2026 er dette resultatsiden, og appe
 │    Aldersgruppe: [ Alle aldersgrupper ▾ ]        [ Vis tallene ]   │
 ├────────────────────────────────────────────────────────────────────┤
 │ ⚠ 2  VARSEL: For tynt datagrunnlag                                 │
-│    Tallene bør tolkes med forsiktighet fordi:                      │
-│    • Bare 6 positive prøver så langt i sesongen (grensen er 20)    │
+│    • [fet] Utvalget har bare 6 positive prøver. [/fet] Minst 20.   │
+│    Tallene bør derfor tolkes med forsiktighet.                     │
 │    [ Hva betyr dette? ]                                            │
 ├──────────────────────────────────────────┬─────────────────────────┤
 │ 3  GRAF                                  │ 4  TABELL               │
-│ Andel positive (%)                       │ Uke  Tester Pos. Andel  │
-│  20 ┤            ●──●                    │ 40   1 210   12  1,0 %  │
-│  10 ┤      ●──●─╯    ╲●                  │ 41   1 305   15  1,1 %  │
+│ Andel positive (%)                       │ Uke  Andel Tester Pos.  │
+│  20 ┤            ●──●                    │ 40   1,0 %  1 210  12   │
+│  10 ┤      ●──●─╯    ╲●                  │ 41   1,1 %  1 305  15   │
 │   0 ┼──●──●            ○ ← usikker uke   │ ...                     │
-│     40  44  48  52  4   8                │ 7       24    5 20,8 %* │
+│     40  44  48  52  4   8                │ 7*  20,8 %     24   5   │
 │  ● = sikker uke  ○ = usikker uke         │ * færre enn 30 tester   │
 ├──────────────────────────────────────────┴─────────────────────────┤
 │ Kilde: MSIS-labdatabase og Referanselaboratoriet for influensa,    │
@@ -252,6 +252,7 @@ Appen viser andel positive uke for uke som en linjegraf. Realiserer UJ-1.
 - Punktene blir mindre jo smalere grafen er, slik at de ikke overlapper på smale skjermer. *Endret 24. november 2026: Irenes beslutning.*
 - Når brukeren holder musa over et punkt, viser den lille boksen (verktøytipset) uka, antall tester, antall positive prøver og andelen, med de samme tallene som i tabellen. *Endret 24. november 2026: Irenes beslutning.*
 - Grafen og tabellen henger sammen. Peker brukeren på en uke i grafen, markeres samme rad i tabellen. Peker brukeren på eller går med tastaturet til en rad i tabellen, markeres punktet i grafen. Markeringen er ikke bare farge: raden får fet skrift og strek over og under, og punktet blir større og får verktøytipset. *Endret 24. november 2026: Irenes beslutning.*
+- Under grafen står en kort tekst. Har utvalget usikre uker, forklarer den fylt og åpen sirkel (FR-10). Uten usikre uker står «Alle ukene har nok tester.» i stedet for symbolene, slik at teksten ikke leses som at grafen bare viser sikre uker. Mangler en uke andel fordi antall positive er skjult, står også «Uker med skjulte tall gir brudd i linjen.» *Endret 3. desember 2026: Irenes beslutning etter brukertesten.*
 
 #### FR-10: Markere usikre uker
 
@@ -261,14 +262,15 @@ Appen markerer usikre uker (færre enn 30 tester, skjult antall tester, eller fl
 - Uker med flere positive prøver enn tester viser andelen som den er (over 100 %). De markeres som usikre og får en egen fotnote på enkel norsk: «Flere positive prøver enn tester denne uka. Det kan skyldes hvordan prøvene er registrert. Tolk tallet med forsiktighet.» De telles ikke i R2, som bare teller uker med færre enn 30 tester (FR-15). *Endret 24. november 2026: Irenes beslutning i story 2.4. Fotnoten: Endret 24. november 2026: Irenes beslutning.*
 - En uke med 0 tester og flere enn 0 positive er usikker og får fotnoten, men ingen andel, fordi andelen ikke kan regnes ut. *Endret 24. november 2026: Irenes beslutning.*
 - Usikre uker skilles fra andre uker med form (for eksempel åpen sirkel i stedet for fylt), ikke bare med farge.
-- Grafen har en forklaring som sier hva markeringen betyr. Forklaringen av fylt og åpen sirkel vises alltid under grafen, også når ingen uke er usikker. Når ingen uke har en andel, vises ingen graf og heller ingen forklaring. *Endret 24. november 2026: Irenes beslutning.*
+- Grafen har en forklaring som sier hva markeringen betyr. Forklaringen av fylt og åpen sirkel vises under grafen bare når minst én uke er usikker. Uten usikre uker står «Alle ukene har nok tester.» (FR-9). Når ingen uke har en andel, vises ingen graf og heller ingen forklaring. *Endret 24. november 2026: Irenes beslutning.* *Endret 3. desember 2026: Irenes beslutning etter brukertesten.*
 - I tabellen er usikre uker merket med tegn og fotnote.
 
 #### FR-11: Vise tabell
 
 Appen viser tallene i en tabell ved siden av eller under grafen.
 
-- Kolonner: uke, tester, positive prøver og andel positive.
+- Kolonner i denne rekkefølgen: uke, andel positive, tester og positive prøver. Andel positive står som andre kolonne, slik at den synes uten å rulle på mobil. *Endret 3. desember 2026: Irenes beslutning etter brukertesten.*
+- Er tabellen bredere enn skjermen, står «Rull sidelengs i tabellen for å se alle kolonnene» over tabellen. Hintet vises ikke når hele tabellen får plass. *Endret 3. desember 2026: Irenes beslutning etter brukertesten.*
 - Tallene i tabellen er de samme som i grafen.
 - Skjulte verdier vises som «skjult» eller «mangler», ikke som 0. «mangler» brukes bare når et tall er skjult. En uke med 0 tester viser «kan ikke regnes ut» i kolonnen for andel positive. *Endret 24. november 2026: Irenes beslutning.*
 - Andelen vises med én desimal og komma, for eksempel «20,8 %». *Endret 24. november 2026: Irenes beslutning.*
@@ -349,10 +351,11 @@ Appen viser varsel når utvalget har minst én uke som starter før 1. mars 2025
 Når minst én kontrollregel slår inn, viser appen varselet over grafen. Varselet sier hvilke regler som slo inn.
 
 - Varselet lister hver regel som slo inn, med en setning på enkel norsk og de faktiske tallene, for eksempel «6 av 20 uker har færre enn 30 tester».
+- Overskriften er «For tynt datagrunnlag» for alle regler. Begrunnelsen står rett under overskriften, og første setning i hver begrunnelse er uthevet med fet skrift. Deretter står «Tallene bør derfor tolkes med forsiktighet.», og lenken «Hva betyr dette?» står nederst. Teksten til hver regel er den samme som før, og KI-prompten bruker den uendret. *Endret 3. desember 2026: Irenes beslutning etter brukertesten.*
 - Når ingen regel slår inn, vises ikke varselet.
 - Varselet skilles fra resten av siden med ikon og overskrift, ikke bare med farge.
 - Varselet har FHIs Rød 3 (#FBD1CD) som bakgrunn, slik at det er tydelig rosa. Rammen og ikonet har Rød 1 (#D14641), og ikonet har minst 3:1 kontrast mot bakgrunnen. *Endret 24. november 2026: Irenes beslutning.*
-- Varselet har en lenke til begrepsforklaringen for «for tynt datagrunnlag». Lenken har FHIs Blå 1 (#393C61) og er understreket. Kontrasten mot den rosa bakgrunnen er 7,6:1, over kravet på 4,5:1. *Endret 24. november 2026: Irenes beslutning.*
+- Varselet har en lenke til begrepsforklaringen for «for tynt datagrunnlag», nederst i varselet. Lenken har FHIs Blå 1 (#393C61) og er understreket. Kontrasten mot den rosa bakgrunnen er 7,6:1, over kravet på 4,5:1. *Endret 24. november 2026: Irenes beslutning.*
 - For hvert tilfelle i testsettet (SM-3) gir R1–R5 riktig resultat og riktig begrunnelse.
 
 ### 6.6 KI-forklaring
@@ -510,6 +513,8 @@ Alle automatiske tester kjører uten nett og uten KI-nøkkel. De bruker lagrede 
 #### NFR-11: Mobil og PC
 
 Hentet fra `docs/sjekkliste.md` og bekreftet av gruppen 20. november 2026. Hovedskjermen kan brukes på mobil (fra 360 piksler bredde) og PC uten vannrett rulling.
+
+- Det gjelder også med 200 % tekststørrelse. Kortene på forsiden er aldri bredere enn skjermen, og lange ord deles med bindestrek etter norske regler (`lang="nb"`), ikke midt i ordet. Tabellen kan rulle sidelengs inni sin egen boks (FR-11). *Endret 3. desember 2026: Irenes beslutning etter brukertesten.*
 
 ## 8. Ikke-mål
 

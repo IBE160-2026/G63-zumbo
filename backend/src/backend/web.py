@@ -234,6 +234,22 @@ def alternativtekst(serie: Dataserie) -> str:
     return tekst
 
 
+_SETNINGSSLUTT = re.compile(r"\.\s+(?=[A-ZÆØÅ])")
+
+
+def første_setning(tekst: str) -> tuple[str, str]:
+    """Deler en regeltekst i første setning og resten, så varselet kan utheve
+    første setning (Irenes beslutning 3.12.2026, funn 2 løsning B).
+
+    En setning slutter med punktum, mellomrom og stor bokstav, så «1. mars»
+    deles ikke. Teksten selv endres ikke, og KI-prompten bruker den hele.
+    """
+    deler = _SETNINGSSLUTT.split(tekst, maxsplit=1)
+    if len(deler) == 1:
+        return tekst, ""
+    return deler[0] + ".", deler[1]
+
+
 maler = Jinja2Templates(directory=MAPPE / "templates")
 maler.env.filters.update(
     tall=tall,
@@ -245,6 +261,7 @@ maler.env.filters.update(
     utvalgstekst=utvalgstekst,
     grafdata=grafdata,
     har_andel=har_andel,
+    første_setning=første_setning,
     alternativtekst=alternativtekst,
     avsnitt=avsnitt,
     forklaringsadresse=forklaringsadresse,

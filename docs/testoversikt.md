@@ -1,8 +1,8 @@
 # Testoversikt
 
-*Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker. Oppdatert igjen samme dag: «Les mer hos FHI» (story 3.9) og testsettet mot fasiten (story 7.2 og 7.3).*
+*Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker. Oppdatert igjen samme dag: «Les mer hos FHI» (story 3.9) og testsettet mot fasiten (story 7.2 og 7.3). Oppdatert 3. desember 2026: story 5.2 del 1 (varselet, forklaringen under grafen, kolonnerekkefølgen, rullehintet og 200 % tekst).*
 
-Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 553 testfunksjoner i 31 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
+Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 559 testfunksjoner i 31 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
 
 **Merking:**
 
@@ -481,7 +481,7 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 - `test_andel_som_mangler_vises_som_mangler`: En andel som mangler, vises som «mangler».
 - `test_uke_vises_som_uke_og_nummer`: Uka vises som «uke 50».
 - `test_tidspunkt_i_norsk_tid`: Tidspunktet vises i norsk tid.
-- `test_tabellen_har_kolonnene_og_en_rad_per_uke`: Tabellen har de fire kolonnene og én rad per uke.
+- `test_tabellen_har_kolonnene_og_en_rad_per_uke`: Tabellen har de fire kolonnene, med «Andel positive» som andre kolonne, og én rad per uke.
 - `test_lagrede_tall_vises_uten_kall_til_fhi`: Lagrede tall vises uten kall til FHI.
 - `test_skjulte_verdier_vises_som_skjult_og_mangler`: Skjulte verdier vises som «skjult» og «mangler».
 - `test_uke_med_0_tester_viser_kan_ikke_regnes_ut`: En uke med 0 tester viser «kan ikke regnes ut».
@@ -510,7 +510,8 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 - `test_manglende_uker_er_null`: Manglende uker er `null` i grafen, ikke 0.
 - `test_usikre_uker_er_markert_også_flere_positive_enn_tester`: Usikre uker er markert, også uker med flere positive enn tester.
 - `test_grafen_har_forklaring_av_markeringen`: Grafen forklarer markeringene.
-- `test_forklaringen_vises_også_uten_usikre_uker`: Forklaringen vises også uten usikre uker.
+- `test_uten_usikre_uker_står_alle_ukene_har_nok_tester`: Uten usikre uker står «Alle ukene har nok tester.» under grafen, ikke symbolene.
+- `test_uten_usikre_uker_men_med_skjulte_positive_nevnes_bruddet`: Uten usikre uker, men med skjult antall positive, sier teksten også at uker med skjulte tall gir brudd i linjen.
 - `test_app_js_gir_usikre_uker_åpen_sirkel`: `app.js` gir usikre uker åpen sirkel og brudd for manglende uker.
 - `test_grafen_har_tittel_med_utvalget`: Grafen har utvalget som tittel.
 - `test_alternativtekst_med_utvalg_og_hovedtrekk`: Alternativteksten har utvalget og hovedtrekkene.
@@ -531,7 +532,10 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 ### Varselet – `test_web_varsel.py`
 
 - `test_varsel_med_r1_og_r5_samtidig`: Varselet viser R1 og R5 samtidig.
-- `test_varsel_har_ikon_og_overskrift`: Varselet har ikon og overskrift.
+- `test_varsel_har_ikon_og_overskrift`: Varselet har ikon og overskriften «For tynt datagrunnlag», og ikke lenger «Tallene bør tolkes med forsiktighet fordi:».
+- `test_begrunnelsen_står_først_og_lenken_nederst`: Begrunnelsen står rett under overskriften, deretter «Tallene bør derfor tolkes med forsiktighet.», og «Hva betyr dette?» nederst.
+- `test_første_setning_i_begrunnelsen_er_uthevet`: Første setning i hver begrunnelse er uthevet, og hele regelteksten står uendret i punktet.
+- `test_første_setning`: Filteret `første_setning` deler regelteksten etter første setning, men ikke ved «1. mars».
 - `test_varselet_står_over_grafen_og_tabellen`: Varselet står over grafen og tabellen.
 - `test_varsel_med_ekte_regel_r5_fra_lagrede_tall`: Lagrede tall fra 2024/2025 gir varsel med R5.
 - `test_varsel_med_ekte_regel_r1_fra_lagrede_tall`: Lagrede tall med få positive gir varsel med R1.
@@ -620,6 +624,8 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 - `test_app_js_leser_graffargene_og_skriften_fra_variablene`: `app.js` leser graffarger og skrift fra CSS-variablene.
 - `test_synlig_fokusmarkering_på_alt_som_kan_nås_med_tab`: Alt som kan nås med Tab, har synlig fokusmarkering.
 - `test_smal_skjerm_uten_vannrett_rulling`: Smale skjermer får ikke vannrett rulling.
+- `test_lange_ord_deles_med_bindestrek_ikke_midt_i`: Lange ord deles med bindestrek (`hyphens: auto` og `lang="nb"`), og `overflow-wrap` er fjernet.
+- `test_hint_når_tabellen_kan_rulles_sidelengs`: Hintet om å rulle tabellen sidelengs står over tabellen, er skjult i malen og vises av `app.js` bare når tabellen er bredere enn boksen.
 - `test_skriftene_ligger_lokalt_med_lisens`: Skriftene ligger lokalt med lisens, ikke hos Google.
 - `test_overskrifter_i_fraunces_og_tekst_i_poppins`: Overskrifter er i Fraunces og tekst i Poppins.
 - `test_alle_skjemafelt_har_label`: Alle skjemafelt har `label`.
@@ -630,7 +636,7 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 - ◦ `test_varselets_overskrift_er_uendret`: Overskriften i varselet står i malen.
 - `test_chatbotteksten_står_nederst_på_forsiden`: Chatbot-teksten står nederst på forsiden.
 - `test_chatbotteksten_står_ikke_på_resultatsiden`: Chatbot-teksten står ikke på resultatsiden.
-- `test_kortene_står_i_rutenett_og_er_én_lenke`: Kortene står i rutenett, og hvert kort er én lenke.
+- `test_kortene_står_i_rutenett_og_er_én_lenke`: Kortene står i rutenett, og hvert kort er én lenke. Et kort er aldri bredere enn skjermen (`min(14rem, 100%)`).
 - `test_varselet_er_rosa_med_ramme_og_ikon_i_rød_1`: Varselet er rosa med ramme og ikon i FHIs Rød 1.
 - `test_markert_rad_er_ikke_bare_farge`: En markert rad vises med mer enn farge.
 

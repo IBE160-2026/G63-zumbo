@@ -248,9 +248,9 @@ def test_tallene_på_siden_er_like_fasiten(
         ukenummer = int(uke["uke"][-2:])
         assert rad[0] == f"uke {ukenummer}", uke["uke"]
         assert rad[1:] == [
+            _andel(uke["påvisninger"], uke["testede"]),
             _tall(uke["testede"]),
             _tall(uke["påvisninger"]),
-            _andel(uke["påvisninger"], uke["testede"]),
         ], uke["uke"]
 
 

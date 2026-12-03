@@ -114,13 +114,13 @@ def test_jsonblokken_har_samme_tall_som_tabellen(
     rader = zip(graf["uker"], graf["andel"], graf["andel_tekst"], tabell, strict=True)
     for uke, andel, andel_tekst, rad in rader:
         assert re.match(rf"{uke}(\D|$)", rad[0])
-        assert andel_tekst == rad[3]
+        assert andel_tekst == rad[1]
         if andel is not None:
-            assert _som_tabell(andel) == rad[3]
+            assert _som_tabell(andel) == rad[1]
     # Verktøytipset viser tester og positive slik tabellen gjør (Irenes
     # beslutning 24.11.2026).
-    assert graf["tester_tekst"] == [rad[1] for rad in tabell]
-    assert graf["positive_tekst"] == [rad[2] for rad in tabell]
+    assert graf["tester_tekst"] == [rad[2] for rad in tabell]
+    assert graf["positive_tekst"] == [rad[3] for rad in tabell]
     # Radene har samme nummer som ukene i grafen, så de kan markeres sammen.
     tbody = html[html.index("<tbody>") : html.index("</tbody>")]
     indekser = re.findall(r'<tr data-indeks="(\d+)">', tbody)
@@ -178,16 +178,41 @@ def test_grafen_har_forklaring_av_markeringen(klient: TestClient, mappe: Path) -
     assert "Uker uten andel (skjult antall tester eller 0 tester) gir brudd" in tekst
 
 
-def test_forklaringen_vises_også_uten_usikre_uker(
+def test_uten_usikre_uker_står_alle_ukene_har_nok_tester(
     klient: TestClient, mappe: Path
 ) -> None:
-    # Irenes beslutning 24.11.2026: forklaringen av fylt og åpen sirkel vises
-    # alltid. De ekte tallene for 2025/2026 har ingen usikre uker.
+    # Irenes beslutning 3.12.2026 etter brukertesten (funn 3, løsning A):
+    # symbolene forklares bare når det finnes usikre uker. Endrer beslutningen
+    # fra 24.11.2026. De ekte tallene for 2025/2026 har ingen usikre uker.
     html = _side(klient, mappe, DATA)
     assert not any(_grafdata(html)["usikker"])
     forklaring = re.search(r'<p class="grafforklaring">(.*?)</p>', html, re.DOTALL)
     assert forklaring
-    assert "○ Usikker uke" in re.sub(r"<[^>]+>", "", forklaring[1])
+    assert forklaring[1] == "Alle ukene har nok tester."
+    assert "Sikker uke" not in html
+    assert "○" not in html
+
+
+def test_uten_usikre_uker_men_med_skjulte_positive_nevnes_bruddet(
+    klient: TestClient,
+) -> None:
+    """En uke med nok tester og skjult antall positive er ikke usikker, men
+    har ingen andel og gir brudd i linjen (FR-9)."""
+    serie = Dataserie(
+        UTVALG,
+        (Uke(2025, 40, 100, 10), Uke(2025, 41, 100, None), Uke(2025, 42, 100, 5)),
+    )
+    resultat = Resultat(UTVALG, serie, kilde=kildehenvisning(724, HENTET))
+    klient.app.state.tjeneste.svar = lambda utvalg, nå: resultat
+    html = klient.get(STI).text
+    graf = _grafdata(html)
+    assert not any(graf["usikker"])
+    assert None in graf["andel"]
+    forklaring = re.search(r'<p class="grafforklaring">(.*?)</p>', html, re.DOTALL)
+    assert forklaring
+    assert forklaring[1] == (
+        "Alle ukene har nok tester. Uker med skjulte tall gir brudd i linjen."
+    )
 
 
 def test_app_js_gir_usikre_uker_åpen_sirkel() -> None:

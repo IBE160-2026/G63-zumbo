@@ -1,5 +1,7 @@
 # KI-logg
 
+*Alle sessionen så langt gjennomgått 7. desember fylt inn der hvor det har vært mangler eller endret formatering. Der jeg ikke husket detaljene, ba jeg chatten om stikkord ut fra commits, PR-er og sesjonsloggene. Teksten og vurderingene har ikke blitt lagret inn i mappen før nå på enkelte steder.*
+
 ## Slik jobbet jeg
 Jeg brukte to KI-verktøy med ulike roller. Jeg bestemte hva appen skulle gjøre og hvorfor. Claude i chat hjalp meg å planlegge og foreslo hvordan det kunne gjøres. Claude Code skrev koden og testene. Jeg kontrollerte resultatet mot FHIs egne tall, mot fasiten jeg regnet ut selv, i nettleseren og med testpersoner.
 

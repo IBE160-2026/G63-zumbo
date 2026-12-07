@@ -442,7 +442,7 @@ def test_prompten_for_mal_1_er_uendret_og_mal_2_har_egen_fil() -> None:
 def _prompt(denne: Dataserie, forrige: Dataserie, pågår_: bool = True) -> str:
     return ki.lag_prompt_sammenligning(
         ((denne, ()), (forrige, ())),
-        kildehenvisning(724, HENTET),
+        (kildehenvisning(724, HENTET), kildehenvisning(724, HENTET)),
         pågår=pågår_,
         minste_uker=3,
     )
@@ -491,7 +491,7 @@ def test_prompten_har_begge_sesongene_og_varselet_med_sesong() -> None:
     utslag = Regelutslag("R4", "Utvalget har bare 1 uke med tall.")
     prompt = ki.lag_prompt_sammenligning(
         ((denne, (utslag,)), (forrige, ())),
-        kildehenvisning(729, HENTET),
+        (kildehenvisning(729, HENTET), kildehenvisning(729, HENTET)),
         pågår=True,
         minste_uker=3,
     )
@@ -508,10 +508,15 @@ def test_nøkkelen_for_mal_2_er_ulik_mal_1() -> None:
     denne = _serie("2026/2027", "rsv", (100, 1))
     forrige = _serie("2025/2026", "rsv", (100, 1))
     sesonger = ((denne, ()), (forrige, ()))
-    assert ki.nøkkel_sammenligning(sesonger, "m") != ki.nøkkel(denne, (), "m")
-    assert ki.nøkkel_sammenligning(sesonger, "m") == ki.nøkkel_sammenligning(
-        sesonger, "m"
-    )
+    kilder = (kildehenvisning(729, HENTET), kildehenvisning(729, HENTET))
+    prompt = ki.lag_prompt_sammenligning(sesonger, kilder, pågår=True, minste_uker=3)
+    nøkkel = ki.nøkkel_sammenligning(sesonger, prompt, "m")
+    assert nøkkel != ki.nøkkel(denne, (), "m")
+    assert nøkkel == ki.nøkkel_sammenligning(sesonger, prompt, "m")
+    # En annen regel om retning gir en annen prompt og derfor en ny nøkkel.
+    annen = ki.lag_prompt_sammenligning(sesonger, kilder, pågår=True, minste_uker=1)
+    assert annen != prompt
+    assert ki.nøkkel_sammenligning(sesonger, annen, "m") != nøkkel
 
 
 def test_forklaringen_for_mal_2_bruker_begge_sesongene(
@@ -587,3 +592,71 @@ def test_app_js_legger_ikke_etiketter_oppå_hverandre() -> None:
     kode = (Path(web.__file__).parent / "static" / "app.js").read_text(encoding="utf-8")
     assert "const kolliderer = (a) =>" in kode
     assert "if (inni(b) && !kolliderer(b))" in kode
+
+
+# --- Rettinger etter kodegjennomgangen ---
+
+
+def test_kilden_for_begge_sesongene(klient: TestClient) -> None:
+    tekst = _tekst(klient.get(STI).text)
+    assert "Sesongen 2026/2027: Kilde: MSIS-labdatabase" in tekst
+    assert "Sesongen 2025/2026: Kilde: MSIS-labdatabase" in tekst
+
+
+def test_hent_nyeste_vises_når_en_sesong_mangler_tall(
+    tmp_path: Path, fhi_mock: respx.MockRouter
+) -> None:
+    # Bare denne sesongen er lagret, og FHI svarer ikke for forrige.
+    mappe = tmp_path / "cache"
+    mellomlager.lagre_svar(
+        mappe, Utvalg(1, "rsv", "2026/2027", "alle"), RSV_DENNE["svar"], HENTET
+    )
+    fhi_mock.post(FHI_URL.format("729/data")).respond(status_code=503)
+    with _klient(mappe) as k:
+        html = k.get(STI).text
+    assert "Sesongen 2025/2026:" in _tekst(_blokk(html, "melding"))
+    assert 'action="/hent-nyeste"' in html
+    assert 'name="mal" value="2"' in html
+
+
+def test_resultat_med_mal_2_uten_virus_viser_feilmeldingen(klient: TestClient) -> None:
+    svar = klient.get("/resultat?mal=2&sesong=2026/2027&alder=alle")
+    assert svar.status_code == 200
+    assert "Velg et virus" in svar.text
+
+
+def test_hent_nyeste_tvinger_bare_denne_sesongen(tmp_path: Path) -> None:
+    kall: list[tuple[str, bool]] = []
+    tjeneste = Tjeneste(Innstillinger(None, "modell", tmp_path / "cache"))
+    tjeneste.sesonger = lambda nå: ("2025/2026", "2026/2027")  # type: ignore[method-assign]
+
+    def svar(utvalg: Utvalg, nå: datetime, tving: bool = False) -> web.Resultat:
+        kall.append((utvalg.sesong, tving))
+        return web.Resultat(utvalg)
+
+    tjeneste.svar = svar  # type: ignore[method-assign]
+    tjeneste.sammenligning("rsv", "alle", NÅ, tving=True)
+    assert kall == [("2026/2027", True), ("2025/2026", False)]
+
+
+def test_forklaringen_kaster_ikke_når_prompten_feiler(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def feil(*_: Any, **__: Any) -> str:
+        raise KeyError("ny plassholder")
+
+    monkeypatch.setattr(ki, "lag_prompt", feil)
+    monkeypatch.setattr(ki, "lag_prompt_sammenligning", feil)
+    tjeneste = Tjeneste(Innstillinger("nøkkel", "modell", tmp_path / "cache"))
+    serie = _serie("2026/2027", "rsv", (100, 1))
+    resultat = web.Resultat(
+        serie.utvalg, serie=serie, kilde=kildehenvisning(729, HENTET)
+    )
+    assert isinstance(tjeneste.forklaring(resultat, NÅ), ki.KiFeil)
+    sml = web.Sammenligning("rsv", "alle", resultat, resultat)
+    assert isinstance(tjeneste.forklaring_sammenligning(sml, NÅ), ki.KiFeil)
+
+
+def test_app_js_teller_radene_som_vises() -> None:
+    kode = (Path(web.__file__).parent / "static" / "app.js").read_text(encoding="utf-8")
+    assert '.replace("{antall}", slutt - start + 1)' in kode

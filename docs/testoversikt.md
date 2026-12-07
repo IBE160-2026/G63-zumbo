@@ -2,7 +2,7 @@
 
 *Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker. Oppdatert igjen samme dag: «Les mer hos FHI» (story 3.9) og testsettet mot fasiten (story 7.2 og 7.3). Oppdatert 3. desember 2026: story 5.2 del 1 (varselet, forklaringen under grafen, kolonnerekkefølgen, rullehintet og 200 % tekst). Oppdatert 7. desember 2026: story 5.3 (telefon: faner, nøkkeltall, R6, toppuka i grafen, kort tabell, «Du ser nå» og lenken til telefonen). Oppdatert samme dag: mal 2 (story 8.1 og 8.2).*
 
-Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 638 testfunksjoner i 34 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
+Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 644 testfunksjoner i 34 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
 
 **Merking:**
 
@@ -692,13 +692,19 @@ Story 8.1 og 8.2. Tallene sammenlignes med Irenes fasit for RSV 2025/2026 og 202
 - `test_regelen_om_retning_står_i_prompten_for_riktig_virus`: Influensa (10 %) og RSV og SARS-CoV-2 (3 uker med tall) får hver sin regel, og bare sin egen.
 - `test_ingen_grense_når_sesongen_er_avsluttet`: En avsluttet sesong har ingen grense for retning.
 - `test_prompten_har_begge_sesongene_og_varselet_med_sesong`: Prompten har ukene for begge sesongene og sesongen foran hvert regelutslag.
-- `test_nøkkelen_for_mal_2_er_ulik_mal_1`: Nøkkelen til lagrede forklaringer skiller mal 1 og mal 2.
+- `test_nøkkelen_for_mal_2_er_ulik_mal_1`: Nøkkelen til lagrede forklaringer skiller mal 1 og mal 2, og en annen regel om retning gir ny nøkkel.
 - `test_forklaringen_for_mal_2_bruker_begge_sesongene`: `/forklaring?mal=2` sender prompten for mal 2 til (en falsk) Claude.
 - `test_forklaringen_uten_nøkkel`: Uten nøkkel står meldingen om KI-nøkkel.
 - `test_hent_nyeste_for_mal_2_sender_tilbake_til_sammenlign`: «Hent nyeste tall nå» sender tilbake til `/sammenlign`.
 - `test_den_korte_tabellen_slutter_ved_siste_uke_med_tall`: Den korte tabellen på smal skjerm slutter ved siste uke med tall i denne sesongen.
 - ◦ `test_tabellboksen_holder_skjermlesertekstene_inne`: `.tabellboks` har `position: relative`, så siden ikke ruller vannrett.
 - ◦ `test_app_js_legger_ikke_etiketter_oppå_hverandre`: `app.js` flytter en etikett som ville treffe en annen.
+- `test_kilden_for_begge_sesongene`: Kildehenvisningen står for hver sesong, med hver sin hentetid.
+- `test_hent_nyeste_vises_når_en_sesong_mangler_tall`: Mangler en sesong tall, står meldingen med sesongen og knappen «Hent nyeste tall nå».
+- `test_resultat_med_mal_2_uten_virus_viser_feilmeldingen`: `/resultat?mal=2` uten virus viser feilmeldingen i stedet for å sende til forsiden.
+- `test_hent_nyeste_tvinger_bare_denne_sesongen`: «Hent nyeste tall nå» henter bare denne sesongen på nytt.
+- `test_forklaringen_kaster_ikke_når_prompten_feiler`: En feil i prompten gir KI-feilmeldingen, ikke 500, for både mal 1 og mal 2.
+- ◦ `test_app_js_teller_radene_som_vises`: Teksten under den korte tabellen sier hvor mange rader som faktisk vises.
 
 ### KI-forklaringene for mal 2 – `test_ki_mal2.py`
 

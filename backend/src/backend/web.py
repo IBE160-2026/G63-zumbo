@@ -583,15 +583,19 @@ def lag_app(
         """
         if not _har_valg(request, PARAMETRE):
             return RedirectResponse("/", status_code=303)
-        if request.query_params.get("mal") == "2":
-            # Mal 2 har sin egen side (FR-23, AD-9).
-            return RedirectResponse(
-                sammenligningsadresse(
-                    request.query_params.get("virus", ""),
-                    request.query_params.get("alder", "") or STANDARD_ALDERSGRUPPE,
-                ),
-                status_code=303,
+        if (
+            request.query_params.get("mal") == "2"
+            and request.query_params.get("virus", "").strip()
+        ):
+            # Mal 2 har sin egen side (FR-23, AD-9). Uten virus viser
+            # resultatsiden feilmeldingen som før (FR-5).
+            adresse = sammenligningsadresse(
+                request.query_params.get("virus", ""),
+                request.query_params.get("alder", "") or STANDARD_ALDERSGRUPPE,
             )
+            if request.query_params.get(NYESTE):
+                adresse += "&" + urlencode({NYESTE: request.query_params[NYESTE]})
+            return RedirectResponse(adresse, status_code=303)
         tjeneste: Tjeneste = request.app.state.tjeneste
         nå = klokke()
         sesonger = tjeneste.sesonger(nå)

@@ -56,6 +56,10 @@
   <p>{{ sml.melding }}</p>
 </div>
 {% endif %}
+{% if not har_tall %}
+{#- Uten tall kan brukeren prøve igjen, som i mal 1 (FR-25). -#}
+{{ hent_nyeste(2, valgt.virus, valgt.sesong, valgt.alder) }}
+{% endif %}
 {% endif %}
 
 {% if har_tall %}
@@ -158,7 +162,10 @@
     <p>* Usikker uke: færre enn 30 tester, skjult antall tester eller flere positive prøver enn tester.</p>
     <p>– Uka finnes ikke i den sesongen, for eksempel uke 53.</p>
   </div>
-  <p class="kilde">{{ sml.denne.kilde|kildetekst }}</p>
+  {#- Kilden for hver sesong, med hver sin hentetid (FR-12). -#}
+  {% for r in [sml.denne, sml.forrige] if r.kilde %}
+  <p class="kilde">Sesongen {{ r.utvalg.sesong }}: {{ r.kilde|kildetekst }}</p>
+  {% endfor %}
   <p class="justering">Tallene for den siste uka kan bli justert når flere prøvesvar kommer inn.</p>
   {{ hent_nyeste(2, valgt.virus, valgt.sesong, valgt.alder) }}
 </section>

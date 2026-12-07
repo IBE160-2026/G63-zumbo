@@ -88,7 +88,7 @@
     status.textContent = alle
       ? ""
       : status.dataset.tekst
-          .replace("{antall}", ANTALL)
+          .replace("{antall}", slutt - start + 1)
           .replace("{alle}", rader.length);
   };
   knapp.addEventListener("click", () => vis(!alle));

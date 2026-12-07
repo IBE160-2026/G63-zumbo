@@ -185,7 +185,7 @@ def lag_prompt(
 
 def lag_prompt_sammenligning(
     sesonger: Sequence[tuple[Dataserie, Sequence[Regelutslag]]],
-    kilde: Kildehenvisning,
+    kilder: Sequence[Kildehenvisning | None],
     pågår: bool,
     minste_uker: int,
 ) -> str:
@@ -222,19 +222,28 @@ def lag_prompt_sammenligning(
         utvalg=utvalg,
         uker=uker,
         regelutslag=regelutslag,
-        kildehenvisning=kildetekst(kilde),
+        # Kilden for hver sesong, med hver sin hentetid.
+        kildehenvisning="\n".join(
+            f"Sesongen {serie.utvalg.sesong}: {kildetekst(kilde)}"
+            for (serie, _), kilde in zip(sesonger, kilder, strict=True)
+            if kilde is not None
+        ),
     )
 
 
 def nøkkel_sammenligning(
-    sesonger: Sequence[tuple[Dataserie, Sequence[Regelutslag]]], modell: str
+    sesonger: Sequence[tuple[Dataserie, Sequence[Regelutslag]]],
+    prompt: str,
+    modell: str,
 ) -> str:
     """Nøkkelen til en lagret forklaring for mal 2 (AD-7). Som `nøkkel`, men med
-    begge sesongene og `mal: 2`, så den aldri blir lik nøkkelen for mal 1."""
+    begge sesongene, `mal: 2` og hele den utfylte prompten, så også regelen om
+    retning og tekstene rundt tallene er med. Hentetidspunktet står i prompten
+    for mal 2, så en ny henting gir ny forklaring."""
     innhold = {
         "mal": 2,
         "sesonger": [_innhold(s, r) for s, r in sesonger],
-        "prompt": _mal2(),
+        "prompt": prompt,
         "ukeformat": UKEFORMAT,
         "modell": modell,
     }

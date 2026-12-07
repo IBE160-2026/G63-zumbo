@@ -61,11 +61,14 @@ def _sesong(
 def prompt(nr: int) -> str:
     """Prompten appen lager for utvalg `nr` i dag."""
     virus, denne_fil, forrige_fil = UTVALG[nr]
-    denne, utslag_d, hentet = _sesong(virus, denne_fil, "2026/2027")
-    forrige, utslag_f, _ = _sesong(virus, forrige_fil, "2025/2026")
+    denne, utslag_d, hentet_d = _sesong(virus, denne_fil, "2026/2027")
+    forrige, utslag_f, hentet_f = _sesong(virus, forrige_fil, "2025/2026")
     return ki.lag_prompt_sammenligning(
         ((denne, utslag_d), (forrige, utslag_f)),
-        kildehenvisning(denne.utvalg.tabell, hentet),
+        (
+            kildehenvisning(denne.utvalg.tabell, hentet_d),
+            kildehenvisning(forrige.utvalg.tabell, hentet_f),
+        ),
         pågår=pågår(denne),
         minste_uker=kontrollregler.MINSTE_ANTALL_UKER,
     )

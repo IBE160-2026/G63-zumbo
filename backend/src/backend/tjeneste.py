@@ -263,7 +263,8 @@ class Tjeneste:
     ) -> Sammenligning:
         """Denne sesongen og forrige for mal 2 (FR-23, FR-24).
 
-        Hver sesong hentes som et utvalg i mal 1 med `svar`, så mellomlageret,
+        Med `tving` hentes bare denne sesongen på nytt. Hver sesong hentes som
+        et utvalg i mal 1 med `svar`, så mellomlageret,
         FR-8 og kontrollreglene virker som for mal 1, og ukene i en sesong er de
         samme som i mal 1. Uke 53 finnes bare i sesongen som har den, og telles
         derfor ikke som manglende i den andre (FR-24).
@@ -274,7 +275,8 @@ class Tjeneste:
             return Sammenligning(
                 virus, aldersgruppe, denne, None, melding=INGEN_FORRIGE
             )
-        forrige = self.svar(Utvalg(1, virus, sesonger[-2], aldersgruppe), nå, tving)
+        # Forrige sesong er avsluttet, så den hentes aldri tvunget (FR-25).
+        forrige = self.svar(Utvalg(1, virus, sesonger[-2], aldersgruppe), nå)
         return Sammenligning(virus, aldersgruppe, denne, forrige)
 
     def _svar(self, utvalg: Utvalg, nå: datetime, tving: bool = False) -> Resultat:
@@ -362,8 +364,8 @@ class Tjeneste:
         try:
             nøkkel = ki.nøkkel(serie, regelutslag, modell)
             prompt = ki.lag_prompt(serie, regelutslag, kilde)
-        except (OSError, ValueError) as feil:
-            logger.info("Prompten kunne ikke leses: %r", feil)
+        except Exception as feil:  # noqa: BLE001 – metoden kaster ikke (AD-6)
+            logger.info("Prompten kunne ikke lages: %r", feil)
             return ki.KiFeil()
         return self._forklaring(nøkkel, prompt, nå)
 
@@ -394,15 +396,17 @@ class Tjeneste:
         )
         modell = self._innstillinger.anthropic_model
         try:
-            nøkkel = ki.nøkkel_sammenligning(sesonger, modell)
             prompt = ki.lag_prompt_sammenligning(
                 sesonger,
-                denne.kilde,
+                (denne.kilde, forrige.kilde),
                 pågår=pågår(denne.serie),
                 minste_uker=kontrollregler.MINSTE_ANTALL_UKER,
             )
-        except (OSError, ValueError) as feil:
-            logger.info("Prompten kunne ikke leses: %r", feil)
+            # Nøkkelen er laget av den utfylte prompten, så også regelen om
+            # retning og kildene er med (AD-7).
+            nøkkel = ki.nøkkel_sammenligning(sesonger, prompt, modell)
+        except Exception as feil:  # noqa: BLE001 – metoden kaster ikke (AD-6)
+            logger.info("Prompten kunne ikke lages: %r", feil)
             return ki.KiFeil()
         return self._forklaring(nøkkel, prompt, nå)
 

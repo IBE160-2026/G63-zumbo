@@ -18,6 +18,7 @@ som henter uten mellomlager og svarer med `303` til `GET /resultat` for samme
 utvalg (FR-25, AD-9).
 """
 
+import ipaddress
 import logging
 import re
 from collections.abc import AsyncIterator, Callable
@@ -193,9 +194,7 @@ def resultatadresse(utvalg: Utvalg) -> str:
 
 def siste_uke_med_andel(serie: Dataserie | None) -> Uke | None:
     """Den siste uka i serien som har en andel, eller `None` når ingen har det."""
-    if serie is None:
-        return None
-    return next((u for u in reversed(serie.uker) if u.andel is not None), None)
+    return serie.siste_med_andel if serie is not None else None
 
 
 KORTNAVN = {"sars-cov-2": "Koronavirus (SARS-CoV-2)"}
@@ -290,7 +289,7 @@ def første_setning(tekst: str) -> tuple[str, str]:
 
     En setning slutter med punktum, mellomrom og stor bokstav, så «1. mars»
     deles ikke. En setning som begynner med et tall, regnes derfor ikke som ny
-    setning. Ingen av regeltekstene i R1–R5 gjør det. Teksten selv endres ikke,
+    setning. Ingen av regeltekstene i R1–R6 gjør det. Teksten selv endres ikke,
     og KI-prompten bruker den hele.
     """
     deler = _SETNINGSSLUTT.split(tekst, maxsplit=1)
@@ -335,8 +334,17 @@ FANER = {1: "Uke for uke"}
 7.12.2026). «Mot i fjor» (mal 2) og «Aldersgrupper» (mal 3) kommer når malene
 er bygget."""
 
-LOKALE_VERTER = frozenset({"localhost", "127.0.0.1", "::1"})
-"""Adresser som bare virker på maskinen appen kjører på (FR-31)."""
+
+def er_lokal(vert: str | None) -> bool:
+    """Sann når adressen bare virker på maskinen appen kjører på: localhost,
+    127.x.x.x, ::1 og 0.0.0.0 (FR-31)."""
+    if not vert or vert == "localhost":
+        return True
+    try:
+        adresse = ipaddress.ip_address(vert.strip("[]"))
+    except ValueError:
+        return False
+    return adresse.is_loopback or adresse.is_unspecified
 
 
 def faner(valgt: dict[str, str]) -> list[tuple[str, str, bool]]:
@@ -494,7 +502,7 @@ def lag_app(
                     if resultat and resultat.serie is not None
                     else None
                 ),
-                "lokal": request.url.hostname in LOKALE_VERTER,
+                "lokal": er_lokal(request.url.hostname),
                 "begreper": BEGREPER,
                 "tynt_datagrunnlag": next(
                     b.html_id for b in BEGREPER if b.nøkkel == TYNT_DATAGRUNNLAG

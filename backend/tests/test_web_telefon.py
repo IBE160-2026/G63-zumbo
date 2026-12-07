@@ -375,3 +375,49 @@ def test_app_js_deler_eller_kopierer_lenken() -> None:
     assert "navigator.share" in kode
     assert "navigator.clipboard" in kode
     assert "knapp.hidden = false;" in kode
+
+
+@pytest.mark.parametrize(
+    ("vert", "lokal"),
+    [
+        ("localhost", True),
+        ("127.0.0.1", True),
+        ("127.0.1.1", True),
+        ("::1", True),
+        ("[::1]", True),
+        ("0.0.0.0", True),
+        (None, True),
+        ("192.168.1.10", False),
+        ("testserver", False),
+        ("fhi-helsedata.vercel.app", False),
+    ],
+)
+def test_er_lokal(vert: str | None, lokal: bool) -> None:
+    assert web.er_lokal(vert) is lokal
+
+
+def test_toppuke_ved_lik_avrundet_andel_er_den_med_høyest_uavrundet() -> None:
+    # 20,76 % og 20,84 % vises begge som «20,8 %». Toppuka er den siste.
+    serie = _serie("2025/2026", (10000, 2076), (10000, 2084))
+    assert serie.toppuke == serie.uker[1]
+
+
+def test_meldingsfeltene_skjules_ikke_med_display_none() -> None:
+    """Feltene med aria-live må stå i siden også når de er tomme, ellers leser
+    ikke alle skjermlesere teksten når den kommer."""
+    css = (STATIC / "style.css").read_text(encoding="utf-8")
+    for klasse in (".valg-endret:empty", ".delestatus:empty"):
+        blokk = css[css.index(klasse) : css.index("}", css.index(klasse))]
+        assert "display: none" not in blokk
+
+
+def test_knappen_vis_alle_ukene_styrer_radene(klient: TestClient, mappe: Path) -> None:
+    html = _side(klient, mappe)
+    assert 'aria-controls="tabell"' in html
+    assert '<table id="tabell">' in html
+
+
+def test_app_js_kopierer_også_på_http_og_ved_feil_i_delingen() -> None:
+    kode = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert 'document.execCommand("copy")' in kode
+    assert 'feil.name !== "AbortError"' in kode

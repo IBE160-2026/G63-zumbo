@@ -300,7 +300,7 @@ Appen viser tallene i en tabell ved siden av eller under grafen.
 
 Over grafen står noen få tall, slik at brukeren ser hovedtrekkene uten å lese hele grafen.
 
-- «Høyeste»: uka med høyest andel og andelen, for eksempel «28,8 % i uke 51». I sesongen som pågår står det «Høyeste så langt». Toppuka velges blant alle ukene med andel, også usikre uker. Er toppuka usikker, står «usikker uke» ved tallet, og R6 slår inn (FR-29). Har flere uker samme høyeste andel, er det den første.
+- «Høyeste»: uka med høyest andel og andelen, for eksempel «28,8 % i uke 51». I sesongen som pågår står det «Høyeste så langt». Toppuka velges blant alle ukene med andel, også usikre uker. Er toppuka usikker, står «usikker uke» ved tallet, og R6 slår inn (FR-29). Andelene sammenlignes uavrundet. Har flere uker nøyaktig samme høyeste andel, er det den første.
 - «Siste uke med tall»: den siste uka med andel, og andelen. Er uka usikker, står «usikker uke» ved tallet.
 - Endringen fra uka før og fra 4 uker før den siste uka med tall, i prosentpoeng: «opp 2,1 prosentpoeng», «ned 0,4 prosentpoeng» eller «uendret». Endringen regnes av de avrundede andelene, så den stemmer med tabellen. Mangler en av ukene andel, står «kan ikke regnes ut». Går sesongen ikke så langt tilbake, vises ikke linjen. Er uka det regnes fra usikker, står det ved tallet.
 - Endringen er nøytral. Appen sier ikke om den er stor eller liten (kapittel 8). Det kan KI-forklaringen gjøre, fordi den får alle ukene.
@@ -505,8 +505,8 @@ Hver virusside viser en boks «Les mer hos FHI» med faste lenker til FHI.
 Resultatsiden har en lenke til seg selv, slik at brukeren kan åpne samme utvalg på telefonen.
 
 - Under «Åpne siden på telefonen» står adressen til siden med valgt utvalg, som vanlig lenke.
-- Knappen «Del lenken» åpner telefonens delemeny der nettleseren har det, og kopierer ellers lenken. Knappen vises bare når nettleseren kan dele eller kopiere. Uten JavaScript står bare adressen.
-- Er siden åpnet på 127.0.0.1 eller localhost, sier siden at lenken bare virker på maskinen appen kjører på. README forklarer hvordan appen startes slik at telefonen kan nå den.
+- Knappen «Del lenken» åpner telefonens delemeny der nettleseren har det, og kopierer ellers lenken, også på http-adresser på det lokale nettverket. Knappen vises bare når nettleseren kan dele eller kopiere. Uten JavaScript står bare adressen.
+- Er siden åpnet på localhost, 127.x.x.x, ::1 eller 0.0.0.0, sier siden at lenken bare virker på maskinen appen kjører på. README forklarer hvordan appen startes slik at telefonen kan nå den.
 - Ingen QR-kode og ingen nye avhengigheter (Irenes valg 7.12.2026, alternativ 3).
 
 ## 7. Ikke-funksjonelle krav

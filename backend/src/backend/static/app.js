@@ -27,7 +27,8 @@
 //    så graf og tabell alltid stemmer (FR-11, Irenes beslutning 7.12.2026).
 //    Uten JavaScript vises alle ukene.
 // 8. «Del lenken» åpner telefonens delemeny, eller kopierer lenken der det
-//    ikke finnes (FR-31). Uten JavaScript står adressen som vanlig lenke.
+//    ikke finnes, også på http-adresser (FR-31). Uten JavaScript står
+//    adressen som vanlig lenke.
 // 9. Grafen markerer toppuka med egen farge, egen form og en etikett, og har
 //    større tekst og færre ukeetiketter på smal skjerm (FR-9).
 "use strict";
@@ -97,24 +98,56 @@
 (function () {
   const knapp = document.querySelector(".del-knapp");
   const status = document.querySelector(".delestatus");
-  if (!knapp || !status || !(navigator.share || navigator.clipboard)) {
+  if (!knapp || !status) {
     return;
   }
-  knapp.hidden = false;
-  knapp.addEventListener("click", () => {
-    const lenke = knapp.dataset.lenke;
-    if (navigator.share) {
-      // Avbryter brukeren delingen, skjer ingenting.
-      navigator.share({ title: knapp.dataset.tittel, url: lenke }).catch(() => {});
-      return;
+  // Kopierer med et skjult tekstfelt. Virker også på http-adresser på det
+  // lokale nettverket, der `navigator.clipboard` og `navigator.share` ikke
+  // finnes (README: «Åpne appen på telefonen»).
+  const kopierGammelt = (lenke) => {
+    const felt = document.createElement("textarea");
+    felt.value = lenke;
+    felt.setAttribute("readonly", "");
+    felt.style.position = "fixed";
+    felt.style.opacity = "0";
+    document.body.appendChild(felt);
+    felt.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (feil) {
+      ok = false;
     }
-    navigator.clipboard
-      .writeText(lenke)
+    felt.remove();
+    return ok ? Promise.resolve() : Promise.reject(new Error("kopiering"));
+  };
+  const kopier = (lenke) =>
+    (navigator.clipboard
+      ? navigator.clipboard.writeText(lenke)
+      : Promise.reject(new Error("ingen clipboard"))
+    )
+      .catch(() => kopierGammelt(lenke))
       .then(() => {
         status.textContent = knapp.dataset.kopiert;
       })
       .catch(() => {
         status.textContent = knapp.dataset.feil;
+      });
+  knapp.hidden = false;
+  knapp.addEventListener("click", () => {
+    const lenke = knapp.dataset.lenke;
+    status.textContent = "";
+    if (!navigator.share) {
+      kopier(lenke);
+      return;
+    }
+    // Avbryter brukeren delingen, skjer ingenting. Andre feil gir kopiering.
+    navigator
+      .share({ title: knapp.dataset.tittel, url: lenke })
+      .catch((feil) => {
+        if (!feil || feil.name !== "AbortError") {
+          kopier(lenke);
+        }
       });
   });
 })();
@@ -306,7 +339,7 @@
         Math.max(punkt.x, omraade.left + bredde / 2),
         omraade.right - bredde / 2
       );
-      const over = punkt.y - størrelse - 6 >= omraade.top;
+      const over = punkt.y - størrelse - 12 >= omraade.top;
       const y = over ? punkt.y - 12 : punkt.y + størrelse + 12;
       ctx.textAlign = "center";
       ctx.textBaseline = over ? "bottom" : "top";
@@ -369,10 +402,18 @@
         maintainAspectRatio: false,
         // Ny bredde, for eksempel når telefonen snus: ny tekststørrelse og
         // nytt antall ukeetiketter. Grafen tegnes på nytt etterpå.
+        // Chart.js kopierer innstillingene når grafen lages, så skriftene
+        // settes på nytt her.
         onResize: (diagrammet, størrelse) => {
-          diagrammet.options.scales.x.ticks.maxTicksLimit = tilpass(
-            størrelse.width
-          );
+          const { scales, plugins } = diagrammet.options;
+          scales.x.ticks.maxTicksLimit = tilpass(størrelse.width);
+          const ny = () => ({ size: skrift.size });
+          scales.x.ticks.font = ny();
+          scales.x.title.font = ny();
+          scales.y.ticks.font = ny();
+          scales.y.title.font = ny();
+          plugins.tooltip.titleFont = ny();
+          plugins.tooltip.bodyFont = ny();
         },
         animation: false,
         color: tekst,

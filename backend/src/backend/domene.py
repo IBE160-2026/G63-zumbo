@@ -381,7 +381,9 @@ class Dataserie:
         """Uka med høyest andel, også når den er usikker, eller `None` når ingen
         uke har andel (FR-30, Irenes beslutning 7.12.2026).
 
-        Har flere uker samme høyeste andel, er det den første av dem.
+        Andelene sammenlignes uavrundet. Har flere uker nøyaktig samme høyeste
+        andel, er det den første av dem. To uker kan derfor vises med samme
+        avrundede andel, og toppuka er den med høyest uavrundet andel.
         """
         med_andel = [u for u in self.uker if u.andel is not None]
         return max(med_andel, key=lambda u: u.andel, default=None)

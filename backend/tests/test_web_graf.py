@@ -301,7 +301,7 @@ def test_ingen_graf_uten_andeler(klient: TestClient) -> None:
     resultat = Resultat(UTVALG, serie, kilde=kildehenvisning(724, HENTET))
     klient.app.state.tjeneste.svar = lambda utvalg, nå: resultat
     html = klient.get(STI).text
-    assert "<table>" in html
+    assert '<table id="tabell">' in html
     assert 'id="graf"' not in html
     # Chart.js og grafdata lastes ikke. app.js lastes alltid, for den åpner
     # begrepsforklaringene (story 3.6).

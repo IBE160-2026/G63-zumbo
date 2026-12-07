@@ -273,8 +273,10 @@ button {
   font-weight: 600;
 }
 
+/* Tomt felt: ingen avstand, men feltet blir stående, så skjermlesere leser
+   teksten når den kommer (aria-live). Ikke display: none. */
 .valg-endret:empty {
-  display: none;
+  margin: 0;
 }
 
 .du-ser-naa {
@@ -519,7 +521,7 @@ tbody tr.markert td {
 }
 
 .delestatus:empty {
-  display: none;
+  margin: 0;
 }
 
 /* --- Begrepsforklaringer --- */

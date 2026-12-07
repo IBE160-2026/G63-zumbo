@@ -96,3 +96,7 @@
 - [ ] 2026-12-07 [telefon-og-tre-maler](950-2026-12-07-16-21-40-telefon-og-tre-maler.md) — Irene: skal begrepsteksten «For tynt datagrunnlag» nevne R6?
 - [ ] 2026-12-07 [telefon-og-tre-maler](950-2026-12-07-16-21-40-telefon-og-tre-maler.md) — Mal 2 (story 8.1 og 8.2) venter, worktree `.worktrees/story-8-mal2`
 - [ ] 2026-12-07 [telefon-og-tre-maler](950-2026-12-07-16-21-40-telefon-og-tre-maler.md) — Ikke testet på ekte telefon, i Safari eller med skjermleser
+- [ ] 2026-12-07 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: influensaregelen – hoppe over usikre uker og bruke avrundet andel?
+- [ ] 2026-12-07 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: godta kort tabell i mal 2 til siste uke med tall, og rette FR-23
+- [ ] 2026-12-07 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: sjekke PR #97 mot regnearket (RSV og SARS-CoV-2)
+- [ ] 2026-12-07 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Mal 3: Irenes valg (siste 4 uker samlet, stående søyler, R1 og usikker per gruppe) inn i PRD og stories

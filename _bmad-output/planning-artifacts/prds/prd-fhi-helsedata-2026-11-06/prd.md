@@ -437,23 +437,35 @@ Når KI-nøkkelen mangler, eller språkmodellen gir feil, virker resten av appen
 
 ### 6.7 Mal 2 – sammenligning av sesonger
 
-*Endret 7. desember 2026: Irenes beslutning.* Mal 2 er med i v1 og er ikke lenger strekkmål. Mal 2 har alt mal 1 har: graf, tabell, usikre uker, varsel, kildehenvisning, begrepsforklaringer, KI-forklaring, «Hent nyeste tall nå» og «Les mer hos FHI».
+*Endret 7. desember 2026: Irenes beslutning.* Mal 2 er med i v1 og er ikke lenger strekkmål. Mal 2 har alt mal 1 har: graf, tabell, usikre uker, varsel, kildehenvisning, begrepsforklaringer, KI-forklaring, «Hent nyeste tall nå» og «Les mer hos FHI». Mal 2 bygger på resultatsiden for mal 1 fra story 5.3 og bruker fanene (FR-1), nøkkeltallene (FR-30), toppuka i grafen (FR-9), R6 (FR-29), «Du ser nå» (FR-32), den korte tabellen på smal skjerm (FR-11) og lenken til telefonen (FR-31). *Endret 7. desember 2026: Irenes beslutning.*
 
 #### FR-23: Sammenligne to sesonger
 
 Brukeren kan velge mal 2, virus og eventuelt aldersgruppe, og se denne sesongen og forrige sesong i samme graf.
 
 - «Denne sesongen» er siste sesong med data. «Forrige» er sesongen før.
+- Mal 2 velges med fanen «Mot i fjor», som er fane nummer to etter «Uke for uke» (FR-1), eller med lenken «Sammenlign med forrige sesong» under hvert viruskort på forsiden. Virus og aldersgruppe følger med. Mal 2 har ikke noe sesongvalg. Hele spørsmålet står som overskrift under fanene, for eksempel «Sammenlign RSV denne sesongen med forrige». *Endret 7. desember 2026: Irenes beslutning.*
 - Begge sesongene vises uke for uke fra uke 40, slik at samme uke i sesongen ligger på samme sted.
 - 2026 har uke 53. Når bare den ene sesongen har uke 53, vises den uken bare for den sesongen, og den andre sesongen har ikke noe punkt der.
 - De to linjene skilles med linjetype (hel og stiplet) og etiketter direkte på grafen, ikke bare med farge.
-- Tabellen viser begge sesongene side om side.
+- Toppuka i hver sesong markeres som i mal 1: trekant, egen farge og etikett, for eksempel «Høyeste så langt: 0,3 %» for denne sesongen og «Høyeste forrige sesong: 16,7 %» for forrige (FR-9). *Endret 7. desember 2026: Irenes beslutning.*
+- Over grafen står nøkkeltall som i FR-30: «Høyeste så langt» og «Siste uke med tall» for denne sesongen, «Høyeste» for forrige sesong, og andelen i forrige sesong i samme uke i sesongen som siste uke med tall. Forskjellen i den uka står nøytralt i prosentpoeng, med begge andelene i parentes, for eksempel «2,1 prosentpoeng høyere enn forrige sesong (5,3 % mot 3,2 %)», «0,4 prosentpoeng lavere enn forrige sesong (2,8 % mot 3,2 %)» eller «lik forrige sesong (3,2 % mot 3,2 %)». Den første andelen er alltid denne sesongen. Mangler en av ukene andel, står «kan ikke regnes ut». *Endret 7. desember 2026: Irenes beslutning.*
+- Tabellen viser begge sesongene side om side: uke, andel positive for hver sesong, og tester og positive prøver for hver sesong. På smal skjerm vises de siste 8 ukene som i FR-11. *Endret 7. desember 2026: Irenes beslutning.*
 - Kildehenvisningen (FR-12), begrepsforklaringene (FR-13), «Hent nyeste tall nå» (FR-25) og «Les mer hos FHI» (FR-28) vises som for mal 1. *Endret 7. desember 2026: Irenes beslutning.*
 - Mal 2 har KI-forklaring etter FR-20–FR-22. Språkmodellen får tallene for begge sesongene og resultatet av kontrollreglene for hver sesong. *Endret 7. desember 2026: Irenes beslutning.*
+- KI-forklaringen for mal 2 følger reglene i FR-21, og i tillegg disse fire (Irenes beslutning 7. desember 2026):
+  - Sammenlign samme uke i sesongen, ikke samme dato.
+  - Si hvilken sesong som ligger høyest nå, og om toppen kom tidligere eller senere.
+  - Ikke kall forskjellen en trend når sesongen som pågår har få uker. «Få uker» er bestemt slik (Irenes beslutning 7. desember 2026):
+    - **Influensa:** Så lenge andelen i sesongen som pågår ikke har vært 10 % eller mer i noen uke, skal forklaringen ikke si at andelen går opp eller ned, bare beskrive tallene. Kilde: FHIs utbruddsgrense for influensa (10 % positive av testede) og ECDCs regel om at trender på basisnivå ikke sier noe (ECDC, «Indicators of influenza activity»).
+    - **RSV og SARS-CoV-2:** Forklaringen skal ikke si noe om retning før sesongen som pågår har minst 3 uker med tall. Jeg fant ingen standard for disse virusene hos FHI, ECDC eller CDC. Grensen er valgt for å henge sammen med R4 (FR-17), som også krever 3 uker med tall for å se en retning.
+    - Koden avgjør hvilken regel som gjelder, ut fra viruset og tallene for sesongen som pågår, og setter bare den regelen inn i prompten. «Uker med tall» teller som i R4: uker som ikke er manglende. En test sjekker at riktig regel står i prompten for hvert virus, og at den forsvinner når grensen er nådd.
+  - Si hvilken sesong et varsel gjelder.
+- Prompten for mal 2 står i en egen fil (`prompts/forklaring-mal2.md`). Den har de samme reglene som prompten for mal 1, og de fire reglene over. Prompten for mal 1 endres ikke, så de lagrede forklaringene for testsettet (SM-4, story 7.4) gjelder fortsatt. *Endret 7. desember 2026: Irenes beslutning.*
 
 #### FR-24: Kontrollregler for mal 2
 
-Kontrollreglene R1–R5 beregnes for hver sesong for seg. Varselet vises hvis minst én regel slår inn for én av sesongene, og sier hvilken sesong det gjelder.
+Kontrollreglene R1–R6 beregnes for hver sesong for seg. Varselet vises hvis minst én regel slår inn for én av sesongene, og sier hvilken sesong det gjelder: hver begrunnelse begynner med sesongen, for eksempel «Sesongen 2026/2027: Utvalget har bare 6 kjente positive prøver …». *Endret 7. desember 2026: Irenes beslutning.*
 
 - Per 20.11.2026 sammenligner mal 2 sesongen 2026/2027 med 2025/2026. Ingen av dem går over 1. mars 2025, så R5 slår ikke inn. R5 slår bare inn hvis forrige sesong er 2024/2025.
 - Tidlig i sesongen som pågår kan R1 og R4 slå inn for «denne sesongen».
@@ -614,7 +626,7 @@ Hentet fra `docs/sjekkliste.md` og bekreftet av gruppen 20. november 2026. Hoved
 - **SM-1: Korrekte tall.** Et fast testsett med 10 malspørsmål fordelt på influensa, RSV og SARS-CoV-2, med fasit hentet manuelt fra FHI. Mål: 10 av 10 gir samme tall som fasiten. Automatiske tester mot lagrede API-svar. For utvalg i sesongen som pågår, er kravet at fasiten og API-svaret er fra samme FHI-oppdatering (samme «sist oppdatert»), ikke at de er hentet samme dag. Testen sjekker at API-svaret er hentet før neste oppdatering torsdag kl. 13. *Endret 1. desember 2026: Irenes beslutning.* Validerer FR-2, FR-3, FR-4, FR-6.
 - **SM-2: Kildehenvisning.** Mål: 100 % av svarene i testsettet har korrekt kildehenvisning. Automatiske tester. Validerer FR-12.
 - **SM-3: Riktig varsel.** Testsettet har utvalg som kan velges i appen, både der varselet skal vises og der det ikke skal vises. Eksempler på utvalg som kan gi varsel er smale aldersgrupper tidlig i sesongen som pågår (R1, for eksempel RSV 80+ år i 2026/2027) og sesongen 2024/2025, som alltid gir varsel etter R5. De konkrete tilfellene bekreftes når testsettet lages fra ekte tall. R2 og R3 slår ikke inn i ekte data per 20.11.2026 (se kapittel 6.5), så de testes bare med konstruerte data. Grensetilfellene for hver regel (19/20 positive, 20 %/25 % uker med færre enn 30 tester, 20 %/30 % manglende uker, 2/3 uker, og for R6 en toppuke med 29/30 tester, lagt til 7. desember 2026) testes med konstruerte testdata i `tests/fixtures/`. Mål: riktig varsel med riktig begrunnelse i alle tilfeller. Automatiske tester. Validerer FR-14–FR-19 og FR-29.
-- **SM-4: Forklaringens kvalitet.** KI-forklaringene i testsettet vurderes mot sjekklisten i FR-21. Mål: alle består. Manuell gjennomgang av lagrede forklaringer. Validerer FR-20, FR-21.
+- **SM-4: Forklaringens kvalitet.** KI-forklaringene i testsettet vurderes mot sjekklisten i FR-21. Mål: alle består. Manuell gjennomgang av lagrede forklaringer. Validerer FR-20, FR-21. For mal 2 lages 2–3 lagrede forklaringer på samme måte som i story 7.4: prompten lages av appens kode med lagrede API-svar, og svaret skrives av Claude Code via abonnementet, uten API-nøkkel. De vurderes mot FR-21 og de fire reglene for mal 2 i FR-23. *Endret 7. desember 2026: Irenes beslutning.*
 
 **Brukertesting**
 
@@ -639,6 +651,8 @@ FR-26 («Hvorfor ikke bare spørre en chatbot?») ble lagt til 24. november 2026
 FR-27 («Forside med viruskort») ble lagt til 25. november 2026 etter Irenes beslutning, etter tilbakemelding fra en testperson. Skissen i kapittel 6.0 viser resultatsiden. Forsiden er beskrevet i FR-27.
 
 Mal 2 ble flyttet fra strekkmål til v1, og mal 3 ble lagt til i v1, 7. desember 2026 etter Irenes beslutning. Alle tre malene har KI-forklaring. Mal 3 er aldersfordeling, og resten av innholdet bestemmes senere.
+
+Mal 2 bygges etter story 5.3 og bruker fanene, nøkkeltallene, toppuka og R6 derfra (Irenes beslutning 7. desember 2026). KI-forklaringen for mal 2 har fire egne regler og en egen promptfil, slik at prompten for mal 1 er uendret.
 
 FR-29–FR-32 ble lagt til 7. desember 2026 etter Irenes beslutning, i story 5.3 (brukeropplevelse på telefon). Telefonen ble prioritert foran mal 2. FR-32 bygger på funn 1 fra brukertesten (løsning B og C i `docs/brukertest-forslag.md`).
 

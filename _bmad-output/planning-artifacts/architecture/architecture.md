@@ -4,7 +4,7 @@ type: architecture-spine
 purpose: build-substrate
 altitude: feature
 paradigm: 'Funksjonell kjerne, imperativt skall (lagdelt monolitt)'
-scope: 'Hele appen i v1: mal 1, mellomlagring, kontrollregler, KI-forklaring, FR-25 og mal 2 som strekkmål'
+scope: 'Hele appen i v1: mal 1, mellomlagring, kontrollregler, KI-forklaring, FR-25, mal 2 og mal 3 (endret 7. desember 2026: Irenes beslutning)'
 status: final
 created: '2026-11-20'
 updated: '2026-11-20'
@@ -257,7 +257,7 @@ sequenceDiagram
 | FR-13 (begrepsforklaringer) | `begreper`, `templates/` | AD-8 |
 | FR-14–FR-19 (R1–R5 og varsel), SM-3 | `kontrollregler`, `templates/` | AD-1, AD-3, konvensjon «Regelutslag» |
 | FR-20–FR-22 (KI-forklaring), SM-4 | `ki`, `prompts/` | AD-6, AD-7, AD-9 |
-| FR-23, FR-24 (mal 2, strekkmål) | `tjeneste` (to serier), `kontrollregler` per sesong, `app.js` | AD-3, AD-8 |
+| FR-23, FR-24 (mal 2, med i v1, endret 7. desember 2026: Irenes beslutning) | `tjeneste` (to serier), `kontrollregler` per sesong, `app.js` | AD-3, AD-8 |
 | FR-25 (hente nyeste tall nå) | `web` (`POST /hent-nyeste`), `tjeneste`, `app.js` | AD-5, AD-7, AD-9 |
 | FR-26, FR-27 (chatbot-teksten, forside med viruskort) | `web` (`GET /`, `GET /resultat`), `templates/`, `static/style.css` | AD-8, AD-9 |
 | NFR-1, NFR-9 (uten nøkkel, nøkler utenfor repoet) | `config`, `ki` | AD-6 |
@@ -275,5 +275,5 @@ sequenceDiagram
 | De 10 spørsmålene i testsettet og fasiten | PRD åpent spørsmål 3. Hentes manuelt fra FHI før SM-1-testene skrives. |
 | `max_tokens`, `effort` og tidsgrense for Claude | Innstillinger inne i `ki.py`. Påvirker ingen andre moduler. |
 | Nøyaktig `[tool.vercel]`-oppsett og hvilke Python-versjoner Vercel støtter | Vercel er valgfritt. Sjekkes den dagen vi publiserer. |
-| Fyrtårnsystemet, mal 3 og mal 4 | Utenfor v1 (PRD kapittel 9). `domene` og `fhi` kan utvides uten å endre reglene. |
+| Fyrtårnsystemet og mal 4 | Utenfor v1 (PRD kapittel 9). Mal 3 er med i v1, men innholdet er ikke bestemt (endret 7. desember 2026: Irenes beslutning). `domene` og `fhi` kan utvides uten å endre reglene. |
 | Opprydding i gamle cachefiler | Filene er små, og `/tmp` på Vercel tømmes uansett. Tas opp hvis mappen blir stor. |

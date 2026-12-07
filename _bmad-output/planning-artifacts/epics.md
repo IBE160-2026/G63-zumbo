@@ -17,7 +17,7 @@ Dette dokumentet deler kravene i PRD-en (med addendum) og beslutningene i arkite
 
 ### Funksjonelle krav
 
-- FR-1: Brukeren kan velge en mal fra en liste. Mal 1 vises alltid, mal 2 bare hvis den er bygget. Malene vises som spørsmål på vanlig norsk.
+- FR-1: Brukeren kan velge en mal fra en liste. Mal 1 og mal 2 vises alltid, mal 3 når den er bygget (endret 7. desember 2026: Irenes beslutning). Malene vises som spørsmål på vanlig norsk.
 - FR-2: Brukeren kan velge ett virus (influensa, RSV, SARS-CoV-2), og hvert virus hentes fra riktig tabell (724, 729, 731).
 - FR-3: Brukeren kan velge én sesong med minst én publisert uke. Standard er siste sesong. Sesongen går fra uke 40 til og med uke 20 (eller siste publiserte uke), og uke 53 er en vanlig uke.
 - FR-4: Brukeren kan velge aldersgruppe (frivillig, standard «Alle aldersgrupper»). De seks aldersgruppene tilbys, ikke «Ukjent alder».
@@ -39,8 +39,8 @@ Dette dokumentet deler kravene i PRD-en (med addendum) og beslutningene i arkite
 - FR-20: Appen lager en KI-forklaring på norsk på høyst 120 ord, merket «Skrevet av KI», med kildehenvisning, i et område med `aria-live="polite"` som viser «Forklaringen lages …» mens den hentes. Språkmodellen får bare tall, utvalg og regelutslag.
 - FR-21: KI-forklaringen bruker bare tall fra dataene, gjetter ikke på årsaker, forklarer faguttrykk og sier fra om usikkerhet når varselet vises.
 - FR-22: Uten KI-nøkkel, ved feil fra språkmodellen eller ved nettverksfeil vises en fast melding i forklaringsfeltet, og resten av siden virker.
-- FR-23 (strekkmål): Mal 2 viser denne og forrige sesong i samme graf, uke for uke fra uke 40, med hel og stiplet linje og etiketter, og en tabell med begge sesongene side om side. Uke 53 vises bare for sesongen som har den.
-- FR-24 (strekkmål): For mal 2 beregnes R1–R5 per sesong, og varselet sier hvilken sesong det gjelder. Uke 53 som bare finnes i den ene sesongen, teller ikke som manglende i den andre.
+- FR-23: Mal 2 viser denne og forrige sesong i samme graf, uke for uke fra uke 40, med hel og stiplet linje og etiketter, og en tabell med begge sesongene side om side. Uke 53 vises bare for sesongen som har den. Mal 2 har alt mal 1 har, også KI-forklaring. *Endret 7. desember 2026: Irenes beslutning.*
+- FR-24: For mal 2 beregnes R1–R5 per sesong, og varselet sier hvilken sesong det gjelder. Uke 53 som bare finnes i den ene sesongen, teller ikke som manglende i den andre.
 - FR-25: Siden viser hentetidspunkt og at FHI publiserer hver torsdag. Knappen «Hent nyeste tall nå» henter på nytt uten mellomlagring, er deaktivert mens hentingen pågår, faller tilbake til FR-8 ved feil, gjenbruker KI-forklaringen når tallene er uendret og kan brukes med tastatur.
 - FR-26: Nederst på siden står den faste teksten «Hvorfor ikke bare spørre en chatbot?» (lagt til 24. november 2026: Irenes beslutning). Fra 25. november 2026 står den på forsiden (FR-27).
 - FR-27: Appen har en forside med introtekst og tre viruskort med andelen positive i siste uke med tall. Et klikk på et kort åpner en egen resultatside for viruset (lagt til 25. november 2026: Irenes beslutning etter tilbakemelding fra testperson).
@@ -96,7 +96,8 @@ Det finnes ikke noe eget UX-dokument. Kravene til utseende og oppførsel står i
 - Planen er en rekkefølge, ikke en fast datoplan. Datoene er veiledende og justeres etter tempoet. Er en story ferdig tidlig, startes neste med en gang. Planen gjelder fra 21. november 2026.
 - Faste frister: mal 1 for influensa virker senest 2. desember (ellers droppes RSV, SARS-CoV-2 og mal 2), appen er ferdig senest 6. desember, og innleveringen er 15. desember.
 - Brukertestingen legges til 2.–3. desember og flyttes fram hvis mal 1 blir ferdig tidligere.
-- Mal 2 er strekkmål. Vercel er valgfritt, som i AD-11.
+- Mal 2 var strekkmål fram til 7. desember 2026 (se neste punkt). Vercel er valgfritt, som i AD-11.
+- v1 har tre maler. Mal 2 er ikke lenger strekkmål. Alle tre malene har KI-forklaring. Mal 2 har alt mal 1 har. Mal 3 har minst graf, tabell, varsel, kildehenvisning og KI-forklaring. Resten av mal 3 bestemmes senere. *Endret 7. desember 2026: Irenes beslutning.*
 - Testspørsmålene bruker i hovedsak avsluttede sesonger (2024/2025 og 2025/2026). For spørsmål om sesongen som pågår, er fasit og lagrede svar fra samme FHI-oppdatering (samme «sist oppdatert»), og datoene står i filene. *Endret 1. desember 2026: Irenes beslutning.*
 - README lages i epic 1 og oppdateres i hver story som endrer installering, oppstart, konfigurasjon eller tester. Epic 7 har den endelige README-en, testet fra en ny klone.
 - Hver story har sine egne automatiske tester i akseptansekriteriene. Epic 7 er bare det samlede testsettet med 10 spørsmål og fasit (SM-1–SM-4).
@@ -122,7 +123,7 @@ Det finnes ikke noe eget UX-dokument. Kravene til utseende og oppførsel står i
 | FR-14–FR-18 | 2 | R1–R5 |
 | FR-19 | 3 | Varsel over grafen |
 | FR-20–FR-22 | 4 | Prompt, `ki.forklar`, `GET /forklaring` |
-| FR-23, FR-24 | 8 | Mal 2 (strekkmål) |
+| FR-23, FR-24 | 8 | Mal 2, med KI-forklaring (endret 7. desember 2026: Irenes beslutning) |
 | FR-25 | 4 | «Hent nyeste tall nå» |
 | FR-26 | 3 | Teksten «Hvorfor ikke bare spørre en chatbot?» (story 3.7, flyttet til forsiden i story 3.8) |
 | FR-27 | 3 | Forside med viruskort og egen resultatside (story 3.8) |
@@ -167,9 +168,9 @@ Brukeren kan velge RSV og SARS-CoV-2 i mal 1. Droppes hvis mal 1 for influensa i
 Testsettet med 10 spørsmål viser at tallene, kildehenvisningene og varslene er riktige. KI-forklaringene er gjennomgått, og den endelige README-en er testet ved å følge den fra en ny klone av repoet. **Fast frist: appen er ferdig 6. desember.** Veiledende: 4.–6. desember. Testspørsmålene (7.1) kan hentes tidligere.
 **Dekker:** SM-1–SM-4, FR-6, NFR-1, NFR-9, AD-11 (lokal kjøring)
 
-### Epic 8: Strekkmål og valgfritt
-Bare hvis tiden tillater det etter 6. desember, før innleveringen 15. desember. Mal 2 påbegynnes først når mal 1 virker for alle tre virus og testene består (PRD kapittel 5). Vercel er valgfritt (AD-11).
-**Dekker:** FR-23, FR-24 (strekkmål), AD-11 (Vercel, valgfritt)
+### Epic 8: Mal 2 og valgfritt
+Mal 2 er med i v1 og er ikke lenger strekkmål. Den bygges før innleveringen 15. desember, når mal 1 virker for alle tre virus og testene består (PRD kapittel 5). Mal 2 har alt mal 1 har, også KI-forklaring. Mal 3 er også med i v1, men får egne stories først når Irene har bestemt hva den skal vise. Vercel er fortsatt valgfritt (AD-11). *Endret 7. desember 2026: Irenes beslutning.*
+**Dekker:** FR-23, FR-24, AD-11 (Vercel, valgfritt)
 
 ## Felles ferdigkriterier for utviklerstories
 
@@ -845,11 +846,11 @@ slik at jeg kan prøve appen selv (NFR-1, NFR-9).
 
 ---
 
-## Epic 8: Strekkmål og valgfritt
+## Epic 8: Mal 2 og valgfritt
 
-Bare hvis tiden tillater det etter 6. desember, før innleveringen 15. desember. Mal 2 påbegynnes først når mal 1 virker for alle tre virus og testene består (PRD kapittel 5). Vercel er valgfritt (AD-11).
+Mal 2 er med i v1 og er ikke lenger strekkmål. Den bygges før innleveringen 15. desember, når mal 1 virker for alle tre virus og testene består (PRD kapittel 5). Mal 2 har alt mal 1 har, også KI-forklaring. Mal 3 er også med i v1, men får egne stories først når Irene har bestemt hva den skal vise. Vercel er fortsatt valgfritt (AD-11). *Endret 7. desember 2026: Irenes beslutning.*
 
-### Story 8.1: Mal 2 – to sesonger og kontrollregler per sesong (strekkmål)
+### Story 8.1: Mal 2 – to sesonger og kontrollregler per sesong
 
 Som Sara
 vil jeg sammenligne denne sesongen med forrige,
@@ -863,8 +864,9 @@ slik at jeg ser om smitten er høyere eller lavere enn i fjor (FR-23, FR-24).
 **Og** uke 53 som bare finnes i den ene sesongen, har ingen verdi i den andre og telles ikke som manglende i R3 (FR-23, FR-24)
 **Og** `kontrollregler.vurder` kalles én gang per sesong, og varselet sier hvilken sesong det gjelder (FR-24)
 **Og** tester dekker 2026/2027 mot 2025/2026 (ingen R5) og uke 53
+**Og** mal 2 har KI-forklaring etter FR-20–FR-22, og språkmodellen får tallene for begge sesongene og regelutslagene for hver sesong (FR-23). *Endret 7. desember 2026: Irenes beslutning.*
 
-### Story 8.2: Mal 2 – graf og tabell (strekkmål)
+### Story 8.2: Mal 2 – graf, tabell, varsel og kildehenvisning
 
 Som Sara
 vil jeg se begge sesongene i samme graf og tabell,
@@ -873,10 +875,11 @@ slik at jeg kan sammenligne dem uke for uke (FR-23).
 **Akseptansekriterier:**
 
 **Gitt** svaret fra story 8.1
-**Når** mal 2 velges i skjemaet
-**Så** vises mal 2 i mallisten som et spørsmål på vanlig norsk (FR-1)
+**Når** brukeren velger fanen «Mot i fjor» på resultatsiden, eller lenken «Sammenlign med forrige sesong» under viruskortet på forsiden
+**Så** vises mal 2, og hele spørsmålet står som overskrift under fanene (FR-1). Aldersgruppen følger med mellom «Uke for uke» og «Mot i fjor». *Endret 7. desember 2026: Irenes beslutning.*
 **Og** grafen har hel og stiplet linje med etiketter direkte på grafen, ikke bare farge (FR-23, NFR-7, AD-8)
 **Og** tabellen viser begge sesongene side om side (FR-23)
+**Og** varselet, kildehenvisningen, begrepsforklaringene, «Hent nyeste tall nå» og «Les mer hos FHI» vises som for mal 1, og KI-forklaringen (FR-20–FR-24). *Endret 7. desember 2026: Irenes beslutning.*
 **Og** tester dekker mallisten, JSON-blokken med to serier og tabellen
 
 ### Story 8.3: Publisere på Vercel (valgfritt)

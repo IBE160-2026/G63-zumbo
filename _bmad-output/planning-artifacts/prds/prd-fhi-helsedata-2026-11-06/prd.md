@@ -2,7 +2,7 @@
 title: "PRD: FHI Helsedata-utforsker"
 status: final
 created: 2026-11-06
-updated: 2026-11-20
+updated: 2026-12-07
 ---
 
 # PRD: FHI Helsedata-utforsker
@@ -54,7 +54,7 @@ Personen «Sara» er laget for denne PRD-en ut fra hovedbrukeren i briefen, og e
 
 Disse begrepene brukes likt i hele PRD-en og i stories og kode.
 
-- **Mal** — Et ferdig spørsmål med faste felt brukeren fyller ut (virus, sesong, aldersgruppe). v1 har mal 1. Mal 2 er strekkmål.
+- **Mal** — Et ferdig spørsmål med faste felt brukeren fyller ut (virus, sesong, aldersgruppe). v1 har tre maler: mal 1, mal 2 og mal 3 (kapittel 5). *Endret 7. desember 2026: Irenes beslutning.*
 - **Utvalg** — Kombinasjonen brukeren har valgt: mal, virus, sesong og aldersgruppe. Overvåkingstypen er alltid vanlig klinisk praksis i v1.
 - **Virus** — Influensa, RSV eller SARS-CoV-2. Hvert virus har én FHI-tabell (se kapittel 4).
 - **Sesong** — Uke 40 ett år til og med uke 20 året etter, skrevet som «2025/2026». For sesongen som pågår, slutter perioden ved siste publiserte uke.
@@ -103,11 +103,14 @@ Tabell 733 («Oversikt luftveisagens», fylkestall) er ikke med i v1. Det tidlig
 | Mal | Spørsmål | Felt brukeren velger | Status |
 | --- | --- | --- | --- |
 | Mal 1 – utvikling uke for uke | «Vis andel positive tester for [virus] i sesongen [sesong]» | Virus, sesong, aldersgruppe (valgfri) | v1 |
-| Mal 2 – sammenligning av sesonger | «Sammenlign [virus] denne sesongen med forrige» | Virus, aldersgruppe (valgfri) | Strekkmål |
+| Mal 2 – sammenligning av sesonger | «Sammenlign [virus] denne sesongen med forrige» | Virus, aldersgruppe (valgfri) | v1 |
+| Mal 3 | Bestemmes senere | Bestemmes senere | v1 |
+
+*Endret 7. desember 2026: Irenes beslutning.* v1 har tre maler. Mal 2 er ikke lenger strekkmål. Alle tre malene har KI-forklaring (kapittel 6.6). Mal 2 har alt mal 1 har: graf, tabell, usikre uker, varsel, kildehenvisning, begrepsforklaringer, KI-forklaring, «Hent nyeste tall nå» og «Les mer hos FHI». Mal 3 har minst graf, tabell, varsel, kildehenvisning og KI-forklaring. Hva mal 3 ellers skal vise, bestemmer Irene senere.
 
 Rekkefølge: Mal 1 bygges ferdig og testes for influensa før RSV og SARS-CoV-2 legges til. Mal 2 påbegynnes først når mal 1 virker for alle tre virusene og testene består.
 
-Mal 3 (aldersfordeling) og mal 4 (fylker) er ikke med (se kapittel 9).
+Mal 4 (fylker) er ikke med (se kapittel 9). Om mal 3 blir aldersfordeling, slik det var tenkt før, er ikke bestemt. *Endret 7. desember 2026: Irenes beslutning.*
 
 ## 6. Funksjoner og krav
 
@@ -166,7 +169,7 @@ Brukeren velger mal og fyller ut feltene i malen. Realiserer UJ-1 og UJ-2.
 
 Brukeren kan velge en mal fra en liste.
 
-- Listen viser mal 1. Mal 2 vises bare hvis den er bygget.
+- Listen viser mal 1 og mal 2. Mal 3 vises når den er bygget. *Endret 7. desember 2026: Irenes beslutning.*
 - Hver mal vises som et spørsmål på vanlig norsk, ikke som tabellnavn eller kode.
 
 #### FR-2: Velge virus
@@ -360,7 +363,7 @@ Når minst én kontrollregel slår inn, viser appen varselet over grafen. Varsel
 
 ### 6.6 KI-forklaring
 
-En språkmodell skriver en kort forklaring av tallene. Dette er det eneste KI-en gjør i v1.
+En språkmodell skriver en kort forklaring av tallene. Dette er det eneste KI-en gjør i v1. Alle tre malene har KI-forklaring. *Endret 7. desember 2026: Irenes beslutning.*
 
 #### FR-20: Skrive KI-forklaring
 
@@ -391,9 +394,9 @@ Når KI-nøkkelen mangler, eller språkmodellen gir feil, virker resten av appen
 - Hvis selve hentingen av forklaringen feiler, for eksempel ved nettverksfeil, vises den samme meldingen.
 - Graf, tabell, begrepsforklaringer, varsel og kildehenvisning vises i begge tilfellene.
 
-### 6.7 Mal 2 – sammenligning av sesonger (strekkmål)
+### 6.7 Mal 2 – sammenligning av sesonger
 
-Bygges bare hvis tiden tillater det (se kapittel 5).
+*Endret 7. desember 2026: Irenes beslutning.* Mal 2 er med i v1 og er ikke lenger strekkmål. Mal 2 har alt mal 1 har: graf, tabell, usikre uker, varsel, kildehenvisning, begrepsforklaringer, KI-forklaring, «Hent nyeste tall nå» og «Les mer hos FHI».
 
 #### FR-23: Sammenligne to sesonger
 
@@ -404,6 +407,8 @@ Brukeren kan velge mal 2, virus og eventuelt aldersgruppe, og se denne sesongen 
 - 2026 har uke 53. Når bare den ene sesongen har uke 53, vises den uken bare for den sesongen, og den andre sesongen har ikke noe punkt der.
 - De to linjene skilles med linjetype (hel og stiplet) og etiketter direkte på grafen, ikke bare med farge.
 - Tabellen viser begge sesongene side om side.
+- Kildehenvisningen (FR-12), begrepsforklaringene (FR-13), «Hent nyeste tall nå» (FR-25) og «Les mer hos FHI» (FR-28) vises som for mal 1. *Endret 7. desember 2026: Irenes beslutning.*
+- Mal 2 har KI-forklaring etter FR-20–FR-22. Språkmodellen får tallene for begge sesongene og resultatet av kontrollreglene for hver sesong. *Endret 7. desember 2026: Irenes beslutning.*
 
 #### FR-24: Kontrollregler for mal 2
 
@@ -528,7 +533,9 @@ Hentet fra `docs/sjekkliste.md` og bekreftet av gruppen 20. november 2026. Hoved
 **Med i v1**
 - Mal 1 for influensa (tabell 724), RSV (729) og SARS-CoV-2 (731), bygget i den rekkefølgen.
 - Overvåkingstype: vanlig klinisk praksis.
-- Graf, tabell, usikre uker, begrepsforklaringer, kildehenvisning, varsel (R1–R5) og KI-forklaring.
+- Graf, tabell, usikre uker, begrepsforklaringer, kildehenvisning, varsel (R1–R5) og KI-forklaring. Alle tre malene har KI-forklaring. *Endret 7. desember 2026: Irenes beslutning.*
+- Mal 2, sammenligning av sesonger (FR-23, FR-24), med alt mal 1 har, også KI-forklaring. *Endret 7. desember 2026: Irenes beslutning.*
+- Mal 3, med minst graf, tabell, varsel, kildehenvisning og KI-forklaring. Resten av innholdet bestemmer Irene senere. *Endret 7. desember 2026: Irenes beslutning.*
 - Mellomlagring og feilmelding når FHI-API-et ikke svarer.
 - Knappen «Hent nyeste tall nå» (FR-25, lagt til 20. november 2026).
 - Teksten «Hvorfor ikke bare spørre en chatbot?» (FR-26, lagt til 24. november 2026, på forsiden fra 25. november 2026).
@@ -536,11 +543,11 @@ Hentet fra `docs/sjekkliste.md` og bekreftet av gruppen 20. november 2026. Hoved
 - Boksen «Les mer hos FHI» med faste lenker (FR-28, endret 1. desember 2026: Irenes beslutning).
 
 **Strekkmål**
-- Mal 2, sammenligning av sesonger (FR-23, FR-24).
+- Ingen. Mal 2 er flyttet til v1. *Endret 7. desember 2026: Irenes beslutning.*
 
 **Ikke med nå**
 - Fyrtårnsystemet som eget valg. Mulig utvidelse: gir prøver som er tatt bare for overvåking, men færre prøver og flere usikre uker.
-- Mal 3 (aldersfordeling) og mal 4 (fylker, tabell 733).
+- Mal 4 (fylker, tabell 733). Mal 3 er flyttet til v1. *Endret 7. desember 2026: Irenes beslutning.*
 - Fritekstspørsmål (se briefens Vision).
 - Data fra før uke 40 i 2024 (finnes bare på bestilling fra FHI).
 - Andre registre enn MSIS, andre MSIS-tabeller og mage-tarm-virus.
@@ -577,6 +584,8 @@ FR-25 («Hente nyeste tall nå») ble lagt til 20. november 2026, etter at PRD-e
 FR-26 («Hvorfor ikke bare spørre en chatbot?») ble lagt til 24. november 2026 etter Irenes beslutning, under arbeidet med story 3.7.
 
 FR-27 («Forside med viruskort») ble lagt til 25. november 2026 etter Irenes beslutning, etter tilbakemelding fra en testperson. Skissen i kapittel 6.0 viser resultatsiden. Forsiden er beskrevet i FR-27.
+
+Mal 2 ble flyttet fra strekkmål til v1, og mal 3 ble lagt til i v1, 7. desember 2026 etter Irenes beslutning. Alle tre malene har KI-forklaring. Innholdet i mal 3 bestemmes senere.
 
 ## 12. Åpne spørsmål
 

@@ -2,7 +2,7 @@
 
 *Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker. Oppdatert igjen samme dag: «Les mer hos FHI» (story 3.9) og testsettet mot fasiten (story 7.2 og 7.3). Oppdatert 3. desember 2026: story 5.2 del 1 (varselet, forklaringen under grafen, kolonnerekkefølgen, rullehintet og 200 % tekst). Oppdatert 7. desember 2026: story 5.3 (telefon: faner, nøkkeltall, R6, toppuka i grafen, kort tabell, «Du ser nå» og lenken til telefonen).*
 
-Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 599 testfunksjoner i 32 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
+Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 604 testfunksjoner i 32 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
 
 **Merking:**
 
@@ -660,6 +660,11 @@ Story 5.3. Det `app.js` gjør i nettleseren, er sjekket i skjermbildene fra 7. d
 - `test_ingen_delelenke_uten_tall`: Uten tall vises ingen lenke.
 - `test_adressen_kan_brytes_foran_spørsmålstegn_og_og_tegn`: Adressen får `<wbr>` slik at den kan brytes med 200 % tekst, og teksten er escapet.
 - ◦ `test_app_js_deler_eller_kopierer_lenken`: `app.js` bruker delemenyen eller kopierer lenken.
+- `test_er_lokal`: localhost, 127.x, ::1 og 0.0.0.0 regnes som lokale adresser. Adresser på nettverket og domener gjør ikke det.
+- `test_toppuke_ved_lik_avrundet_andel_er_den_med_høyest_uavrundet`: To uker som begge vises som 20,8 %: toppuka er den med høyest uavrundet andel.
+- ◦ `test_meldingsfeltene_skjules_ikke_med_display_none`: Feltene med `aria-live` står i siden også når de er tomme, så skjermlesere leser teksten.
+- `test_knappen_vis_alle_ukene_styrer_radene`: `aria-controls` på «Vis alle ukene» peker på tabellen.
+- ◦ `test_app_js_kopierer_også_på_http_og_ved_feil_i_delingen`: `app.js` kopierer med et skjult tekstfelt der `navigator.clipboard` ikke finnes, og når delingen feiler av andre grunner enn at brukeren avbryter.
 
 ### Stil og tilgjengelighet – `test_stil.py`
 

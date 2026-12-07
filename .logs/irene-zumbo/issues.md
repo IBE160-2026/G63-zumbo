@@ -92,3 +92,7 @@
 - [ ] 2026-12-03 [story-5-2-del-1](951-2026-12-03-23-17-05-story-5-2-del-1.md) — Irene: `overflow-wrap` tilbake ved siden av `hyphens: auto`? Ellers kan lange strenger gi vannrett rulling med 200 % tekst
 - [ ] 2026-12-03 [story-5-2-del-1](951-2026-12-03-23-17-05-story-5-2-del-1.md) — Med 200 % tekst i 375 px synes ikke andelen i tabellen uten å rulle
 - [ ] 2026-12-03 [story-5-2-del-1](951-2026-12-03-23-17-05-story-5-2-del-1.md) — «Alle aldersgrupper» ser ut til å være kuttet med 200 % tekst
+- [ ] 2026-12-07 [telefon-og-tre-maler](950-2026-12-07-16-21-40-telefon-og-tre-maler.md) — Irene: sjekke PR #96 på telefonen og 2–3 utvalg mot regnearket
+- [ ] 2026-12-07 [telefon-og-tre-maler](950-2026-12-07-16-21-40-telefon-og-tre-maler.md) — Irene: skal begrepsteksten «For tynt datagrunnlag» nevne R6?
+- [ ] 2026-12-07 [telefon-og-tre-maler](950-2026-12-07-16-21-40-telefon-og-tre-maler.md) — Mal 2 (story 8.1 og 8.2) venter, worktree `.worktrees/story-8-mal2`
+- [ ] 2026-12-07 [telefon-og-tre-maler](950-2026-12-07-16-21-40-telefon-og-tre-maler.md) — Ikke testet på ekte telefon, i Safari eller med skjermleser

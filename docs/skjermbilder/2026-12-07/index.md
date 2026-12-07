@@ -6,12 +6,12 @@ Laget 07.12.2026 med en lokal kopi av `backend/scripts/skjermbilder.py` fra #91,
 
 ## Det Claude Code så
 
-Gjelder story 5.3 (telefon). Bildene er sett gjennom 7. desember 2026.
+Gjelder story 5.3 (telefon). Bildene er tatt på nytt etter rettingene fra kodegjennomgangen og sett gjennom 7. desember 2026.
 
 - Fanen «Uke for uke», spørsmålet, «Du ser nå» og nøkkeltallene får plass i 375 px, også med 200 % tekst.
 - Toppuka er en rød trekant med etiketten «Høyeste: 34,6 %» over punktet. Y-aksen har litt luft over toppen, så etiketten ikke ligger oppå linjen.
 - På smal skjerm står bare ukenummeret under grafen («40», «46», «52»), fordi aksen heter «Uke». Med 200 % tekst overlappet «uke 40uke 51» før dette ble endret.
-- Tabellen viser de siste 8 av 33 ukene og knappen «Vis alle ukene». På bildet etter «Vis alle ukene» er uke 49 markert fordi musepekeren sto over raden etter klikket.
+- Tabellen viser de siste 8 av 33 ukene og knappen «Vis alle ukene».
 - Teksten ved knappen vises når aldersgruppen er endret til 80+ år uten «Vis tallene», og «Du ser nå» viser fortsatt «alle aldersgrupper».
 - Adressen under «Åpne siden på telefonen» brytes etter `/` og `=`, så siden ikke ruller vannrett med 200 % tekst. Før dette fant skriptet vannrett rulling (407 px).
 - RSV 2026/2027: uke 45 og 46 vises begge som 0,3 %, men toppuka er uke 46, fordi den uavrundede andelen er høyest.

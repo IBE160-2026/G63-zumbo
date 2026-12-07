@@ -144,7 +144,7 @@ Pilen betyr «kan importere». Kjernemodulene (`domene`, `sesong`, fhi-tolking, 
 
 - **Binds (gjelder):** `tests/`; NFR-10, SM-1, SM-2, SM-3
 - **Prevents (hindrer):** at en test gjør et ekte kall mot FHI eller Claude og blir treg, ustabil eller koster penger.
-- **Rule (regel):** `pytest` kjøres med `pytest-socket` (`--disable-socket`), slik at alle nettverkskall feiler. HTTP mot FHI mockes med `respx` og svar fra `tests/fixtures/fhi/`. KI testes med en falsk klient og tekster fra `tests/fixtures/ki/`. Konstruerte data for grensetilfellene i R1–R5 ligger i `tests/fixtures/konstruert/`. Testsettet med 10 spørsmål (SM-1–SM-3) har fasit hentet manuelt fra FHI i `tests/fixtures/testsett/`, med hentedato i hver fil. Testene laster aldri `.env`. De lager `Innstillinger` direkte, uten nøkkel og med `CACHE_DIR` lik `tmp_path`, og overstyrer `les_innstillinger` i app-testene. `ruff check` og `ruff format --check` skal bestå før commit.
+- **Rule (regel):** `pytest` kjøres med `pytest-socket` (`--disable-socket`), slik at alle nettverkskall feiler. HTTP mot FHI mockes med `respx` og svar fra `tests/fixtures/fhi/`. KI testes med en falsk klient og tekster fra `tests/fixtures/ki/`. Konstruerte data for grensetilfellene i R1–R6 ligger i `tests/fixtures/konstruert/`. Testsettet med 10 spørsmål (SM-1–SM-3) har fasit hentet manuelt fra FHI i `tests/fixtures/testsett/`, med hentedato i hver fil. Testene laster aldri `.env`. De lager `Innstillinger` direkte, uten nøkkel og med `CACHE_DIR` lik `tmp_path`, og overstyrer `les_innstillinger` i app-testene. `ruff check` og `ruff format --check` skal bestå før commit.
 - **Begrunnelse:** Med nettsperre kan ingen test ved et uhell ringe ut, slik NFR-10 krever. Fixturene er samme format som cachen (AD-4), så vi trenger bare én tolker.
 
 ### AD-11 — Kjøring lokalt og valgfritt på Vercel `[ADOPTED]`
@@ -159,7 +159,7 @@ Pilen betyr «kan importere». Kjernemodulene (`domene`, `sesong`, fhi-tolking, 
 | Tema | Konvensjon |
 | --- | --- |
 | Navn | Moduler, funksjoner og dataklasser på norsk etter begrepene i PRD kapittel 3 (`Utvalg`, `Uke`, `Dataserie`, `kontrollregler.vurder`). Ord fra rammeverk og biblioteker beholdes på engelsk. |
-| Regelutslag | `kontrollregler.vurder(serie) -> list[Regelutslag]`. `Regelutslag` har `regel` (`"R1"`–`"R5"`) og en ferdig setning på enkel norsk med de faktiske tallene, for eksempel «6 av 20 uker har færre enn 30 tester». Tom liste betyr ingen varsel. Mal 2 kaller `vurder` én gang per sesong (FR-24). |
+| Regelutslag | `kontrollregler.vurder(serie) -> list[Regelutslag]`. `Regelutslag` har `regel` (`"R1"`–`"R6"`, R6 lagt til 7. desember 2026: Irenes beslutning) og en ferdig setning på enkel norsk med de faktiske tallene, for eksempel «6 av 20 uker har færre enn 30 tester». Tom liste betyr ingen varsel. Mal 2 kaller `vurder` én gang per sesong (FR-24). |
 | Kildehenvisning | Lages bare av `domene.kildehenvisning(tabell, hentet)` og brukes både under grafen og ved KI-forklaringen (FR-12, FR-20). |
 | Tall og datoer | Andel vises med én desimal og komma («20,8 %»), og store tall med mellomrom som tusenskille. Uker vises som «uke 50». Hentetidspunkt vises som «20.11.2026 kl. 14:05». Formateringen står bare i `formatering`, en ren modul som `web` bruker som Jinja2-filtre og `ki` bruker når prompten fylles ut, slik at KI-en får ukene slik de står i tabellen. *Endret 24. november 2026: story 4.3, Irenes beslutning på #23.* |
 | Feil | Skallet fanger feil ved grensen: `FhiUtilgjengelig` i `tjeneste`, KI-utfall i `ki`. Rutene i `web` viser bare faste norske tekster. Tekniske detaljer går til logg (`logging`, nivå INFO). |
@@ -205,7 +205,7 @@ fhi-helsedata/
       sesong.py             # ISO-uker, sesonger, er_utdatert (AD-5)
       fhi.py                # hent (httpx) og tolk (ren)
       mellomlager.py        # JSON-filer for FHI-svar og KI-tekster
-      kontrollregler.py     # R1–R5, rene funksjoner
+      kontrollregler.py     # R1–R6, rene funksjoner
       begreper.py           # sju faste begrepsforklaringer
       ki.py                 # Claude, tre utfall
       prompts/forklaring.md
@@ -216,7 +216,7 @@ fhi-helsedata/
     tests/
       fixtures/fhi/         # lagrede FHI-svar (SM-1, SM-2)
       fixtures/ki/          # lagrede KI-svar (SM-4)
-      fixtures/konstruert/  # grensetilfeller R1–R5 (SM-3)
+      fixtures/konstruert/  # grensetilfeller R1–R6 (SM-3)
       fixtures/testsett/    # fasit for de 10 testspørsmålene (SM-1–SM-3)
       test_*.py
 ```
@@ -255,7 +255,7 @@ sequenceDiagram
 | FR-9–FR-11 (graf, usikre uker, tabell) | `templates/`, `static/app.js` | AD-8 |
 | FR-12 (kildehenvisning), SM-2 | `domene` | AD-2, konvensjon «Kildehenvisning» |
 | FR-13 (begrepsforklaringer) | `begreper`, `templates/` | AD-8 |
-| FR-14–FR-19 (R1–R5 og varsel), SM-3 | `kontrollregler`, `templates/` | AD-1, AD-3, konvensjon «Regelutslag» |
+| FR-14–FR-19, FR-29 (R1–R6 og varsel), SM-3 | `kontrollregler`, `templates/` | AD-1, AD-3, konvensjon «Regelutslag» |
 | FR-20–FR-22 (KI-forklaring), SM-4 | `ki`, `prompts/` | AD-6, AD-7, AD-9 |
 | FR-23, FR-24 (mal 2, med i v1, endret 7. desember 2026: Irenes beslutning) | `tjeneste` (to serier), `kontrollregler` per sesong, `app.js` | AD-3, AD-8 |
 | FR-25 (hente nyeste tall nå) | `web` (`POST /hent-nyeste`), `tjeneste`, `app.js` | AD-5, AD-7, AD-9 |

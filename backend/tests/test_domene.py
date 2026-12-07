@@ -181,7 +181,7 @@ def test_regelutslag() -> None:
     utslag = domene.Regelutslag("R2", "6 av 20 uker har færre enn 30 tester")
     assert utslag.regel == "R2"
     with pytest.raises(ValueError):
-        domene.Regelutslag("R6", "finnes ikke")
+        domene.Regelutslag("R7", "finnes ikke")
     with pytest.raises(ValueError):
         domene.Regelutslag("R1", " ")
 
@@ -437,3 +437,43 @@ def test_nøkkel_er_ulik_for_ulike_utvalg() -> None:
 def test_nøkkel_avviser_utvalg_som_ikke_er_gyldige(utvalg: Utvalg) -> None:
     with pytest.raises(ValueError):
         utvalg.nøkkel  # noqa: B018
+
+
+# --- Toppuka og siste uke med andel (FR-30) ---
+
+
+def _serie(*tall: tuple[int | None, int | None]) -> domene.Dataserie:
+    utvalg = domene.Utvalg(1, "influensa", "2025/2026", "alle")
+    return domene.Dataserie(
+        utvalg, tuple(domene.Uke(2025, 40 + i, t, p) for i, (t, p) in enumerate(tall))
+    )
+
+
+def test_toppuke_er_uka_med_høyest_andel_også_når_den_er_usikker() -> None:
+    serie = _serie((100, 10), (2, 1), (100, 20))
+    assert serie.toppuke == serie.uker[1]
+    assert serie.toppuke.usikker
+
+
+def test_toppuke_ved_lik_andel_er_den_første() -> None:
+    serie = _serie((100, 20), (50, 10), (100, 5))
+    assert serie.toppuke == serie.uker[0]
+
+
+def test_toppuke_og_siste_hopper_over_uker_uten_andel() -> None:
+    serie = _serie((100, 10), (None, None), (0, 0), (None, 3))
+    assert serie.toppuke == serie.uker[0]
+    assert serie.siste_med_andel == serie.uker[0]
+
+
+def test_uten_andel_er_toppuke_og_siste_none() -> None:
+    serie = _serie((None, None), (0, 0))
+    assert serie.toppuke is None
+    assert serie.siste_med_andel is None
+
+
+def test_uker_før() -> None:
+    serie = _serie((100, 1), (100, 2), (100, 3), (100, 4), (100, 5))
+    assert serie.uker_før(serie.uker[4], 1) == serie.uker[3]
+    assert serie.uker_før(serie.uker[4], 4) == serie.uker[0]
+    assert serie.uker_før(serie.uker[3], 4) is None

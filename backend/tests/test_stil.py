@@ -113,6 +113,7 @@ def test_fargene_er_fhis_palett() -> None:
         ("--varselfarge", "--bakgrunn", 4.5),  # ikonet og rammen i varselet
         ("--graf-tekst", "--graf-bakgrunn", 4.5),  # akser og etiketter i grafen
         ("--graf-linje", "--graf-bakgrunn", 3.0),  # linje og punkter i grafen
+        ("--graf-topp", "--graf-bakgrunn", 3.0),  # toppuka i grafen (FR-9)
         ("--tekst", "--varselbakgrunn", 4.5),  # tekst i varselet
         ("--varsellenke", "--varselbakgrunn", 4.5),  # lenken i varselet
         ("--varselfarge", "--varselbakgrunn", 3.0),  # ikonet i varselet
@@ -133,7 +134,9 @@ def test_farger_står_bare_som_variabler_i_root() -> None:
 
 def test_app_js_leser_graffargene_og_skriften_fra_variablene() -> None:
     lest = re.findall(r'farge\("(--[a-z-]+)"\)', APP_JS)
-    assert {"--graf-linje", "--graf-bakgrunn", "--graf-tekst"} <= set(lest)
+    assert {"--graf-linje", "--graf-bakgrunn", "--graf-tekst", "--graf-topp"} <= set(
+        lest
+    )
     v = variabler()
     for navn in lest:
         assert navn in v, navn

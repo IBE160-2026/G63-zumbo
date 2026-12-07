@@ -45,6 +45,10 @@ Dette dokumentet deler kravene i PRD-en (med addendum) og beslutningene i arkite
 - FR-26: Nederst på siden står den faste teksten «Hvorfor ikke bare spørre en chatbot?» (lagt til 24. november 2026: Irenes beslutning). Fra 25. november 2026 står den på forsiden (FR-27).
 - FR-27: Appen har en forside med introtekst og tre viruskort med andelen positive i siste uke med tall. Et klikk på et kort åpner en egen resultatside for viruset (lagt til 25. november 2026: Irenes beslutning etter tilbakemelding fra testperson).
 - FR-28: Hver virusside viser en boks «Les mer hos FHI» med tre felles lenker og én lenke til Smittevernhåndboka for viruset på siden. Appen henter ikke innhold fra sidene og tolker dem ikke (endret 1. desember 2026: Irenes beslutning).
+- FR-29: R6 slår inn når uka med høyest andel er usikker. Varselet sier hvilken uke og hvorfor. Grensen er 29/30 tester (lagt til 7. desember 2026: Irenes beslutning).
+- FR-30: Over grafen står «Høyeste» (eller «Høyeste så langt»), «Siste uke med tall» og endringen fra uka før og fra 4 uker før, i prosentpoeng. Endringen er nøytral (lagt til 7. desember 2026: Irenes beslutning).
+- FR-31: Resultatsiden har en lenke til seg selv og knappen «Del lenken», så siden kan åpnes på telefonen. Ingen QR-kode (lagt til 7. desember 2026: Irenes beslutning).
+- FR-32: «Du ser nå: …» står rett under skjemaet, og en tekst ved knappen sier fra når valget er endret uten at det er vist (funn 1, løsning B og C, lagt til 7. desember 2026: Irenes beslutning).
 
 ### Ikke-funksjonelle krav
 
@@ -64,7 +68,7 @@ Dette dokumentet deler kravene i PRD-en (med addendum) og beslutningene i arkite
 
 - SM-1: 10 av 10 testspørsmål (influensa, RSV, SARS-CoV-2) gir samme tall som fasiten hentet manuelt fra FHI. Automatiske tester.
 - SM-2: 100 % av svarene i testsettet har korrekt kildehenvisning. Automatiske tester.
-- SM-3: Riktig varsel med riktig begrunnelse i alle tilfeller i testsettet, og grensetilfellene for R1–R5 testes med konstruerte data.
+- SM-3: Riktig varsel med riktig begrunnelse i alle tilfeller i testsettet, og grensetilfellene for R1–R6 testes med konstruerte data (R6 lagt til 7. desember 2026).
 - SM-4: Lagrede KI-forklaringer for testsettet består sjekklisten i FR-21 (manuell gjennomgang).
 - SM-5: Minst 4 av 5 testbrukere uten medisinsk bakgrunn forklarer riktig hva grafen viser og om tallene er sikre. Fasit skrives før testen. Irene vurderer svarene mot fasiten, og hvis det er mulig vurderer en medstudent de samme svarene uavhengig.
 - SM-6: Minst 4 av 5 testbrukere går fra valgt mal til forklart situasjonsbilde på under 1 minutt.
@@ -128,6 +132,7 @@ Det finnes ikke noe eget UX-dokument. Kravene til utseende og oppførsel står i
 | FR-26 | 3 | Teksten «Hvorfor ikke bare spørre en chatbot?» (story 3.7, flyttet til forsiden i story 3.8) |
 | FR-27 | 3 | Forside med viruskort og egen resultatside (story 3.8) |
 | FR-28 | 3 | Boksen «Les mer hos FHI» (story 3.9) |
+| FR-29–FR-32 | 5 | Telefon: R6, nøkkeltall, lenke til telefonen, «Du ser nå» (story 5.3, lagt til 7. desember 2026) |
 | NFR-1, NFR-2 | 4 | Uten nøkkel, forklaringen lastes etter siden |
 | NFR-3 | 3, 5 | Norske tekster, retting etter brukertesting |
 | NFR-4–NFR-7, NFR-11 | 3 | Tilgjengelighet og mobil |
@@ -157,8 +162,8 @@ Brukeren får en kort KI-forklaring med kilde, og kan hente nyeste tall fra FHI.
 **Dekker:** FR-20–FR-22, FR-25, NFR-1, NFR-2, AD-6, AD-7, AD-9
 
 ### Epic 5: Brukertesting av mal 1
-Fem personer uten medisinsk bakgrunn har prøvd mal 1, og ord de ikke forsto, er skrevet om. 2.–3. desember, eller tidligere hvis mal 1 er ferdig før.
-**Dekker:** SM-5, SM-6, NFR-3
+Fem personer uten medisinsk bakgrunn har prøvd mal 1, og ord de ikke forsto, er skrevet om. 2.–3. desember, eller tidligere hvis mal 1 er ferdig før. Story 5.3 gjør mal 1 bedre på telefon, og kommer før mal 2 (Irenes beslutning 7. desember 2026).
+**Dekker:** SM-5, SM-6, NFR-3, FR-1 (faner), FR-9, FR-11, FR-29–FR-32
 
 ### Epic 6: RSV og SARS-CoV-2
 Brukeren kan velge RSV og SARS-CoV-2 i mal 1. Droppes hvis mal 1 for influensa ikke virker 2. desember. Veiledende: 3.–4. desember.
@@ -713,6 +718,28 @@ slik at jeg kan forklare tallene med egne ord (NFR-3).
 **Så** er hvert ord på listen skrevet om eller forklart, og endringene er notert i issuet (NFR-3)
 **Og** begrepsforklaringer som endres, er godkjent av Irene og har fortsatt høyst tre setninger (FR-13)
 **Og** testene som sjekker tekstene, er oppdatert, og en test sjekker at ingen FHI-koder (`NONSTL`, `pos_rate`, `Non-Sentinel`, `A+B`) finnes på siden (NFR-3)
+
+### Story 5.3: Brukeropplevelse på telefon (mal 1)
+
+*Lagt til 7. desember 2026: Irenes beslutning.* Telefonen kommer før mal 2.
+
+Som Sara
+vil jeg se hovedtrekkene i tallene raskt på telefonen, og vite hvilket utvalg jeg ser på,
+slik at jeg kan bruke appen der jeg er (NFR-11, funn 1 og 4 fra brukertesten).
+
+**Akseptansekriterier:**
+
+**Gitt** resultatsiden for mal 1
+**Når** den åpnes på en skjerm som er 375 px bred
+**Så** står fanen «Uke for uke» øverst, med hele spørsmålet som overskrift under (FR-1)
+**Og** «Du ser nå: …» står rett under skjemaet, og en tekst ved knappen sier fra når valget er endret uten at det er vist (FR-32)
+**Og** over grafen står «Høyeste» eller «Høyeste så langt», «Siste uke med tall» og endringen fra uka før og fra 4 uker før, i prosentpoeng (FR-30)
+**Og** toppuka er markert i grafen med egen farge, trekant og etikett, ikke bare farge (FR-9, NFR-7)
+**Og** er toppuka usikker, slår R6 inn i varselet, med grensetilfellene 29/30 tester i `fixtures/konstruert/` (FR-29, SM-3)
+**Og** grafen er høyere, har høyst 6 ukeetiketter og større tekst (FR-9)
+**Og** tabellen viser de siste 8 ukene og knappen «Vis alle ukene». Uten JavaScript vises alle. Peker brukeren på en skjult uke i grafen, vises alle ukene (FR-11)
+**Og** «Åpne siden på telefonen» har lenken til siden og knappen «Del lenken», og sier fra når siden er åpnet på localhost (FR-31)
+**Og** det er tatt skjermbilder i 375 px og med 200 % tekst
 
 ---
 

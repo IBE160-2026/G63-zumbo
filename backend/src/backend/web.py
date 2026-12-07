@@ -32,6 +32,7 @@ from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from markupsafe import Markup, escape
 
 from backend import config
 from backend.begreper import BEGREPER, TYNT_DATAGRUNNLAG
@@ -51,12 +52,15 @@ from backend.formatering import (
     andel,
     andelstekst,
     avrundet,
+    endring,
     kildetekst,
+    spørsmål,
     tall,
     tidspunkt,
     uke,
     utvalgstekst,
 )
+from backend.sesong import uker as sesongens_uker
 from backend.tjeneste import (
     FHI_NEDE_LAGRET,
     Forklaring,
@@ -100,14 +104,57 @@ def _mislykket_forsøk(verdi: str | None, nå: datetime) -> datetime | None:
 # --- Jinja2-filtre: formateringen står i `formatering` (arkitektur §4) ---
 
 
+@dataclass(frozen=True)
+class Nøkkeltall:
+    """Tallene over grafen (FR-30, Irenes beslutning 7.12.2026).
+
+    `topp` er uka med høyest andel, også når den er usikker (R6 sier da fra i
+    varselet). `forrige` og `fire_før` er ukene endringen regnes fra. De er
+    `None` når serien ikke går så langt tilbake.
+    """
+
+    høyeste: str
+    """«Høyeste» for en avsluttet sesong, «Høyeste så langt» for sesongen som pågår."""
+    topp: Uke
+    siste: Uke
+    forrige: Uke | None
+    fire_før: Uke | None
+
+
+def pågår(serie: Dataserie) -> bool:
+    """Sann når serien slutter før siste uke i sesongen, altså når sesongen
+    pågår og FHI ikke har publisert alle ukene ennå (AD-3)."""
+    return len(serie.uker) < len(sesongens_uker(serie.utvalg.sesong))
+
+
+def nøkkeltall(serie: Dataserie) -> Nøkkeltall | None:
+    """Nøkkeltallene for serien, eller `None` når ingen uke har andel (FR-30)."""
+    topp, siste = serie.toppuke, serie.siste_med_andel
+    if topp is None or siste is None:
+        return None
+    return Nøkkeltall(
+        høyeste="Høyeste så langt" if pågår(serie) else "Høyeste",
+        topp=topp,
+        siste=siste,
+        forrige=serie.uker_før(siste, 1),
+        fire_før=serie.uker_før(siste, 4),
+    )
+
+
 def grafdata(serie: Dataserie) -> dict[str, Any]:
     """Tallene grafen tegner, fra samme `Dataserie` som tabellen (AD-8).
 
     Uker uten andel (manglende uker og uker med 0 tester) har `null`, så linjen
     får brudd (FR-9). `andel_tekst`, `tester_tekst` og `positive_tekst` er
     tallene slik tabellen viser dem, til verktøytipset. `usikker` sier hvilke punkter som får åpen sirkel (FR-10).
+    `topp` er indeksen til toppuka, og `topp_tekst` etiketten ved punktet (FR-9).
     """
+    tall_ = nøkkeltall(serie)
     return {
+        "topp": serie.uker.index(tall_.topp) if tall_ else None,
+        "topp_tekst": (
+            f"{tall_.høyeste}: {andel(tall_.topp.andel)}" if tall_ else None
+        ),
         "uker": [uke(u) for u in serie.uker],
         "andel": [
             None if u.andel is None else float(avrundet(u.andel)) for u in serie.uker
@@ -252,6 +299,15 @@ def første_setning(tekst: str) -> tuple[str, str]:
     return deler[0] + ".", deler[1]
 
 
+def med_brytepunkter(adresse: str) -> Markup:
+    """Adressen med `<wbr>` etter `/` og `=` og foran `?` og `&`, så en lang
+    lenke kan brytes på smal skjerm, også med 200 % tekst, uten
+    `overflow-wrap` (FR-31, funn 4a). Ikke mellom de to skråstrekene i
+    «http://». `<wbr>` kopieres ikke med når brukeren kopierer teksten."""
+    deler = re.split(r"(?<=[/=])(?!/)|(?=[?&])", adresse)
+    return Markup("<wbr>").join(escape(d) for d in deler)
+
+
 maler = Jinja2Templates(directory=MAPPE / "templates")
 maler.env.filters.update(
     tall=tall,
@@ -264,10 +320,44 @@ maler.env.filters.update(
     grafdata=grafdata,
     har_andel=har_andel,
     første_setning=første_setning,
+    nøkkeltall=nøkkeltall,
+    endring=endring,
+    spørsmål=spørsmål,
+    med_brytepunkter=med_brytepunkter,
     alternativtekst=alternativtekst,
     avsnitt=avsnitt,
     forklaringsadresse=forklaringsadresse,
 )
+
+
+FANER = {1: "Uke for uke"}
+"""Korte navn på malene i fanene på resultatsiden (FR-1, Irenes beslutning
+7.12.2026). «Mot i fjor» (mal 2) og «Aldersgrupper» (mal 3) kommer når malene
+er bygget."""
+
+LOKALE_VERTER = frozenset({"localhost", "127.0.0.1", "::1"})
+"""Adresser som bare virker på maskinen appen kjører på (FR-31)."""
+
+
+def faner(valgt: dict[str, str]) -> list[tuple[str, str, bool]]:
+    """(navn, adresse, valgt) for hver fane. Virus, sesong og aldersgruppe
+    følger med til den andre fanen (FR-1)."""
+    return [
+        (
+            navn,
+            "/resultat?"
+            + urlencode(
+                {
+                    "mal": str(nr),
+                    "virus": valgt["virus"],
+                    "sesong": valgt["sesong"],
+                    "alder": valgt["alder"],
+                }
+            ),
+            str(nr) == valgt["mal"],
+        )
+        for nr, navn in FANER.items()
+    ]
 
 
 def _har_valg(request: Request, navn: tuple[str, ...]) -> bool:
@@ -397,6 +487,14 @@ def lag_app(
                 "valgt": valgt,
                 "feilmelding": feilmelding,
                 "resultat": resultat,
+                "faner": faner(valgt) if virus else [],
+                # Lenken til siden, for å åpne den på telefonen (FR-31).
+                "delelenke": (
+                    str(request.base_url).rstrip("/") + resultatadresse(resultat.utvalg)
+                    if resultat and resultat.serie is not None
+                    else None
+                ),
+                "lokal": request.url.hostname in LOKALE_VERTER,
                 "begreper": BEGREPER,
                 "tynt_datagrunnlag": next(
                     b.html_id for b in BEGREPER if b.nøkkel == TYNT_DATAGRUNNLAG

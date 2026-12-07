@@ -217,9 +217,10 @@ def test_uten_usikre_uker_men_med_skjulte_positive_nevnes_bruddet(
 
 def test_app_js_gir_usikre_uker_åpen_sirkel() -> None:
     kode = (STATIC / "app.js").read_text(encoding="utf-8")
-    assert "graf.usikker.map((u) => (u ? bakgrunn : linje))" in kode
+    # Usikre uker har hvit fyll (åpen form), også når uka er toppuka.
+    assert "graf.usikker[ctx.dataIndex]\n                ? bakgrunn" in kode
     assert "spanGaps: false" in kode
-    assert 'pointStyle: "circle"' in kode
+    assert '(erTopp(ctx) ? "triangle" : "circle")' in kode
     # Fargene app.js leser, finnes i style.css.
     css = (STATIC / "style.css").read_text(encoding="utf-8")
     for navn in re.findall(r'farge\("(--[a-z-]+)"\)', kode):
@@ -389,4 +390,4 @@ def test_app_js_verktøytips_med_tester_positive_og_andel() -> None:
 def test_app_js_mindre_punkter_på_smale_skjermer() -> None:
     kode = (STATIC / "app.js").read_text(encoding="utf-8")
     assert "Math.min(5, Math.max(2, plass / 3))" in kode
-    assert "pointRadius: radius," in kode
+    assert "erTopp(ctx) ? radius(ctx) + 3 : radius(ctx)" in kode

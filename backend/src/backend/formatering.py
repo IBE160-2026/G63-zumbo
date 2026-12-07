@@ -11,7 +11,7 @@ from datetime import datetime
 from decimal import ROUND_HALF_UP, Decimal
 from zoneinfo import ZoneInfo
 
-from backend.domene import ALDERSGRUPPER, VIRUS, Kildehenvisning, Uke, Utvalg
+from backend.domene import ALDERSGRUPPER, MALER, VIRUS, Kildehenvisning, Uke, Utvalg
 
 NORSK_TID = ZoneInfo("Europe/Oslo")
 """Hentetidspunktet vises i norsk tid (AD-5). Lagret tid er UTC."""
@@ -79,3 +79,34 @@ def kildetekst(kilde: Kildehenvisning) -> str:
         f"{kilde.kildetekst} Tabell {kilde.tabell} «{kilde.tabellnavn}». "
         f"Hentet {tidspunkt(kilde.hentet)}."
     )
+
+
+def endring(fra: Uke, til: Uke) -> str:
+    """Endringen i andel fra uka `fra` til uka `til`: «opp 2,1 prosentpoeng»,
+    «ned 0,4 prosentpoeng» eller «uendret» (FR-30).
+
+    Regnes av de avrundede andelene, så tallet stemmer med tabellen. Teksten er
+    nøytral og sier ikke om endringen er stor (PRD kapittel 8). Mangler en av
+    ukene andel, er svaret «kan ikke regnes ut».
+    """
+    if fra.andel is None or til.andel is None:
+        return "kan ikke regnes ut"
+    forskjell = avrundet(til.andel) - avrundet(fra.andel)
+    if forskjell == 0:
+        return "uendret"
+    retning = "opp" if forskjell > 0 else "ned"
+    tall = f"{abs(forskjell)}".replace(".", ",")
+    return f"{retning} {tall}{HARDT_MELLOMROM}prosentpoeng"
+
+
+def spørsmål(verdi: Utvalg) -> str:
+    """Hele spørsmålet for malen, for eksempel «Vis andel positive tester for
+    influensa i sesongen 2025/2026» (FR-1).
+
+    Virusnavnet får liten forbokstav inne i setningen, men forkortelser som
+    «RSV» og «SARS-CoV-2» skrives som de er.
+    """
+    navn = VIRUS[verdi.virus].navn
+    if navn[1:].islower():
+        navn = navn[0].lower() + navn[1:]
+    return MALER[verdi.mal].spørsmål.format(virus=navn, sesong=verdi.sesong)

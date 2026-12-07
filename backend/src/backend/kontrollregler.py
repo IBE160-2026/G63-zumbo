@@ -1,4 +1,4 @@
-"""Kontrollreglene som sier fra når datagrunnlaget er for tynt (FR-14–FR-19).
+"""Kontrollreglene som sier fra når datagrunnlaget er for tynt (FR-14–FR-19, FR-29).
 
 Modulen er en del av den rene kjernen (AD-1): den importerer bare `domene` og
 standardbiblioteket. Reglene regnes over alle forventede uker i serien (AD-3).
@@ -127,11 +127,34 @@ def _r5(serie: Dataserie) -> Regelutslag | None:
     )
 
 
+def _r6(serie: Dataserie) -> Regelutslag | None:
+    """R6: uka med høyest andel er usikker (FR-29, Irenes beslutning 7.12.2026).
+
+    Toppuka er den samme som nøkkeltallet «Høyeste» viser (`Dataserie.toppuke`).
+    En uke med andel har alltid et kjent antall tester over 0, så den er usikker
+    fordi den har færre enn 30 tester eller flere positive prøver enn tester.
+    """
+    topp = serie.toppuke
+    if topp is None or not topp.usikker:
+        return None
+    if topp.flere_positive_enn_tester:
+        grunn = "den har flere positive prøver enn tester"
+    elif topp.tester == 1:
+        grunn = "den har bare 1 test"
+    else:
+        grunn = f"den har bare {topp.tester} tester"
+    return Regelutslag(
+        "R6",
+        f"Uka med høyest andel, uke {topp.ukenummer}, er usikker fordi {grunn}. "
+        "Toppen i grafen kan derfor være tilfeldig.",
+    )
+
+
 def vurder(serie: Dataserie) -> list[Regelutslag]:
-    """Gir ett `Regelutslag` per regel som slår inn, i rekkefølgen R1–R5.
+    """Gir ett `Regelutslag` per regel som slår inn, i rekkefølgen R1–R6.
 
     Tom liste betyr at ingen regel slo inn, og at det ikke skal vises varsel
     (FR-19, konvensjonen «Regelutslag»).
     """
-    utslag = (regel(serie) for regel in (_r1, _r2, _r3, _r4, _r5))
+    utslag = (regel(serie) for regel in (_r1, _r2, _r3, _r4, _r5, _r6))
     return [u for u in utslag if u is not None]

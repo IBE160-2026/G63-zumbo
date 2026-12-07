@@ -18,6 +18,21 @@
 <p class="tilbake"><a href="/">← Til forsiden</a></p>
 <h1>{{ virusnavn or "Tall fra FHI om luftveisvirus" }}</h1>
 
+{% if faner %}
+{#- Fanene har korte navn som får plass på 375 px. Hele spørsmålet står som
+    overskrift under fanene (FR-1, Irenes beslutning 7.12.2026). -#}
+<nav class="faner" aria-label="Spørsmål">
+  <ul>
+    {% for navn, adresse, aktiv in faner %}
+    <li><a href="{{ adresse }}"{% if aktiv %} aria-current="page"{% endif %}>{{ navn }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% if resultat %}
+<h2 class="sporsmal">{{ resultat.utvalg|spørsmål }}</h2>
+{% endif %}
+{% endif %}
+
 {% if virusnavn %}
 {#- Mal og virus følger med som skjulte felt. Sesong og aldersgruppe kan
     endres (FR-27, AD-9). -#}
@@ -40,8 +55,15 @@
       {% endfor %}
     </select>
   </p>
-  <p><button type="submit">Vis tallene</button></p>
+  <p class="vis-tallene"><button type="submit">Vis tallene</button></p>
+  {#- app.js setter inn teksten når et valg er endret uten at det er vist
+      (FR-32, funn 1 løsning B). Uten JavaScript står feltet tomt. -#}
+  <p class="valg-endret" aria-live="polite" data-tekst="Du har endret valget. Trykk «Vis tallene» for å se de nye tallene."></p>
 </form>
+{% if resultat %}
+{#- Utvalget som vises, rett under skjemaet (FR-32, funn 1 løsning C). -#}
+<p class="du-ser-naa">Du ser nå: <strong>{{ resultat.utvalg|utvalgstekst }}</strong></p>
+{% endif %}
 {% endif %}
 
 {% if feilmelding %}
@@ -81,6 +103,30 @@
   </ul>
   <p>Tallene bør derfor tolkes med forsiktighet.</p>
   <p class="varselbegrep"><a href="#{{ tynt_datagrunnlag }}" class="begrepslenke">Hva betyr dette?</a></p>
+</section>
+{% endif %}
+{% set tall = resultat.serie|nøkkeltall %}
+{% if tall %}
+{#- Nøkkeltallene over grafen (FR-30). Endringen er nøytral og sier ikke om
+    den er stor (PRD kapittel 8). -#}
+<section class="nokkeltall" aria-labelledby="nokkeltalltittel">
+  <h2 id="nokkeltalltittel" class="for-skjermleser">Nøkkeltall</h2>
+  <dl>
+    <div>
+      <dt>{{ tall.høyeste }}</dt>
+      <dd><span class="stort-tall">{{ tall.topp.andel|andel }}</span> i {{ tall.topp|uke }}{% if tall.topp.usikker %}, <span class="usikker">usikker uke</span>{% endif %}</dd>
+    </div>
+    <div>
+      <dt>Siste uke med tall</dt>
+      <dd><span class="stort-tall">{{ tall.siste.andel|andel }}</span> i {{ tall.siste|uke }}{% if tall.siste.usikker %}, <span class="usikker">usikker uke</span>{% endif %}</dd>
+    </div>
+    {% for navn, fra in [("Fra uka før", tall.forrige), ("Fra 4 uker før", tall.fire_før)] if fra %}
+    <div>
+      <dt>{{ navn }} ({{ fra|uke }})</dt>
+      <dd>{{ fra|endring(tall.siste) }}{% if fra.andel is not none and fra.usikker %}, <span class="usikker">{{ fra|uke }} er usikker</span>{% endif %}</dd>
+    </div>
+    {% endfor %}
+  </dl>
 </section>
 {% endif %}
 {% if resultat.serie|har_andel %}
@@ -136,6 +182,12 @@
       </tbody>
     </table>
   </div>
+  {#- På smal skjerm viser app.js bare de siste ukene og denne knappen.
+      Uten JavaScript vises alle ukene og ingen knapp (FR-11). -#}
+  <p class="alle-uker" hidden>
+    <span class="alle-uker-status" data-tekst="Tabellen viser de siste {antall} av {alle} ukene."></span>
+    <button type="button" aria-controls="tabelltekst" aria-expanded="false" data-vis="Vis alle ukene" data-skjul="Vis bare de siste ukene">Vis alle ukene</button>
+  </p>
   {% if har_usikker or har_flere_positive %}
   <div class="fotnoter">
     {% if har_usikker %}
@@ -169,6 +221,21 @@
     </li>
     {% endfor %}
   </ul>
+</section>
+{% endif %}
+
+{% if delelenke %}
+{#- Lenke for å åpne siden på telefonen (FR-31). «Del lenken» bruker
+    telefonens delemeny eller kopierer lenken, og vises bare med JavaScript. -#}
+<section class="delelenke" aria-labelledby="deletittel">
+  <h2 id="deletittel">Åpne siden på telefonen</h2>
+  <p>Send lenken til deg selv, så kan du åpne den samme siden på telefonen.</p>
+  <p class="deleadresse"><a href="{{ delelenke }}">{{ delelenke|med_brytepunkter }}</a></p>
+  {% if lokal %}
+  <p class="delemerknad">Denne lenken virker bare på maskinen appen kjører på. README forklarer hvordan du åpner appen på telefonen.</p>
+  {% endif %}
+  <p><button type="button" class="del-knapp" hidden data-lenke="{{ delelenke }}" data-tittel="{{ resultat.utvalg|utvalgstekst }}" data-kopiert="Lenken er kopiert." data-feil="Lenken kunne ikke kopieres. Kopier adressen over.">Del lenken</button></p>
+  <p class="delestatus" aria-live="polite"></p>
 </section>
 {% endif %}
 

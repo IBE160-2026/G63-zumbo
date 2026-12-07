@@ -93,3 +93,5 @@
 - [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — mobil ved 200 % tekst: ord deles midt i, forsiden ruller vannrett, aldersgruppevalget kuttes (#91)
 - [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — tabellen på mobil viser ikke at kolonnen «Andel positive» finnes til høyre (#91)
 - [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — ingen lagret API-svar for influensa 2026/2027, så kortet på forsiden kan ikke vises med lagrede data i skjermbildeskriptet
+- [ ] 2026-12-07 [merking-av-kommentarer](949-2026-12-07-19-48-42-merking-av-kommentarer.md) — Irene: gruppe for #45 (21:29 og 21:31), #49, #53 og #54
+- [ ] 2026-12-07 [merking-av-kommentarer](949-2026-12-07-19-48-42-merking-av-kommentarer.md) — Irene: skal branchen `kommentar-merking` (docs/kommentar-sjekk.md) pushes som PR?

@@ -11,7 +11,7 @@
 - [x] 2026-11-20 [arkitektur](998-2026-11-20-16-06-30-arkitektur.md) — fjerne SQLAlchemy fra backend/pyproject.toml og legge .cache/ i .gitignore (story 1.1, #1) (løst 2026-11-22 i PR #41, se [story-1-1](995-2026-11-22-21-34-21-story-1-1-uv-prosjekt-og-gitignore.md))
 - [ ] 2026-11-20 [arkitektur](998-2026-11-20-16-06-30-arkitektur.md) — ved publisering på Vercel: sjekke [tool.vercel]-oppsett og støtte for Python 3.13 (story 8.3, #40, valgfritt)
 - [ ] 2026-11-20 [epics-og-stories](997-2026-11-20-16-48-40-epics-og-stories.md) — rette og godkjenne prompten før FR-20 bygges (story 4.2, #23)
-- [ ] 2026-11-20 [epics-og-stories](997-2026-11-20-16-48-40-epics-og-stories.md) — brukertesting med fem personer 2.–3. desember (story 5.1, #28)
+- [x] 2026-11-20 [epics-og-stories](997-2026-11-20-16-48-40-epics-og-stories.md) — brukertesting med fem personer 2.–3. desember (story 5.1, #28) (løst 2026-12-07: gjennomført med fire testpersoner, to fysisk 2.12 og to på Zoom 3.12. Det kom ingen femte, se [ki-logg-sessions](952-2026-12-07-11-38-05-ki-logg-sessions.md))
 - [ ] 2026-11-20 [epics-og-stories](997-2026-11-20-16-48-40-epics-og-stories.md) — gå gjennom KI-forklaringene mot FR-21, SM-4 (story 7.5, #36)
 - [ ] 2026-11-20 [epics-og-stories](997-2026-11-20-16-48-40-epics-og-stories.md) — hvis mal 1 for influensa ikke virker 2. desember: skrive inn i PRD-en som avvik at RSV og SARS-CoV-2 droppes (PRD §9, SM-1)
 - [x] 2026-11-22 [story-1-1](995-2026-11-22-21-34-21-story-1-1-uv-prosjekt-og-gitignore.md) — `config.les_innstillinger()` må behandle tom `ANTHROPIC_MODEL`/`ANTHROPIC_API_KEY` som ikke satt (se deferred-work.md) (løst 2026-11-24 i story 2.6, se [story-2-6](985-2026-11-24-15-36-58-story-2-6-mellomlagre-fhi-svar.md))
@@ -93,3 +93,5 @@
 - [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — mobil ved 200 % tekst: ord deles midt i, forsiden ruller vannrett, aldersgruppevalget kuttes (#91)
 - [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — tabellen på mobil viser ikke at kolonnen «Andel positive» finnes til høyre (#91)
 - [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — ingen lagret API-svar for influensa 2026/2027, så kortet på forsiden kan ikke vises med lagrede data i skjermbildeskriptet
+- [ ] 2026-12-07 [ki-logg-sessions](952-2026-12-07-11-38-05-ki-logg-sessions.md) — Irene skriver vurderingene under «Min vurdering» for Session 3–10 i `docs/ki-logg.md` og committer selv
+- [ ] 2026-12-07 [ki-logg-sessions](952-2026-12-07-11-38-05-ki-logg-sessions.md) — Irene skriver resultatet av brukertesten i `docs/brukertest-resultat.md`

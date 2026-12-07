@@ -49,9 +49,11 @@ def test_aldersgruppekodene_finnes_hos_fhi() -> None:
     assert {g.fhi_kode for g in domene.ALDERSGRUPPER.values()} == koder - {"Ukjent"}
 
 
-def test_mal_1_finnes() -> None:
-    assert list(domene.MALER) == [1]
+def test_mal_1_og_mal_2_finnes() -> None:
+    assert list(domene.MALER) == [1, 2]
     assert domene.MALER[1].tittel == "Andel positive tester uke for uke"
+    assert domene.MALER[2].tittel == "Sammenligning av sesonger"
+    assert domene.MALER[2].spørsmål == "Sammenlign {virus} denne sesongen med forrige"
 
 
 def test_listene_kan_ikke_endres() -> None:
@@ -298,9 +300,13 @@ def test_gyldige_sesonger_kan_være_en_hvilken_som_helst_iterable() -> None:
 @pytest.mark.parametrize(
     ("felt", "verdi", "starten_av_meldingen"),
     [
-        ("mal", None, "Velg en mal: «Andel positive tester uke for uke»."),
+        (
+            "mal",
+            None,
+            "Velg en mal: «Andel positive tester uke for uke» eller «Sammenligning av sesonger».",
+        ),
         ("mal", "", "Velg en mal:"),
-        ("mal", "2", "Velg en mal:"),
+        ("mal", "3", "Velg en mal:"),
         ("mal", "01", "Velg en mal:"),
         ("mal", " 1", "Velg en mal:"),
         ("mal", "1.0", "Velg en mal:"),
@@ -336,7 +342,8 @@ def test_ukjent_alder_godtas_ikke() -> None:
 def test_alle_feil_samles_i_én_melding_i_fast_rekkefølge() -> None:
     melding = feilmelding({"alder": "x"})
     assert melding == (
-        "Velg en mal: «Andel positive tester uke for uke». "
+        "Velg en mal: «Andel positive tester uke for uke» eller «Sammenligning av "
+        "sesonger». "
         "Velg et virus: Influensa, RSV eller SARS-CoV-2. "
         "Velg en sesong: 2024/2025, 2025/2026 eller 2026/2027. "
         "Velg en aldersgruppe: Alle aldersgrupper, 0–4 år, 5–14 år, 15–29 år, "
@@ -429,7 +436,7 @@ def test_nøkkel_er_ulik_for_ulike_utvalg() -> None:
         Utvalg(1, "influensa", "2025/2026", "../x"),
         Utvalg(1, "influensa", "2025/2026\n"),
         Utvalg(1, "influensa", "2026/2025"),
-        Utvalg(2, "influensa", "2025/2026"),
+        Utvalg(3, "influensa", "2025/2026"),
         Utvalg(True, "influensa", "2025/2026"),  # type: ignore[arg-type]
         Utvalg("1", "influensa", "2025/2026"),  # type: ignore[arg-type]
     ],

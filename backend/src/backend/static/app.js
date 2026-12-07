@@ -69,10 +69,18 @@
     return;
   }
   let alle = !smal.matches;
+  // Mal 2 sier i `data-slutt` hvilken rad den korte tabellen slutter på (siste
+  // uke med tall i denne sesongen). Ellers er det siste rad.
+  const tabell = boks.querySelector("table");
+  const slutt =
+    tabell && tabell.dataset.slutt !== undefined
+      ? Number(tabell.dataset.slutt)
+      : rader.length - 1;
+  const start = Math.max(0, slutt - ANTALL + 1);
   const vis = (visAlle) => {
     alle = visAlle;
     rader.forEach((rad, i) => {
-      rad.hidden = !alle && i < rader.length - ANTALL;
+      rad.hidden = !alle && (i < start || i > slutt);
     });
     panel.hidden = !smal.matches;
     knapp.setAttribute("aria-expanded", String(alle));
@@ -495,6 +503,284 @@
     // Peker brukeren på eller går med tastaturet til en rad i tabellen,
     // markeres punktet i grafen og raden selv. Radene kan nås med Tab bare
     // når grafen finnes.
+    rader.forEach((rad) => {
+      const indeks = Number(rad.dataset.indeks);
+      rad.tabIndex = 0;
+      const vis = () => {
+        markerRad(indeks);
+        markerPunkt(indeks);
+      };
+      const skjul = () => {
+        markerRad(null);
+        markerPunkt(null);
+      };
+      rad.addEventListener("mouseenter", vis);
+      rad.addEventListener("focus", vis);
+      rad.addEventListener("mouseleave", skjul);
+      rad.addEventListener("blur", skjul);
+    });
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(tegn);
+})();
+
+// 10. Grafen for mal 2: denne sesongen (hel linje) og forrige (stiplet), med
+//     etikett ved enden av hver linje og toppuka i hver sesong markert med
+//     trekant og etikett (FR-9, FR-23). Tabellen og grafen markerer samme uke,
+//     og en skjult uke i den korte tabellen vises når grafen peker på den.
+(function () {
+  const data = document.getElementById("sammenligningsdata");
+  const lerret = document.getElementById("graf2");
+  if (!data || !lerret || typeof Chart === "undefined") {
+    return;
+  }
+  const sammen = JSON.parse(data.textContent);
+  const tekster = lerret.dataset;
+  const stil = getComputedStyle(document.documentElement);
+  const farge = (navn) => stil.getPropertyValue(navn).trim();
+  const bakgrunn = farge("--graf-bakgrunn");
+  const tekst = farge("--graf-tekst");
+  const rutenett = farge("--graf-rutenett");
+  const toppfarge = farge("--graf-topp");
+  const linjefarger = [farge("--graf-linje"), farge("--graf-forrige")];
+
+  lerret.parentElement.hidden = false;
+  const reserve = lerret.closest("figure").querySelector(".grafreserve");
+  if (reserve) {
+    reserve.hidden = true;
+  }
+
+  const SMAL = 640;
+  const skrift = { size: 12 };
+  let erSmal = false;
+  const tilpass = (bredde) => {
+    erSmal = bredde < SMAL;
+    const grunn =
+      parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    skrift.size = Math.round(Math.min(grunn * (erSmal ? 0.95 : 0.8), 24));
+    return erSmal ? 6 : 12;
+  };
+  const radius = (ctx) => {
+    const omraade = ctx.chart.chartArea;
+    const bredde = omraade ? omraade.width : ctx.chart.width;
+    return Math.min(5, Math.max(2, bredde / Math.max(sammen.uker.length, 1) / 3));
+  };
+
+  const rader = [...document.querySelectorAll("tbody tr[data-indeks]")];
+  const tabellboks = document.querySelector(".tabellboks");
+  function markerRad(indeks) {
+    rader.forEach((rad) => {
+      const valgt = Number(rad.dataset.indeks) === indeks;
+      if (valgt && rad.hidden && tabellboks) {
+        tabellboks.dispatchEvent(new CustomEvent("vis-uke"));
+      }
+      rad.classList.toggle("markert", valgt);
+    });
+  }
+
+  // Etiketter: sesongen ved siste punkt på hver linje, og «Høyeste …» over
+  // toppuka i hver sesong. Hvit kant rundt teksten, så den kan leses over linjene.
+  const etiketter = {
+    id: "etiketter2",
+    afterDatasetsDraw: (diagrammet) => {
+      const ctx = diagrammet.ctx;
+      const omraade = diagrammet.chartArea;
+      ctx.save();
+      ctx.font = "600 " + skrift.size + "px " + farge("--skrift-tekst");
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = bakgrunn;
+      ctx.fillStyle = tekst;
+      // Etikettene som er tegnet, så en ny etikett ikke legges oppå en annen.
+      const tegnet = [];
+      const boks = (tekst_, x, y, over) => {
+        const bredde = ctx.measureText(tekst_).width;
+        const xx = Math.min(
+          Math.max(x, omraade.left + bredde / 2),
+          omraade.right - bredde / 2
+        );
+        const topp = over ? y - skrift.size : y;
+        return { x: xx, y, over, v: xx - bredde / 2, h: xx + bredde / 2, t: topp, b: topp + skrift.size };
+      };
+      const kolliderer = (a) =>
+        tegnet.some((b) => a.v < b.h && b.v < a.h && a.t < b.b && b.t < a.b);
+      const inni = (a) => a.t >= omraade.top && a.b <= omraade.bottom;
+      // Første plass som er inni grafen og ikke treffer en annen etikett:
+      // over punktet, under, og så stadig lenger unna.
+      const plasser = (tekst_, p) => {
+        const steg = skrift.size + 4;
+        for (let n = 0; n < 6; n++) {
+          for (const over of [true, false]) {
+            const y = over ? p.y - 12 - n * steg : p.y + 12 + n * steg;
+            const b = boks(tekst_, p.x, y, over);
+            if (inni(b) && !kolliderer(b)) {
+              return b;
+            }
+          }
+        }
+        return boks(tekst_, p.x, p.y - 12, true);
+      };
+      const skriv = (tekst_, b) => {
+        ctx.textAlign = "center";
+        ctx.textBaseline = b.over ? "bottom" : "top";
+        ctx.strokeText(tekst_, b.x, b.y);
+        ctx.fillText(tekst_, b.x, b.y);
+        tegnet.push(b);
+      };
+      // Toppetikettene først, så sesongen ved enden av hver linje.
+      sammen.serier.forEach((serie, d) => {
+        const p = serie.topp !== null && diagrammet.getDatasetMeta(d).data[serie.topp];
+        if (p && serie.topp_tekst) {
+          skriv(serie.topp_tekst, plasser(serie.topp_tekst, p));
+        }
+      });
+      sammen.serier.forEach((serie, d) => {
+        const siste = serie.andel.reduce((s, v, i) => (v === null ? s : i), -1);
+        const p = siste >= 0 && diagrammet.getDatasetMeta(d).data[siste];
+        if (p) {
+          skriv(serie.navn, plasser(serie.navn, p));
+        }
+      });
+      ctx.restore();
+    },
+  };
+
+  Chart.defaults.font.family = farge("--skrift-tekst");
+  const tegn = () => {
+    const ukeetiketter = tilpass(lerret.parentElement.clientWidth);
+    const datasett = sammen.serier.map((serie, d) => {
+      const erTopp = (ctx) => ctx.dataIndex === serie.topp;
+      return {
+        label: serie.navn,
+        data: serie.andel,
+        borderColor: linjefarger[d],
+        borderWidth: 2,
+        borderDash: serie.stiplet ? [6, 4] : [],
+        spanGaps: false,
+        pointStyle: (ctx) => (erTopp(ctx) ? "triangle" : "circle"),
+        pointRadius: (ctx) => (erTopp(ctx) ? radius(ctx) + 3 : radius(ctx)),
+        pointHoverRadius: (ctx) => radius(ctx) + 3,
+        pointBorderWidth: 2,
+        pointBorderColor: (ctx) => (erTopp(ctx) ? toppfarge : linjefarger[d]),
+        // Usikre uker: åpen form (NFR-7).
+        pointBackgroundColor: (ctx) =>
+          serie.usikker[ctx.dataIndex]
+            ? bakgrunn
+            : erTopp(ctx)
+              ? toppfarge
+              : linjefarger[d],
+      };
+    });
+    const diagram = new Chart(lerret, {
+      type: "line",
+      data: { labels: sammen.uker, datasets: datasett },
+      plugins: [
+        etiketter,
+        {
+          id: "markerRad2",
+          afterEvent: (diagrammet) => {
+            const aktive = diagrammet.getActiveElements();
+            markerRad(aktive.length ? aktive[0].index : null);
+          },
+        },
+      ],
+      options: {
+        maintainAspectRatio: false,
+        animation: false,
+        color: tekst,
+        onResize: (diagrammet, størrelse) => {
+          const { scales, plugins } = diagrammet.options;
+          scales.x.ticks.maxTicksLimit = tilpass(størrelse.width);
+          const ny = () => ({ size: skrift.size });
+          scales.x.ticks.font = ny();
+          scales.x.title.font = ny();
+          scales.y.ticks.font = ny();
+          scales.y.title.font = ny();
+          plugins.tooltip.titleFont = ny();
+          plugins.tooltip.bodyFont = ny();
+        },
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            titleFont: { size: skrift.size },
+            bodyFont: { size: skrift.size },
+            callbacks: {
+              // Samme tall som i tabellen, for hver sesong.
+              label: (punkt) => {
+                const serie = sammen.serier[punkt.datasetIndex];
+                const i = punkt.dataIndex;
+                let linje =
+                  serie.navn +
+                  ": " +
+                  serie.andel_tekst[i] +
+                  " (" +
+                  tekster.tekstTester.toLowerCase() +
+                  " " +
+                  serie.tester_tekst[i] +
+                  ")";
+                if (serie.usikker[i]) {
+                  linje += " – " + tekster.tekstUsikker;
+                }
+                return linje;
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            title: {
+              display: true,
+              text: tekster.tekstX,
+              color: tekst,
+              font: { size: skrift.size },
+            },
+            ticks: {
+              color: tekst,
+              font: { size: skrift.size },
+              maxTicksLimit: ukeetiketter,
+              maxRotation: 0,
+              callback: (verdi) =>
+                erSmal ? sammen.uker[verdi].replace("uke ", "") : sammen.uker[verdi],
+            },
+            grid: { color: rutenett },
+          },
+          y: {
+            beginAtZero: true,
+            grace: "10%",
+            title: {
+              display: true,
+              text: tekster.tekstY,
+              color: tekst,
+              font: { size: skrift.size },
+            },
+            ticks: {
+              color: tekst,
+              font: { size: skrift.size },
+              callback: (verdi) => verdi.toLocaleString("nb-NO") + " %",
+            },
+            grid: { color: rutenett },
+          },
+        },
+      },
+    });
+
+    // Rad i tabellen → samme uke i grafen, for begge sesongene.
+    function markerPunkt(indeks) {
+      const aktive =
+        indeks === null
+          ? []
+          : sammen.serier
+              .map((serie, d) => ({ datasetIndex: d, index: indeks }))
+              .filter((a) => sammen.serier[a.datasetIndex].andel[indeks] !== null);
+      diagram.setActiveElements(aktive);
+      const første = aktive.length
+        ? diagram.getDatasetMeta(aktive[0].datasetIndex).data[indeks]
+        : null;
+      diagram.tooltip.setActiveElements(
+        aktive,
+        første ? { x: første.x, y: første.y } : { x: 0, y: 0 }
+      );
+      diagram.update();
+    }
     rader.forEach((rad) => {
       const indeks = Number(rad.dataset.indeks);
       rad.tabIndex = 0;

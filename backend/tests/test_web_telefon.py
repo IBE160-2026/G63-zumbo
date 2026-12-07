@@ -99,7 +99,9 @@ def _serie(sesong: str, *tall: tuple[int | None, int | None]) -> Dataserie:
 # --- Fanene og spørsmålet (FR-1) ---
 
 
-def test_fanen_uke_for_uke_er_valgt(klient: TestClient, mappe: Path) -> None:
+def test_fanen_uke_for_uke_er_valgt_og_mot_i_fjor_er_nummer_to(
+    klient: TestClient, mappe: Path
+) -> None:
     html = _side(klient, mappe)
     faner = _blokk(html, "faner")
     assert 'aria-label="Spørsmål"' in html
@@ -109,7 +111,9 @@ def test_fanen_uke_for_uke_er_valgt(klient: TestClient, mappe: Path) -> None:
             "/resultat?mal=1&virus=influensa&sesong=2025%2F2026&alder=alle",
             ' aria-current="page"',
             "Uke for uke",
-        )
+        ),
+        # «Mot i fjor» er fane nummer to, uten sesong (FR-1, FR-23).
+        ("/sammenlign?virus=influensa&alder=alle", "", "Mot i fjor"),
     ]
 
 

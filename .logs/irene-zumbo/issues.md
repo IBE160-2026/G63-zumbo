@@ -93,7 +93,7 @@
 - [ ] 2026-12-02 [tester-pr-oppdatering-forslag-innleveringssjekk](952-2026-12-02-22-10-28-tester-pr-oppdatering-forslag-innleveringssjekk.md) — avlesning-cache/ i hovedmappen er rester fra avlesningen 2.12 og kan slettes etter brukertesten
 - [ ] 2026-12-02 [tester-pr-oppdatering-forslag-innleveringssjekk](952-2026-12-02-22-10-28-tester-pr-oppdatering-forslag-innleveringssjekk.md) — følge README fra en ny klone etter endringene i #77 (story 7.6), før 6.12
 - [x] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — bekrefte fasitforslagene i brukertestmanuset (#76) før testen, særlig «rundt 1 % i mai» (uke 19 er 1,0 %) (løst 2026-12-02, PR #76 merget i a900925)
-- [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — bestemme om AD-3 beholdes (lukk #79) eller endres (se docs/pr-oversikt.md i #90)
+- [x] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — bestemme om AD-3 beholdes (lukk #79) eller endres (se docs/pr-oversikt.md i #90) (løst 2026-12-08)
 - [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — mobil ved 200 % tekst: ord deles midt i, forsiden ruller vannrett, aldersgruppevalget kuttes (#91)
 - [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — tabellen på mobil viser ikke at kolonnen «Andel positive» finnes til høyre (#91)
 - [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — ingen lagret API-svar for influensa 2026/2027, så kortet på forsiden kan ikke vises med lagrede data i skjermbildeskriptet
@@ -116,5 +116,10 @@
 - [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Mal 3: avklar «siste 4 uker samlet» og hvordan andelen vises uten mus
 - [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: beslutning om merge av #94, #96 og #97 (egen melding)
 - [ ] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Irene: legge `sm4-vurdering.md` i arbeidsmappen, så promptene for mal 1 og 2 kan endres og forklaringene lages på nytt
-- [ ] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Med 200 % tekst er etiketten «Høyeste forrige sesong» kuttet i venstre kant av grafen (mal 2, influensa)
-- [ ] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Trekanten for toppuka er halvveis kuttet når toppuka er første eller siste uke i grafen
+- [x] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Med 200 % tekst er etiketten «Høyeste forrige sesong» kuttet i venstre kant av grafen (mal 2, influensa) (løst 2026-12-08)
+- [x] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Trekanten for toppuka er halvveis kuttet når toppuka er første eller siste uke i grafen (løst 2026-12-08)
+- [ ] 2026-12-08 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — Irene: godkjenne PRD-diffen for mal 3; ved commit slås SM-4 sammen med setningene fra #89
+- [ ] 2026-12-08 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — Kommentaren i #89 viser til docs/sm4-vurdering.md, som ikke finnes i repoet
+- [ ] 2026-12-08 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — sprint-status: 7-4 står som review selv om #89 er merget
+- [ ] 2026-12-08 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — Mappetreet i arkitekturen mangler mal 2 (/sammenlign, sammenlign.html, _deler.html, nye skript)
+- [ ] 2026-12-08 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — Med 200 % tekst berører sesongnavnene i grafen for mal 2 linjene

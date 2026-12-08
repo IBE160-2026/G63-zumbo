@@ -91,3 +91,24 @@
 - [ ] 2026-12-02 [tester-pr-oppdatering-forslag-innleveringssjekk](952-2026-12-02-22-10-28-tester-pr-oppdatering-forslag-innleveringssjekk.md) — velge løsninger i docs/brukertest-forslag.md etter alle brukertestene
 - [ ] 2026-12-02 [tester-pr-oppdatering-forslag-innleveringssjekk](952-2026-12-02-22-10-28-tester-pr-oppdatering-forslag-innleveringssjekk.md) — avlesning-cache/ i hovedmappen er rester fra avlesningen 2.12 og kan slettes etter brukertesten
 - [ ] 2026-12-02 [tester-pr-oppdatering-forslag-innleveringssjekk](952-2026-12-02-22-10-28-tester-pr-oppdatering-forslag-innleveringssjekk.md) — følge README fra en ny klone etter endringene i #77 (story 7.6), før 6.12
+- [x] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — bekrefte fasitforslagene i brukertestmanuset (#76) før testen, særlig «rundt 1 % i mai» (uke 19 er 1,0 %) (løst 2026-12-02, PR #76 merget i a900925)
+- [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — bestemme om AD-3 beholdes (lukk #79) eller endres (se docs/pr-oversikt.md i #90)
+- [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — mobil ved 200 % tekst: ord deles midt i, forsiden ruller vannrett, aldersgruppevalget kuttes (#91)
+- [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — tabellen på mobil viser ikke at kolonnen «Andel positive» finnes til høyre (#91)
+- [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — ingen lagret API-svar for influensa 2026/2027, så kortet på forsiden kan ikke vises med lagrede data i skjermbildeskriptet
+- [ ] 2026-12-03 [story-5-2-del-1](951-2026-12-03-23-17-05-story-5-2-del-1.md) — Irene: bekrefte setningen «Tallene bør derfor tolkes med forsiktighet.» i varselet (#94)
+- [ ] 2026-12-03 [story-5-2-del-1](951-2026-12-03-23-17-05-story-5-2-del-1.md) — Irene: `overflow-wrap` tilbake ved siden av `hyphens: auto`? Ellers kan lange strenger gi vannrett rulling med 200 % tekst
+- [ ] 2026-12-03 [story-5-2-del-1](951-2026-12-03-23-17-05-story-5-2-del-1.md) — Med 200 % tekst i 375 px synes ikke andelen i tabellen uten å rulle
+- [ ] 2026-12-03 [story-5-2-del-1](951-2026-12-03-23-17-05-story-5-2-del-1.md) — «Alle aldersgrupper» ser ut til å være kuttet med 200 % tekst
+- [ ] 2026-12-07 [telefon-og-tre-maler](950-2026-12-07-16-21-40-telefon-og-tre-maler.md) — Irene: sjekke PR #96 på telefonen og 2–3 utvalg mot regnearket
+- [ ] 2026-12-07 [telefon-og-tre-maler](950-2026-12-07-16-21-40-telefon-og-tre-maler.md) — Irene: skal begrepsteksten «For tynt datagrunnlag» nevne R6?
+- [x] 2026-12-07 [telefon-og-tre-maler](950-2026-12-07-16-21-40-telefon-og-tre-maler.md) — Mal 2 (story 8.1 og 8.2) venter, worktree `.worktrees/story-8-mal2` (løst 2026-12-08)
+- [ ] 2026-12-07 [telefon-og-tre-maler](950-2026-12-07-16-21-40-telefon-og-tre-maler.md) — Ikke testet på ekte telefon, i Safari eller med skjermleser
+- [x] 2026-12-07 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: influensaregelen – hoppe over usikre uker og bruke avrundet andel? (løst 2026-12-08)
+- [x] 2026-12-07 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: godta kort tabell i mal 2 til siste uke med tall, og rette FR-23 (løst 2026-12-08)
+- [ ] 2026-12-07 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: sjekke PR #97 mot regnearket (RSV og SARS-CoV-2)
+- [ ] 2026-12-07 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Mal 3: Irenes valg (siste 4 uker samlet, stående søyler, R1 og usikker per gruppe) inn i PRD og stories – venter på avklaring, ikke før inn i PRD før Irene har svart
+- [x] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: last ned fasit for influensa 2025/2026 og 2026/2027, alle aldre (FHI oppdatert 3.12.2026, siste uke 48) og sjekk mot den lagrede forklaringen (løst 2026-12-08: ingen avvik)
+- [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: valgfri del av influensaregelen – 10 % i to uker på rad (WHO Europa)? Ikke bygget, kilden er ikke sjekket
+- [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Mal 3: avklar «siste 4 uker samlet» og hvordan andelen vises uten mus
+- [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: beslutning om merge av #94, #96 og #97 (egen melding)

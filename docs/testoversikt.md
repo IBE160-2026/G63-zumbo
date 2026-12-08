@@ -2,7 +2,7 @@
 
 *Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker. Oppdatert igjen samme dag: «Les mer hos FHI» (story 3.9) og testsettet mot fasiten (story 7.2 og 7.3). Oppdatert 3. desember 2026: story 5.2 del 1 (varselet, forklaringen under grafen, kolonnerekkefølgen, rullehintet og 200 % tekst). Oppdatert 7. desember 2026: story 5.3 (telefon: faner, nøkkeltall, R6, toppuka i grafen, kort tabell, «Du ser nå» og lenken til telefonen). Oppdatert samme dag: mal 2 (story 8.1 og 8.2).*
 
-Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 645 testfunksjoner i 34 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
+Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 647 testfunksjoner i 34 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
 
 **Merking:**
 
@@ -542,7 +542,8 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 - `test_jsonblokken_er_trygg_inne_i_script`: Grafdataene kan ikke bryte ut av `<script>`.
 - `test_app_js_kobler_graf_og_tabell`: `app.js` kobler graf og tabell.
 - `test_app_js_verktøytips_med_tester_positive_og_andel`: Verktøytipset viser tester, positive og andel.
-- `test_app_js_mindre_punkter_på_smale_skjermer`: Punktene blir mindre på smale skjermer.
+- `test_app_js_mindre_punkter_på_smale_skjermer`: Punktene blir mindre på smale skjermer, og trekanten for toppuka er litt større enn punktene.
+- ◦ `test_app_js_klipper_ikke_toppuka_i_kanten`: `app.js` klipper ikke punktene i kanten av grafen, og etiketten får mindre skrift når den er bredere enn grafen.
 
 ### Varselet – `test_web_varsel.py`
 
@@ -700,6 +701,7 @@ Story 8.1 og 8.2. Tallene sammenlignes med Irenes fasit for RSV 2025/2026 og 202
 - `test_den_korte_tabellen_slutter_ved_siste_uke_med_tall`: Den korte tabellen på smal skjerm slutter ved siste uke med tall i denne sesongen.
 - ◦ `test_tabellboksen_holder_skjermlesertekstene_inne`: `.tabellboks` har `position: relative`, så siden ikke ruller vannrett.
 - ◦ `test_app_js_legger_ikke_etiketter_oppå_hverandre`: `app.js` flytter en etikett som ville treffe en annen.
+- ◦ `test_app_js_legger_ikke_etiketter_oppå_linjene`: `app.js` velger plassen for etiketten i mal 2 ut fra treff på linjene og avstand til punktet.
 - `test_kilden_for_begge_sesongene`: Kildehenvisningen står for hver sesong, med hver sin hentetid.
 - `test_hent_nyeste_vises_når_en_sesong_mangler_tall`: Mangler en sesong tall, står meldingen med sesongen og knappen «Hent nyeste tall nå».
 - `test_resultat_med_mal_2_uten_virus_viser_feilmeldingen`: `/resultat?mal=2` uten virus viser feilmeldingen i stedet for å sende til forsiden.

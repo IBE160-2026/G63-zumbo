@@ -113,3 +113,24 @@ def spørsmål(verdi: Utvalg) -> str:
     if navn[1:].islower():
         navn = navn[0].lower() + navn[1:]
     return MALER[verdi.mal].spørsmål.format(virus=navn, sesong=verdi.sesong)
+
+
+def forskjell(denne: Uke, forrige: Uke) -> str:
+    """Forskjellen mellom sesongene i samme uke i sesongen, med begge andelene i
+    parentes (FR-23, Irenes beslutning 7.12.2026): «2,1 prosentpoeng høyere enn
+    forrige sesong (5,3 % mot 3,2 %)», «… lavere …» eller «lik forrige sesong
+    (3,2 % mot 3,2 %)». Den første andelen er denne sesongen.
+
+    Regnes av de avrundede andelene, så tallene stemmer med tabellen. Teksten er
+    nøytral (PRD kapittel 8). Mangler en av ukene andel, er svaret «kan ikke
+    regnes ut».
+    """
+    if denne.andel is None or forrige.andel is None:
+        return "kan ikke regnes ut"
+    tall_ = f"({andel(denne.andel)} mot {andel(forrige.andel)})"
+    differanse = avrundet(denne.andel) - avrundet(forrige.andel)
+    if differanse == 0:
+        return f"lik forrige sesong {tall_}"
+    retning = "høyere" if differanse > 0 else "lavere"
+    verdi = f"{abs(differanse)}".replace(".", ",")
+    return f"{verdi}{HARDT_MELLOMROM}prosentpoeng {retning} enn forrige sesong {tall_}"

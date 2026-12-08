@@ -57,6 +57,10 @@ FHI_NEDE_INGEN_TALL = (
     "Tallene kunne ikke hentes fra FHI akkurat nå, og det finnes ingen lagrede "
     "tall for dette utvalget. Prøv igjen senere."
 )
+INGEN_FORRIGE = (
+    "Det finnes ingen forrige sesong med tall å sammenligne med. Prøv mal 1 i stedet."
+)
+
 IKKE_PUBLISERT = (
     "FHI har ikke publisert tall for sesongen {sesong} ennå. Prøv igjen senere."
 )
@@ -79,6 +83,30 @@ class Resultat:
     regelutslag: tuple[Regelutslag, ...] = ()
     kilde: Kildehenvisning | None = None
     sist_lagrede: bool = False
+    melding: str | None = None
+
+
+def pågår(serie: Dataserie) -> bool:
+    """Sann når serien slutter før siste uke i sesongen, altså når sesongen
+    pågår og FHI ikke har publisert alle ukene ennå (AD-3)."""
+    return len(serie.uker) < len(sesong.uker(serie.utvalg.sesong))
+
+
+@dataclass(frozen=True)
+class Sammenligning:
+    """Svaret for mal 2: denne sesongen og forrige for samme virus og
+    aldersgruppe (FR-23, FR-24).
+
+    «Denne sesongen» er siste sesong i sesonglisten, og «forrige» er sesongen
+    før. Hvert `Resultat` er svaret for et utvalg i mal 1, med egne regelutslag
+    (R1–R6 per sesong) og egen kildehenvisning. `forrige` er `None` når det ikke
+    finnes en sesong før, og da sier `melding` det.
+    """
+
+    virus: str
+    aldersgruppe: str
+    denne: Resultat
+    forrige: Resultat | None
     melding: str | None = None
 
 
@@ -230,6 +258,27 @@ class Tjeneste:
         jobb = utvalg.nøkkel + ("-tving" if tving else "")
         return self._én_gang(jobb, lambda: self._svar(utvalg, nå, tving))
 
+    def sammenligning(
+        self, virus: str, aldersgruppe: str, nå: datetime, tving: bool = False
+    ) -> Sammenligning:
+        """Denne sesongen og forrige for mal 2 (FR-23, FR-24).
+
+        Med `tving` hentes bare denne sesongen på nytt. Hver sesong hentes som
+        et utvalg i mal 1 med `svar`, så mellomlageret,
+        FR-8 og kontrollreglene virker som for mal 1, og ukene i en sesong er de
+        samme som i mal 1. Uke 53 finnes bare i sesongen som har den, og telles
+        derfor ikke som manglende i den andre (FR-24).
+        """
+        sesonger = self.sesonger(nå)
+        denne = self.svar(Utvalg(1, virus, sesonger[-1], aldersgruppe), nå, tving)
+        if len(sesonger) < 2:
+            return Sammenligning(
+                virus, aldersgruppe, denne, None, melding=INGEN_FORRIGE
+            )
+        # Forrige sesong er avsluttet, så den hentes aldri tvunget (FR-25).
+        forrige = self.svar(Utvalg(1, virus, sesonger[-2], aldersgruppe), nå)
+        return Sammenligning(virus, aldersgruppe, denne, forrige)
+
     def _svar(self, utvalg: Utvalg, nå: datetime, tving: bool = False) -> Resultat:
         lagret = self._lagret_svar(utvalg)
         if not tving and lagret is not None and not sesong.er_utdatert(lagret[0], nå):
@@ -314,18 +363,64 @@ class Tjeneste:
         modell = self._innstillinger.anthropic_model
         try:
             nøkkel = ki.nøkkel(serie, regelutslag, modell)
-        except (OSError, ValueError) as feil:
-            logger.info("Prompten kunne ikke leses: %r", feil)
+            prompt = ki.lag_prompt(serie, regelutslag, kilde)
+        except Exception as feil:  # noqa: BLE001 – metoden kaster ikke (AD-6)
+            logger.info("Prompten kunne ikke lages: %r", feil)
             return ki.KiFeil()
+        return self._forklaring(nøkkel, prompt, nå)
+
+    def forklaring_sammenligning(
+        self, sammenligning: Sammenligning, nå: datetime
+    ) -> ki.Utfall:
+        """KI-forklaringen for mal 2, med tallene og regelutslagene for begge
+        sesongene (FR-20–FR-23, Irenes beslutning 7.12.2026).
+
+        Virker som `forklaring`: uten nøkkel `ManglerNøkkel`, lagret forklaring
+        for de samme tallene, ellers Claude. Uten tall for begge sesongene er
+        utfallet `KiFeil`. Metoden kaster ikke.
+        """
+        if not self._innstillinger.anthropic_api_key:
+            return ki.ManglerNøkkel()
+        denne, forrige = sammenligning.denne, sammenligning.forrige
+        if (
+            forrige is None
+            or denne.serie is None
+            or forrige.serie is None
+            or denne.kilde is None
+        ):
+            logger.info("Ingen tall å sammenligne for %s", sammenligning.virus)
+            return ki.KiFeil()
+        sesonger = (
+            (denne.serie, denne.regelutslag),
+            (forrige.serie, forrige.regelutslag),
+        )
+        modell = self._innstillinger.anthropic_model
+        try:
+            prompt = ki.lag_prompt_sammenligning(
+                sesonger,
+                (denne.kilde, forrige.kilde),
+                pågår=pågår(denne.serie),
+                minste_uker=kontrollregler.MINSTE_ANTALL_UKER,
+            )
+            # Nøkkelen er laget av den utfylte prompten, så også regelen om
+            # retning og kildene er med (AD-7).
+            nøkkel = ki.nøkkel_sammenligning(sesonger, prompt, modell)
+        except Exception as feil:  # noqa: BLE001 – metoden kaster ikke (AD-6)
+            logger.info("Prompten kunne ikke lages: %r", feil)
+            return ki.KiFeil()
+        return self._forklaring(nøkkel, prompt, nå)
+
+    def _forklaring(self, nøkkel: str, prompt: str, nå: datetime) -> ki.Utfall:
+        """Lagret forklaring for `nøkkel`, eller en ny fra Claude som lagres
+        (AD-7). Samtidige kall for samme nøkkel deler ett kall til Claude."""
+        modell = self._innstillinger.anthropic_model
 
         def lag() -> ki.Utfall:
             lagret = mellomlager.les_forklaring(self._mappe, nøkkel)
             if lagret is not None:
                 logger.info("Bruker lagret KI-forklaring %s", nøkkel)
                 return ki.Forklaring(lagret.tekst)
-            utfall = ki.forklar(
-                serie, regelutslag, kilde, self._innstillinger, self._ny_ki_klient
-            )
+            utfall = ki.forklar_prompt(prompt, self._innstillinger, self._ny_ki_klient)
             if isinstance(utfall, ki.Forklaring):
                 try:
                     mellomlager.lagre_forklaring(

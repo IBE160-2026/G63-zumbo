@@ -56,6 +56,9 @@
   /* Toppuka i grafen: egen farge i tillegg til trekantformen og etiketten,
      så den ikke skilles bare med farge (FR-9, NFR-7). */
   --graf-topp: var(--varselfarge);
+  /* Forrige sesong i mal 2: stiplet linje i tekstfargen, så den skilles fra
+     denne sesongen med både linjetype, etikett og farge (FR-23, NFR-7). */
+  --graf-forrige: var(--tekst);
 
   --skrift-overskrift: "Fraunces", Georgia, serif;
   --skrift-tekst: "Poppins", system-ui, sans-serif;
@@ -181,6 +184,11 @@ summary:focus-visible,
   text-decoration: underline;
   text-decoration-thickness: 0.1em;
   text-underline-offset: 0.15em;
+}
+
+/* Lenken til mal 2 under hvert kort (FR-23). */
+.sammenlign-lenke {
+  margin: 0.5rem 0 0;
 }
 
 .kort:hover {
@@ -401,6 +409,9 @@ button {
 .tabellboks {
   max-width: 100%;
   overflow-x: auto;
+  /* Skjermlesertekstene i cellene er absolutt plassert. Uten dette teller de
+     med i bredden på siden når tabellen er bredere enn boksen (mal 2). */
+  position: relative;
 }
 
 table {

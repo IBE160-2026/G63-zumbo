@@ -1,8 +1,8 @@
 # Testoversikt
 
-*Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker. Oppdatert igjen samme dag: «Les mer hos FHI» (story 3.9) og testsettet mot fasiten (story 7.2 og 7.3). Oppdatert 3. desember 2026: story 5.2 del 1 (varselet, forklaringen under grafen, kolonnerekkefølgen, rullehintet og 200 % tekst). Oppdatert 7. desember 2026: story 5.3 (telefon: faner, nøkkeltall, R6, toppuka i grafen, kort tabell, «Du ser nå» og lenken til telefonen).*
+*Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker. Oppdatert igjen samme dag: «Les mer hos FHI» (story 3.9) og testsettet mot fasiten (story 7.2 og 7.3). Oppdatert 3. desember 2026: story 5.2 del 1 (varselet, forklaringen under grafen, kolonnerekkefølgen, rullehintet og 200 % tekst). Oppdatert 7. desember 2026: story 5.3 (telefon: faner, nøkkeltall, R6, toppuka i grafen, kort tabell, «Du ser nå» og lenken til telefonen). Oppdatert samme dag: mal 2 (story 8.1 og 8.2).*
 
-Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 605 testfunksjoner i 32 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
+Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 645 testfunksjoner i 34 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
 
 **Merking:**
 
@@ -65,7 +65,7 @@ Ingen tester er uten `assert` eller `pytest.raises`.
 - `test_virus_til_tabell`: Influensa, RSV og SARS-CoV-2 hører til tabell 724, 729 og 731.
 - `test_sju_aldersgrupper_med_alle_først_og_uten_ukjent`: Det er sju aldersgrupper med «Alle» først og uten «Ukjent».
 - `test_aldersgruppekodene_finnes_hos_fhi`: Aldersgruppekodene finnes i FHIs dimensjonsliste.
-- `test_mal_1_finnes`: Bare mal 1 finnes, med riktig tittel.
+- `test_mal_1_og_mal_2_finnes`: Mal 1 og mal 2 finnes, med riktig tittel og spørsmål.
 - `test_listene_kan_ikke_endres`: De faste listene kan ikke endres mens appen kjører.
 - `test_usikker_ved_færre_enn_30_tester`: En uke er usikker ved færre enn 30 tester (29 er usikker, 30 er ikke).
 - `test_skjult_antall_tester_er_usikker_og_manglende`: Skjult antall tester gir en usikker og manglende uke uten andel.
@@ -634,7 +634,7 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 
 Story 5.3. Det `app.js` gjør i nettleseren, er sjekket i skjermbildene fra 7. desember 2026. Testene merket ◦ sjekker bare at koden i `app.js` eller `style.css` har det som trengs.
 
-- `test_fanen_uke_for_uke_er_valgt`: Fanen «Uke for uke» er valgt (`aria-current`) og lenker til samme utvalg (FR-1).
+- `test_fanen_uke_for_uke_er_valgt_og_mot_i_fjor_er_nummer_to`: Fanen «Uke for uke» er valgt (`aria-current`), og «Mot i fjor» er fane nummer to (FR-1).
 - `test_fanen_tar_med_valgt_aldersgruppe`: Fanen tar med valgt aldersgruppe.
 - `test_hele_spørsmålet_står_under_fanene`: Hele spørsmålet står som overskrift mellom fanene og skjemaet.
 - `test_ingen_faner_ved_ukjent_virus`: Ukjent virus gir ingen faner og ikke noe spørsmål.
@@ -666,6 +666,54 @@ Story 5.3. Det `app.js` gjør i nettleseren, er sjekket i skjermbildene fra 7. d
 - ◦ `test_meldingsfeltene_skjules_ikke_med_display_none`: Feltene med `aria-live` står i siden også når de er tomme, så skjermlesere leser teksten.
 - `test_knappen_vis_alle_ukene_styrer_radene`: `aria-controls` på «Vis alle ukene» peker på tabellen.
 - ◦ `test_app_js_kopierer_også_på_http_og_ved_feil_i_delingen`: `app.js` kopierer med et skjult tekstfelt der `navigator.clipboard` ikke finnes, og når delingen feiler av andre grunner enn at brukeren avbryter.
+
+### Mal 2 – `test_mal2.py`
+
+Story 8.1 og 8.2. Tallene sammenlignes med Irenes fasit for RSV 2025/2026 og 2026/2027 (testsett 5 og 6). Testene merket ◦ sjekker bare at koden i `app.js` eller `style.css` har det som trengs.
+
+- `test_siden_har_fanene_og_hele_spørsmålet`: «Mot i fjor» er valgt, «Uke for uke» lenker til sesongen som pågår, og spørsmålet står under fanene. Ingen sesongvalg.
+- `test_du_ser_nå`: «Du ser nå» viser virus, begge sesongene og aldersgruppen.
+- `test_aldersgruppen_følger_med_mellom_fanene`: Aldersgruppen følger med begge veier.
+- `test_gammel_adresse_med_mal_2_sendes_til_sammenlign`: `/resultat?mal=2…` sendes til `/sammenlign`.
+- `test_uten_virus_til_forsiden`: Uten virus sendes brukeren til forsiden.
+- `test_ukjent_virus_gir_norsk_melding`: Ukjent virus gir norsk melding og ingen faner.
+- `test_forsiden_har_lenke_til_mal_2_under_hvert_kort`: Lenken «Sammenlign med forrige sesong» står under hvert kort, ikke inni.
+- `test_tabellen_viser_begge_sesongene_side_om_side_som_fasiten`: Andel, tester og positive for begge sesongene stemmer med fasiten, og uker uten tall står som «finnes ikke».
+- `test_rader_stiller_opp_samme_uke_og_uke_53_bare_for_sesongen_som_har_den`: Samme uke i sesongen står på samme rad, og uke 53 bare for 2026/2027.
+- `test_uke_53_telles_ikke_som_manglende_i_den_andre_sesongen`: RSV gir ikke varsel, også med ulikt antall uker.
+- `test_nøkkeltall_for_begge_sesongene_og_forskjellen`: Nøkkeltallene og forskjellen i uke 46 stemmer med fasiten.
+- `test_forskjell`: Forskjellen er høyere, lavere eller lik, med begge andelene i parentes.
+- `test_forskjell_uten_andel`: Uten andel kan forskjellen ikke regnes ut.
+- `test_grafdata_har_to_serier_med_hel_og_stiplet_linje`: To serier, hel og stiplet linje, toppetikettene og samme tall som tabellen.
+- ◦ `test_app_js_tegner_to_linjer_med_etiketter`: `app.js` tegner to linjer med etikett ved enden.
+- `test_varselet_sier_hvilken_sesong_det_gjelder`: Hver begrunnelse i varselet begynner med sesongen.
+- `test_bare_én_sesong_gir_melding`: Uten forrige sesong står en melding.
+- `test_pågår`: En sesong med færre uker enn hele sesongen pågår.
+- `test_prompten_for_mal_1_er_uendret_og_mal_2_har_egen_fil`: Prompten for mal 1 er uendret, og prompten for mal 2 har alle reglene fra mal 1 og de fire nye.
+- `test_regelen_om_retning_står_i_prompten_for_riktig_virus`: Influensa (10 %) og RSV og SARS-CoV-2 (3 uker med tall) får hver sin regel, og bare sin egen.
+- `test_ingen_grense_når_sesongen_er_avsluttet`: En avsluttet sesong har ingen grense for retning.
+- `test_prompten_har_begge_sesongene_og_varselet_med_sesong`: Prompten har ukene for begge sesongene og sesongen foran hvert regelutslag.
+- `test_nøkkelen_for_mal_2_er_ulik_mal_1`: Nøkkelen til lagrede forklaringer skiller mal 1 og mal 2, og en annen regel om retning gir ny nøkkel.
+- `test_forklaringen_for_mal_2_bruker_begge_sesongene`: `/forklaring?mal=2` sender prompten for mal 2 til (en falsk) Claude.
+- `test_forklaringen_uten_nøkkel`: Uten nøkkel står meldingen om KI-nøkkel.
+- `test_hent_nyeste_for_mal_2_sender_tilbake_til_sammenlign`: «Hent nyeste tall nå» sender tilbake til `/sammenlign`.
+- `test_den_korte_tabellen_slutter_ved_siste_uke_med_tall`: Den korte tabellen på smal skjerm slutter ved siste uke med tall i denne sesongen.
+- ◦ `test_tabellboksen_holder_skjermlesertekstene_inne`: `.tabellboks` har `position: relative`, så siden ikke ruller vannrett.
+- ◦ `test_app_js_legger_ikke_etiketter_oppå_hverandre`: `app.js` flytter en etikett som ville treffe en annen.
+- `test_kilden_for_begge_sesongene`: Kildehenvisningen står for hver sesong, med hver sin hentetid.
+- `test_hent_nyeste_vises_når_en_sesong_mangler_tall`: Mangler en sesong tall, står meldingen med sesongen og knappen «Hent nyeste tall nå».
+- `test_resultat_med_mal_2_uten_virus_viser_feilmeldingen`: `/resultat?mal=2` uten virus viser feilmeldingen i stedet for å sende til forsiden.
+- `test_hent_nyeste_tvinger_bare_denne_sesongen`: «Hent nyeste tall nå» henter bare denne sesongen på nytt.
+- `test_forklaringen_kaster_ikke_når_prompten_feiler`: En feil i prompten gir KI-feilmeldingen, ikke 500, for både mal 1 og mal 2.
+- ◦ `test_app_js_teller_radene_som_vises`: Teksten under den korte tabellen sier hvor mange rader som faktisk vises.
+
+### KI-forklaringene for mal 2 – `test_ki_mal2.py`
+
+- `test_to_eller_tre_forklaringer`: Det finnes 2–3 lagrede forklaringer.
+- `test_fila_har_modell_og_dato`: Hver fil har modell og dato.
+- `test_svaret_er_skrevet_og_på_høyst_120_ord`: Hvert svar er skrevet og har høyst 120 ord.
+- `test_prompten_er_den_appen_lager`: Prompten i fila er den appen lager i dag.
+- `test_svaret_nevner_begge_sesongene`: Hvert svar nevner begge sesongene.
 
 ### Stil og tilgjengelighet – `test_stil.py`
 

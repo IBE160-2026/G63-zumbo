@@ -176,9 +176,16 @@ MALER = MappingProxyType(
             "Andel positive tester uke for uke",
             "Vis andel positive tester for {virus} i sesongen {sesong}",
         ),
+        2: Mal(
+            2,
+            "Sammenligning av sesonger",
+            "Sammenlign {virus} denne sesongen med forrige",
+        ),
     }
 )
-"""Malene i v1. Mal 2 (strekkmål) legges til i epic 8 (PRD kapittel 5)."""
+"""Malene i v1 (PRD kapittel 5). Mal 2 henter tallene som to utvalg i mal 1, ett
+per sesong, og har derfor ingen egen sesong (FR-23). Mal 3 legges til når den er
+bygget (endret 7. desember 2026: Irenes beslutning)."""
 
 
 @dataclass(frozen=True)

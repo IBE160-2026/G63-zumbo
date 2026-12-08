@@ -1,16 +1,6 @@
 {% extends "base.html" %}
 
-{#- Knappen «Hent nyeste tall nå» med teksten om torsdag (FR-25, AD-9). -#}
-{% macro hent_nyeste(utvalg) %}
-  <form method="post" action="/hent-nyeste" class="hent-nyeste">
-    <p class="publisering">FHI publiserer nye tall hver torsdag.</p>
-    <input type="hidden" name="mal" value="{{ utvalg.mal }}">
-    <input type="hidden" name="virus" value="{{ utvalg.virus }}">
-    <input type="hidden" name="sesong" value="{{ utvalg.sesong }}">
-    <input type="hidden" name="alder" value="{{ utvalg.aldersgruppe }}">
-    <p><button type="submit" data-ventetekst="Henter nyeste tall …">Hent nyeste tall nå</button></p>
-  </form>
-{% endmacro %}
+{% from "_deler.html" import hent_nyeste, faner_og_sporsmal, alle_uker, les_mer, telefon, hva_betyr, forklaring, chart_js %}
 
 {% block tittel %}{% if virusnavn %}{{ virusnavn }} – {% endif %}Tall fra FHI om luftveisvirus{% endblock %}
 
@@ -19,18 +9,7 @@
 <h1>{{ virusnavn or "Tall fra FHI om luftveisvirus" }}</h1>
 
 {% if faner %}
-{#- Fanene har korte navn som får plass på 375 px. Hele spørsmålet står som
-    overskrift under fanene (FR-1, Irenes beslutning 7.12.2026). -#}
-<nav class="faner" aria-label="Spørsmål">
-  <ul>
-    {% for navn, adresse, aktiv in faner %}
-    <li><a href="{{ adresse }}"{% if aktiv %} aria-current="page"{% endif %}>{{ navn }}</a></li>
-    {% endfor %}
-  </ul>
-</nav>
-{% if resultat %}
-<h2 class="sporsmal">{{ resultat.utvalg|spørsmål }}</h2>
-{% endif %}
+{{ faner_og_sporsmal(faner, resultat.utvalg|spørsmål if resultat else none) }}
 {% endif %}
 
 {% if virusnavn %}
@@ -81,7 +60,7 @@
   {% if resultat.serie is none %}
   {#- Uten tall kan brukeren prøve igjen, for eksempel når FHI har publisert
       en ny sesong på torsdag. -#}
-  {{ hent_nyeste(resultat.utvalg) }}
+  {{ hent_nyeste(resultat.utvalg.mal, resultat.utvalg.virus, resultat.utvalg.sesong, resultat.utvalg.aldersgruppe) }}
   {% endif %}
 </div>
 {% endif %}
@@ -182,12 +161,7 @@
       </tbody>
     </table>
   </div>
-  {#- På smal skjerm viser app.js bare de siste ukene og denne knappen.
-      Uten JavaScript vises alle ukene og ingen knapp (FR-11). -#}
-  <p class="alle-uker" hidden>
-    <span class="alle-uker-status" data-tekst="Tabellen viser de siste {antall} av {alle} ukene."></span>
-    <button type="button" aria-controls="tabell" aria-expanded="false" data-vis="Vis alle ukene" data-skjul="Vis bare de siste ukene">Vis alle ukene</button>
-  </p>
+  {{ alle_uker() }}
   {% if har_usikker or har_flere_positive %}
   <div class="fotnoter">
     {% if har_usikker %}
@@ -201,69 +175,29 @@
   {% if resultat.kilde %}
   <p class="kilde">{{ resultat.kilde|kildetekst }}</p>
   <p class="justering">Tallene for den siste uka kan bli justert når flere prøvesvar kommer inn.</p>
-  {{ hent_nyeste(resultat.utvalg) }}
+  {{ hent_nyeste(resultat.utvalg.mal, resultat.utvalg.virus, resultat.utvalg.sesong, resultat.utvalg.aldersgruppe) }}
   {% endif %}
 </section>
 {% endif %}
 
 {% if fhi_lenker %}
-{#- Faste lenker til FHI (FR-28). Appen henter ikke innhold fra sidene.
-    Den siste lenken er siden om viruset i Smittevernhåndboka. -#}
-<section class="fhi-lenker" aria-labelledby="fhilenketittel">
-  <h2 id="fhilenketittel">Les mer hos FHI</h2>
-  <ul>
-    {% for lenke in fhi_lenker %}
-    <li>
-      <a href="{{ lenke.adresse }}">{{ lenke.tekst }}</a> <span class="lenkedomene">(fhi.no)</span>
-      {%- if lenke.merknad %}
-      <span class="lenkemerknad">{{ lenke.merknad }}</span>
-      {%- endif %}
-    </li>
-    {% endfor %}
-  </ul>
-</section>
+{{ les_mer(fhi_lenker) }}
 {% endif %}
 
 {% if delelenke %}
-{#- Lenke for å åpne siden på telefonen (FR-31). «Del lenken» bruker
-    telefonens delemeny eller kopierer lenken, og vises bare med JavaScript. -#}
-<section class="delelenke" aria-labelledby="deletittel">
-  <h2 id="deletittel">Åpne siden på telefonen</h2>
-  <p>Send lenken til deg selv, så kan du åpne den samme siden på telefonen.</p>
-  <p class="deleadresse"><a href="{{ delelenke }}">{{ delelenke|med_brytepunkter }}</a></p>
-  {% if lokal %}
-  <p class="delemerknad">Denne lenken virker bare på maskinen appen kjører på. README forklarer hvordan du åpner appen på telefonen.</p>
-  {% endif %}
-  <p><button type="button" class="del-knapp" hidden data-lenke="{{ delelenke }}" data-tittel="{{ resultat.utvalg|utvalgstekst }}" data-kopiert="Lenken er kopiert." data-feil="Lenken kunne ikke kopieres. Kopier adressen over.">Del lenken</button></p>
-  <p class="delestatus" aria-live="polite"></p>
-</section>
+{{ telefon(delelenke, lokal, resultat.utvalg|utvalgstekst) }}
 {% endif %}
 
-<section class="begreper" aria-labelledby="begrepstittel">
-  <h2 id="begrepstittel">Hva betyr ordene?</h2>
-  {% for begrep in begreper %}
-  <details id="{{ begrep.html_id }}">
-    <summary>{{ begrep.navn }}</summary>
-    <p>{{ begrep.tekst }}</p>
-  </details>
-  {% endfor %}
-</section>
+{{ hva_betyr(begreper) }}
 
 {% if resultat and resultat.serie is not none %}
-{% from "_ki_tekster.html" import ki_feil, uten_javascript %}
-<section class="forklaring" aria-labelledby="forklaringstittel">
-  <h2 id="forklaringstittel">Forklaring</h2>
-  <div id="forklaring" class="forklaringsfelt" aria-live="polite" data-adresse="{{ resultat.utvalg|forklaringsadresse }}" data-feiltekst="{{ ki_feil }}">
-    <p>Forklaringen lages …</p>
-  </div>
-  <noscript><p>{{ uten_javascript }}</p></noscript>
-</section>
+{{ forklaring(resultat.utvalg|forklaringsadresse) }}
 {% endif %}
 {% endblock %}
 
 {% block skript %}
 {% if resultat and resultat.serie is not none and resultat.serie|har_andel %}
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js" integrity="sha384-Emf5ZVIUiarAdhkgtqK+5/Z5qIvM6QoVrS+qAVtfyZVuD5lIHrac0me485+Antp0" crossorigin="anonymous" defer></script>
+{{ chart_js() }}
 {% endif %}
 <script src="{{ url_for('static', path='app.js') }}" defer></script>
 {% endblock %}

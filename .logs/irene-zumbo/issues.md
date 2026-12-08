@@ -103,3 +103,4 @@
 - [x] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: last ned fasit for influensa 2025/2026 og 2026/2027, alle aldre (FHI oppdatert 3.12.2026, siste uke 48) og sjekk mot den lagrede forklaringen (løst 2026-12-08: ingen avvik)
 - [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: valgfri del av influensaregelen – 10 % i to uker på rad (WHO Europa)? Ikke bygget, kilden er ikke sjekket
 - [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Mal 3: avklar «siste 4 uker samlet» og hvordan andelen vises uten mus
+- [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: beslutning om merge av #94, #96 og #97 (egen melding)

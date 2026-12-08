@@ -11,7 +11,7 @@
 - [x] 2026-11-20 [arkitektur](998-2026-11-20-16-06-30-arkitektur.md) — fjerne SQLAlchemy fra backend/pyproject.toml og legge .cache/ i .gitignore (story 1.1, #1) (løst 2026-11-22 i PR #41, se [story-1-1](995-2026-11-22-21-34-21-story-1-1-uv-prosjekt-og-gitignore.md))
 - [ ] 2026-11-20 [arkitektur](998-2026-11-20-16-06-30-arkitektur.md) — ved publisering på Vercel: sjekke [tool.vercel]-oppsett og støtte for Python 3.13 (story 8.3, #40, valgfritt)
 - [ ] 2026-11-20 [epics-og-stories](997-2026-11-20-16-48-40-epics-og-stories.md) — rette og godkjenne prompten før FR-20 bygges (story 4.2, #23)
-- [ ] 2026-11-20 [epics-og-stories](997-2026-11-20-16-48-40-epics-og-stories.md) — brukertesting med fem personer 2.–3. desember (story 5.1, #28)
+- [x] 2026-11-20 [epics-og-stories](997-2026-11-20-16-48-40-epics-og-stories.md) — brukertesting med fem personer 2.–3. desember (story 5.1, #28) (løst 2026-12-07: gjennomført med fire testpersoner, to fysisk 2.12 og to på Zoom 3.12. Det kom ingen femte, se [ki-logg-sessions](952-2026-12-07-11-38-05-ki-logg-sessions.md))
 - [ ] 2026-11-20 [epics-og-stories](997-2026-11-20-16-48-40-epics-og-stories.md) — gå gjennom KI-forklaringene mot FR-21, SM-4 (story 7.5, #36)
 - [ ] 2026-11-20 [epics-og-stories](997-2026-11-20-16-48-40-epics-og-stories.md) — hvis mal 1 for influensa ikke virker 2. desember: skrive inn i PRD-en som avvik at RSV og SARS-CoV-2 droppes (PRD §9, SM-1)
 - [x] 2026-11-22 [story-1-1](995-2026-11-22-21-34-21-story-1-1-uv-prosjekt-og-gitignore.md) — `config.les_innstillinger()` må behandle tom `ANTHROPIC_MODEL`/`ANTHROPIC_API_KEY` som ikke satt (se deferred-work.md) (løst 2026-11-24 i story 2.6, se [story-2-6](985-2026-11-24-15-36-58-story-2-6-mellomlagre-fhi-svar.md))
@@ -86,13 +86,15 @@
 - [ ] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — API-svarene i testsettet må ikke hentes på nytt etter torsdag 3.12.2026 kl. 13
 - [ ] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — `hent_testsett.py` og `lag_fasit.py` har ingen egne tester
 - [x] 2026-12-01 [testsett-mot-fasiten](956-2026-12-01-19-06-55-testsett-mot-fasiten.md) — story 3.9 står fortsatt som `review` i sprint-status, selv om #84 er merget (løst 2026-12-01)
-- [ ] 2026-12-01 [skjermbilder-utvikling](955-2026-12-01-19-54-03-skjermbilder-utvikling.md) — `epic-3` står som `in-progress` selv om alle stories i epic 3 er done
+- [x] 2026-12-01 [skjermbilder-utvikling](955-2026-12-01-19-54-03-skjermbilder-utvikling.md) — `epic-3` står som `in-progress` selv om alle stories i epic 3 er done (løst 2026-12-08)
 - [ ] 2026-12-01 [skjermbilder-utvikling](955-2026-12-01-19-54-03-skjermbilder-utvikling.md) — Chromium-nedlasting utenfor repoet i `~/Library/Caches/ms-playwright/` (fra før regelen om å holde alt i arbeidsmappen)
 - [x] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — bekrefte fasitforslagene i brukertestmanuset (#76) før testen, særlig «rundt 1 % i mai» (uke 19 er 1,0 %) (løst 2026-12-02, PR #76 merget i a900925)
 - [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — bestemme om AD-3 beholdes (lukk #79) eller endres (se docs/pr-oversikt.md i #90)
 - [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — mobil ved 200 % tekst: ord deles midt i, forsiden ruller vannrett, aldersgruppevalget kuttes (#91)
 - [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — tabellen på mobil viser ikke at kolonnen «Andel positive» finnes til høyre (#91)
 - [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — ingen lagret API-svar for influensa 2026/2027, så kortet på forsiden kan ikke vises med lagrede data i skjermbildeskriptet
+- [ ] 2026-12-07 [ki-logg-sessions](952-2026-12-07-11-38-05-ki-logg-sessions.md) — Irene skriver vurderingene under «Min vurdering» for Session 3–10 i `docs/ki-logg.md` og committer selv
+- [ ] 2026-12-07 [ki-logg-sessions](952-2026-12-07-11-38-05-ki-logg-sessions.md) — Irene skriver resultatet av brukertesten i `docs/brukertest-resultat.md`
 - [ ] 2026-12-03 [story-5-2-del-1](951-2026-12-03-23-17-05-story-5-2-del-1.md) — Irene: bekrefte setningen «Tallene bør derfor tolkes med forsiktighet.» i varselet (#94)
 - [ ] 2026-12-03 [story-5-2-del-1](951-2026-12-03-23-17-05-story-5-2-del-1.md) — Irene: `overflow-wrap` tilbake ved siden av `hyphens: auto`? Ellers kan lange strenger gi vannrett rulling med 200 % tekst
 - [ ] 2026-12-03 [story-5-2-del-1](951-2026-12-03-23-17-05-story-5-2-del-1.md) — Med 200 % tekst i 375 px synes ikke andelen i tabellen uten å rulle
@@ -109,3 +111,6 @@
 - [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: valgfri del av influensaregelen – 10 % i to uker på rad (WHO Europa)? Ikke bygget, kilden er ikke sjekket
 - [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Mal 3: avklar «siste 4 uker samlet» og hvordan andelen vises uten mus
 - [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: beslutning om merge av #94, #96 og #97 (egen melding)
+- [ ] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Irene: legge `sm4-vurdering.md` i arbeidsmappen, så promptene for mal 1 og 2 kan endres og forklaringene lages på nytt
+- [ ] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Med 200 % tekst er etiketten «Høyeste forrige sesong» kuttet i venstre kant av grafen (mal 2, influensa)
+- [ ] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Trekanten for toppuka er halvveis kuttet når toppuka er første eller siste uke i grafen

@@ -49,9 +49,11 @@ def test_aldersgruppekodene_finnes_hos_fhi() -> None:
     assert {g.fhi_kode for g in domene.ALDERSGRUPPER.values()} == koder - {"Ukjent"}
 
 
-def test_mal_1_finnes() -> None:
-    assert list(domene.MALER) == [1]
+def test_mal_1_og_mal_2_finnes() -> None:
+    assert list(domene.MALER) == [1, 2]
     assert domene.MALER[1].tittel == "Andel positive tester uke for uke"
+    assert domene.MALER[2].tittel == "Sammenligning av sesonger"
+    assert domene.MALER[2].spørsmål == "Sammenlign {virus} denne sesongen med forrige"
 
 
 def test_listene_kan_ikke_endres() -> None:
@@ -181,7 +183,7 @@ def test_regelutslag() -> None:
     utslag = domene.Regelutslag("R2", "6 av 20 uker har færre enn 30 tester")
     assert utslag.regel == "R2"
     with pytest.raises(ValueError):
-        domene.Regelutslag("R6", "finnes ikke")
+        domene.Regelutslag("R7", "finnes ikke")
     with pytest.raises(ValueError):
         domene.Regelutslag("R1", " ")
 
@@ -298,9 +300,13 @@ def test_gyldige_sesonger_kan_være_en_hvilken_som_helst_iterable() -> None:
 @pytest.mark.parametrize(
     ("felt", "verdi", "starten_av_meldingen"),
     [
-        ("mal", None, "Velg en mal: «Andel positive tester uke for uke»."),
+        (
+            "mal",
+            None,
+            "Velg en mal: «Andel positive tester uke for uke» eller «Sammenligning av sesonger».",
+        ),
         ("mal", "", "Velg en mal:"),
-        ("mal", "2", "Velg en mal:"),
+        ("mal", "3", "Velg en mal:"),
         ("mal", "01", "Velg en mal:"),
         ("mal", " 1", "Velg en mal:"),
         ("mal", "1.0", "Velg en mal:"),
@@ -336,7 +342,8 @@ def test_ukjent_alder_godtas_ikke() -> None:
 def test_alle_feil_samles_i_én_melding_i_fast_rekkefølge() -> None:
     melding = feilmelding({"alder": "x"})
     assert melding == (
-        "Velg en mal: «Andel positive tester uke for uke». "
+        "Velg en mal: «Andel positive tester uke for uke» eller «Sammenligning av "
+        "sesonger». "
         "Velg et virus: Influensa, RSV eller SARS-CoV-2. "
         "Velg en sesong: 2024/2025, 2025/2026 eller 2026/2027. "
         "Velg en aldersgruppe: Alle aldersgrupper, 0–4 år, 5–14 år, 15–29 år, "
@@ -429,7 +436,7 @@ def test_nøkkel_er_ulik_for_ulike_utvalg() -> None:
         Utvalg(1, "influensa", "2025/2026", "../x"),
         Utvalg(1, "influensa", "2025/2026\n"),
         Utvalg(1, "influensa", "2026/2025"),
-        Utvalg(2, "influensa", "2025/2026"),
+        Utvalg(3, "influensa", "2025/2026"),
         Utvalg(True, "influensa", "2025/2026"),  # type: ignore[arg-type]
         Utvalg("1", "influensa", "2025/2026"),  # type: ignore[arg-type]
     ],
@@ -437,3 +444,43 @@ def test_nøkkel_er_ulik_for_ulike_utvalg() -> None:
 def test_nøkkel_avviser_utvalg_som_ikke_er_gyldige(utvalg: Utvalg) -> None:
     with pytest.raises(ValueError):
         utvalg.nøkkel  # noqa: B018
+
+
+# --- Toppuka og siste uke med andel (FR-30) ---
+
+
+def _serie(*tall: tuple[int | None, int | None]) -> domene.Dataserie:
+    utvalg = domene.Utvalg(1, "influensa", "2025/2026", "alle")
+    return domene.Dataserie(
+        utvalg, tuple(domene.Uke(2025, 40 + i, t, p) for i, (t, p) in enumerate(tall))
+    )
+
+
+def test_toppuke_er_uka_med_høyest_andel_også_når_den_er_usikker() -> None:
+    serie = _serie((100, 10), (2, 1), (100, 20))
+    assert serie.toppuke == serie.uker[1]
+    assert serie.toppuke.usikker
+
+
+def test_toppuke_ved_lik_andel_er_den_første() -> None:
+    serie = _serie((100, 20), (50, 10), (100, 5))
+    assert serie.toppuke == serie.uker[0]
+
+
+def test_toppuke_og_siste_hopper_over_uker_uten_andel() -> None:
+    serie = _serie((100, 10), (None, None), (0, 0), (None, 3))
+    assert serie.toppuke == serie.uker[0]
+    assert serie.siste_med_andel == serie.uker[0]
+
+
+def test_uten_andel_er_toppuke_og_siste_none() -> None:
+    serie = _serie((None, None), (0, 0))
+    assert serie.toppuke is None
+    assert serie.siste_med_andel is None
+
+
+def test_uker_før() -> None:
+    serie = _serie((100, 1), (100, 2), (100, 3), (100, 4), (100, 5))
+    assert serie.uker_før(serie.uker[4], 1) == serie.uker[3]
+    assert serie.uker_før(serie.uker[4], 4) == serie.uker[0]
+    assert serie.uker_før(serie.uker[3], 4) is None

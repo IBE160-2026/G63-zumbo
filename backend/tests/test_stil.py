@@ -131,6 +131,7 @@ def test_fargene_er_fhis_palett() -> None:
         ("--varselfarge", "--bakgrunn", 4.5),  # ikonet og rammen i varselet
         ("--graf-tekst", "--graf-bakgrunn", 4.5),  # akser og etiketter i grafen
         ("--graf-linje", "--graf-bakgrunn", 3.0),  # linje og punkter i grafen
+        ("--graf-topp", "--graf-bakgrunn", 3.0),  # toppuka i grafen (FR-9)
         ("--tekst", "--varselbakgrunn", 4.5),  # tekst i varselet
         ("--varsellenke", "--varselbakgrunn", 4.5),  # lenken i varselet
         ("--varselfarge", "--varselbakgrunn", 3.0),  # ikonet i varselet
@@ -151,7 +152,9 @@ def test_farger_står_bare_som_variabler_i_root() -> None:
 
 def test_app_js_leser_graffargene_og_skriften_fra_variablene() -> None:
     lest = re.findall(r'farge\("(--[a-z-]+)"\)', APP_JS)
-    assert {"--graf-linje", "--graf-bakgrunn", "--graf-tekst"} <= set(lest)
+    assert {"--graf-linje", "--graf-bakgrunn", "--graf-tekst", "--graf-topp"} <= set(
+        lest
+    )
     v = variabler()
     for navn in lest:
         assert navn in v, navn
@@ -182,6 +185,33 @@ def test_smal_skjerm_uten_vannrett_rulling() -> None:
     assert "overflow-x: auto" in _blokk(".tabellboks")
     assert "max-width: 100%" in CSS.split("select,\nbutton {")[1].split("}")[0]
     assert "box-sizing: border-box" in CSS
+
+
+def test_lange_ord_deles_med_bindestrek_ikke_midt_i() -> None:
+    """Irenes beslutning 3.12.2026 (funn 4a, løsning A): orddeling etter
+    norske regler, ikke `overflow-wrap: break-word`, som delte ord som
+    «luftveisvir-us» med 200 % tekst."""
+    body = _blokk("body")
+    assert "hyphens: auto" in body
+    assert "-webkit-hyphens: auto" in body
+    assert "overflow-wrap" not in CSS
+    assert "word-break" not in CSS
+    base = (TEMPLATES / "base.html").read_text(encoding="utf-8")
+    assert '<html lang="nb">' in base
+
+
+def test_hint_når_tabellen_kan_rulles_sidelengs() -> None:
+    """Irenes beslutning 3.12.2026 (funn 4b, løsning A). Hintet er skjult i
+    malen, og app.js viser det bare når tabellen er bredere enn boksen."""
+    mal = (TEMPLATES / "resultat.html").read_text(encoding="utf-8")
+    hint = re.search(r'<p class="rullehint" hidden>(.*?)</p>', mal)
+    assert hint
+    assert hint[1].startswith("Rull sidelengs i tabellen for å se alle kolonnene")
+    assert mal.index('class="rullehint"') < mal.index('class="tabellboks"')
+    kode = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert 'document.querySelector(".rullehint")' in kode
+    assert "hint.hidden = boks.scrollWidth - boks.clientWidth <= 1;" in kode
+    assert "font-size: 0.9rem" in _blokk(".rullehint")
 
 
 # --- Skriftene ---
@@ -300,11 +330,13 @@ def test_kortene_står_i_rutenett_og_er_én_lenke() -> None:
     """Tre kolonner på brede skjermer, én ved 360 piksler (FR-27, NFR-11).
 
     `minmax(14rem, 1fr)` gir tre kolonner i `max-width: 60rem` og bare én
-    kolonne når siden er 360 piksler bred (328 piksler innhold).
+    kolonne når siden er 360 piksler bred (328 piksler innhold). Med
+    `min(14rem, 100%)` er et kort aldri bredere enn skjermen, også med 200 %
+    tekst, der 14rem er 448 piksler (Irenes beslutning 3.12.2026, funn 4a).
     """
     rutenett = _blokk(".viruskort")
     assert "display: grid" in rutenett
-    assert "repeat(auto-fit, minmax(14rem, 1fr))" in rutenett
+    assert "repeat(auto-fit, minmax(min(14rem, 100%), 1fr))" in rutenett
     kort = _blokk(".kort")
     assert "display: block" in kort
     assert "border: 2px solid var(--hovedfarge)" in kort

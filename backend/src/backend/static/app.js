@@ -16,7 +16,36 @@
 // 4. Deaktiverer «Hent nyeste tall nå» når skjemaet sendes, så et nytt trykk
 //    ikke starter en ny henting (FR-25, AD-9). Knappen viser da teksten fra
 //    `data-ventetekst`. Går brukeren tilbake til siden, virker knappen igjen.
+// 5. Viser hintet «Rull sidelengs …» over tabellen bare når tabellen er
+//    bredere enn boksen den ruller i, for eksempel på mobil eller med stor
+//    tekst. Uten JavaScript er hintet skjult (funn 4b, Irenes beslutning
+//    3.12.2026).
 "use strict";
+
+(function () {
+  const hint = document.querySelector(".rullehint");
+  const boks = document.querySelector(".tabellboks");
+  if (!hint || !boks) {
+    return;
+  }
+  const oppdater = () => {
+    // 1 px slingringsmonn, fordi bredden rundes til hele piksler.
+    hint.hidden = boks.scrollWidth - boks.clientWidth <= 1;
+  };
+  oppdater();
+  if ("ResizeObserver" in window) {
+    // Både boksen og tabellen, så hintet følger med når skjermen eller
+    // tekststørrelsen endres.
+    const observatør = new ResizeObserver(oppdater);
+    observatør.observe(boks);
+    const tabell = boks.querySelector("table");
+    if (tabell) {
+      observatør.observe(tabell);
+    }
+  } else {
+    window.addEventListener("resize", oppdater);
+  }
+})();
 
 (function () {
   const skjemaer = [...document.querySelectorAll("form.hent-nyeste")];

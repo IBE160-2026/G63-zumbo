@@ -93,3 +93,7 @@
 - [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — mobil ved 200 % tekst: ord deles midt i, forsiden ruller vannrett, aldersgruppevalget kuttes (#91)
 - [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — tabellen på mobil viser ikke at kolonnen «Andel positive» finnes til høyre (#91)
 - [ ] 2026-12-02 [brukertest-pr-oversikt-skjermbilder](953-2026-12-02-00-42-00-brukertest-pr-oversikt-skjermbilder.md) — ingen lagret API-svar for influensa 2026/2027, så kortet på forsiden kan ikke vises med lagrede data i skjermbildeskriptet
+- [ ] 2026-12-03 [story-5-2-del-1](951-2026-12-03-23-17-05-story-5-2-del-1.md) — Irene: bekrefte setningen «Tallene bør derfor tolkes med forsiktighet.» i varselet (#94)
+- [ ] 2026-12-03 [story-5-2-del-1](951-2026-12-03-23-17-05-story-5-2-del-1.md) — Irene: `overflow-wrap` tilbake ved siden av `hyphens: auto`? Ellers kan lange strenger gi vannrett rulling med 200 % tekst
+- [ ] 2026-12-03 [story-5-2-del-1](951-2026-12-03-23-17-05-story-5-2-del-1.md) — Med 200 % tekst i 375 px synes ikke andelen i tabellen uten å rulle
+- [ ] 2026-12-03 [story-5-2-del-1](951-2026-12-03-23-17-05-story-5-2-del-1.md) — «Alle aldersgrupper» ser ut til å være kuttet med 200 % tekst

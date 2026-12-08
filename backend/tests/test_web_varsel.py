@@ -120,7 +120,65 @@ def test_varsel_har_ikon_og_overskrift(klient: TestClient) -> None:
     assert ikon in overskrift[1]
     tekst = re.sub(r"<[^>]+>", "", overskrift[1]).strip()
     assert tekst == "⚠\ufe0e For tynt datagrunnlag"
-    assert "Tallene bør tolkes med forsiktighet fordi:" in varsel
+    assert "Tallene bør tolkes med forsiktighet fordi:" not in varsel
+
+
+def test_begrunnelsen_står_først_og_lenken_nederst(klient: TestClient) -> None:
+    """Irenes beslutning 3.12.2026 etter brukertesten (funn 2, løsning B):
+    samme overskrift, begrunnelsen rett under den, og «Hva betyr dette?»
+    nederst i varselet."""
+    resultat = _r1_og_r5()
+    klient.app.state.tjeneste.svar = lambda utvalg, nå: resultat
+    varsel = _varsel(klient.get(STI_2024).text)
+    assert varsel is not None
+    overskrift = varsel.index("</h2>")
+    liste = varsel.index('<ul class="begrunnelser">')
+    forsiktighet = varsel.index("<p>Tallene bør derfor tolkes med forsiktighet.</p>")
+    lenke = varsel.index("Hva betyr dette?")
+    assert overskrift < liste < forsiktighet < lenke
+    # Ingen tekst mellom overskriften og begrunnelsen.
+    assert not re.sub(r"<!--.*?-->|\s", "", varsel[overskrift + 5 : liste])
+    assert '<p class="varselbegrep">' in varsel
+
+
+def test_første_setning_i_begrunnelsen_er_uthevet(klient: TestClient) -> None:
+    resultat = _r1_og_r5()
+    klient.app.state.tjeneste.svar = lambda utvalg, nå: resultat
+    varsel = _varsel(klient.get(STI_2024).text)
+    assert varsel is not None
+    uthevet = re.findall(r"<li><strong>(.*?)</strong>", varsel)
+    assert uthevet == [
+        "Utvalget har bare 10 positive prøver.",
+        "Perioden går over 1. mars 2025.",
+    ]
+    # Hele teksten står fortsatt i punktet, uendret.
+    assert _punkter(varsel) == [u.tekst for u in resultat.regelutslag]
+
+
+@pytest.mark.parametrize(
+    ("tekst", "første", "resten"),
+    [
+        (
+            (
+                "Utvalget har bare 6 positive prøver. Det trengs minst 20 for et "
+                "sikkert tall."
+            ),
+            "Utvalget har bare 6 positive prøver.",
+            "Det trengs minst 20 for et sikkert tall.",
+        ),
+        # «1. mars» er ikke slutten på en setning.
+        (TEKST_R5, "Perioden går over 1. mars 2025.", TEKST_R5.split("2025. ")[1]),
+        # Én setning: hele teksten utheves.
+        (
+            "3 av 10 uker har færre enn 30 tester.",
+            "3 av 10 uker har færre enn 30 tester.",
+            "",
+        ),
+    ],
+)
+def test_første_setning(tekst: str, første: str, resten: str) -> None:
+    assert web.første_setning(tekst) == (første, resten)
+    assert f"{første} {resten}".strip() == tekst
 
 
 def test_varselet_står_over_grafen_og_tabellen(klient: TestClient) -> None:

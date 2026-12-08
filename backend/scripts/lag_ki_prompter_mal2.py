@@ -27,7 +27,7 @@ BACKEND = Path(__file__).resolve().parent.parent
 FIXTURES = BACKEND / "tests" / "fixtures"
 MAPPE = FIXTURES / "ki" / "mal2"
 MODELL = "Claude Opus 5.5 (claude-opus-5-5)"
-DATO = "7. desember 2026"
+DATO = {1: "7. desember 2026", 2: "7. desember 2026", 3: "8. desember 2026"}
 IKKE_SKREVET = "(Svaret er ikke skrevet ennå.)"
 
 UTVALG = {
@@ -41,9 +41,16 @@ UTVALG = {
         "testsett-10-sars-cov-2-2026-2027-alle.json",
         "testsett-09-sars-cov-2-2025-2026-alle.json",
     ),
+    3: (
+        "influensa",
+        "mal2-influensa-2026-2027-alle.json",
+        "mal2-influensa-2025-2026-alle.json",
+    ),
 }
 """Utvalgene for mal 2, alle aldersgrupper: virus, denne sesongen og forrige.
-Bare RSV og SARS-CoV-2 har lagrede svar for begge sesongene."""
+RSV og SARS-CoV-2 bruker svarene i testsettet (FHI oppdatert 26.11.2026).
+Influensa er hentet 8.12.2026 med `scripts/hent_influensa_mal2.py` (FHI
+oppdatert 3.12.2026), fordi testsettet ikke har influensa 2026/2027."""
 
 
 def _sesong(
@@ -90,7 +97,7 @@ def main() -> int:
         sti.write_text(
             f"# Mal 2, utvalg {nr}: {virus}, 2026/2027 mot 2025/2026, alle\n\n"
             f"- Modell: {MODELL} i Claude Code, via abonnementet\n"
-            f"- Dato: {DATO}\n"
+            f"- Dato: {DATO[nr]}\n"
             "- Prompten er laget med `scripts/lag_ki_prompter_mal2.py`.\n\n"
             f"## Prompt\n\n~~~~markdown\n{prompt(nr)}\n~~~~\n\n## Svar\n\n{svar}\n",
             encoding="utf-8",

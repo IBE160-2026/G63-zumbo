@@ -455,6 +455,17 @@ def _prompt(denne: Dataserie, forrige: Dataserie, pågår_: bool = True) -> str:
         ("influensa", [(100, 9), (100, 5)], "har ikke vært 10 % eller mer"),
         # Influensa: én uke med 10 % → retning er lov.
         ("influensa", [(100, 10), (100, 5)], "Du kan beskrive om andelen"),
+        # Influensa: usikre uker teller ikke (Irenes beslutning 8.12.2026).
+        # 5 tester og 1 positiv er 20 %, men uka er usikker.
+        ("influensa", [(5, 1), (100, 5)], "har ikke vært 10 % eller mer"),
+        # 31 positive av 29 tester er usikker, selv om andelen er over 10 %.
+        ("influensa", [(29, 31), (100, 5)], "har ikke vært 10 % eller mer"),
+        # Grensen sjekkes mot den avrundede andelen: 9,96 % vises som 10,0 %.
+        ("influensa", [(10000, 996), (100, 5)], "Du kan beskrive om andelen"),
+        # 9,94 % vises som 9,9 %, under grensen.
+        ("influensa", [(10000, 994), (100, 5)], "har ikke vært 10 % eller mer"),
+        # 30 tester er ikke usikker: 3 av 30 er 10,0 %.
+        ("influensa", [(30, 3), (100, 5)], "Du kan beskrive om andelen"),
         # RSV og SARS-CoV-2: færre enn 3 uker med tall → ingen retning.
         ("rsv", [(100, 40), (100, 50)], "har bare 2 uker med tall"),
         ("sars-cov-2", [(100, 40)], "har bare 1 uke med tall"),

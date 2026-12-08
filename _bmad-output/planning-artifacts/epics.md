@@ -893,7 +893,7 @@ slik at jeg ser om smitten er høyere eller lavere enn i fjor (FR-23, FR-24).
 **Og** tester dekker 2026/2027 mot 2025/2026 (ingen R5) og uke 53
 **Og** mal 2 har KI-forklaring etter FR-20–FR-22, og språkmodellen får tallene for begge sesongene og regelutslagene for hver sesong (FR-23). *Endret 7. desember 2026: Irenes beslutning.*
 **Og** prompten for mal 2 står i `prompts/forklaring-mal2.md`, med reglene fra mal 1 og de fire reglene for mal 2 (sammenlign samme uke i sesongen, si hvilken sesong som ligger høyest nå og om toppen kom tidligere eller senere, ikke kall forskjellen en trend når sesongen som pågår har få uker, si hvilken sesong et varsel gjelder). Prompten for mal 1 er uendret (FR-23).
-**Og** «få uker» følger FR-23: for influensa ingen retning før sesongen som pågår har hatt minst én uke med 10 % eller mer, for RSV og SARS-CoV-2 ingen retning før minst 3 uker med tall. Koden setter bare regelen for riktig virus inn i prompten, og en test sjekker det. *Endret 7. desember 2026: Irenes beslutning.* *Endret 7. desember 2026: Irenes beslutning.*
+**Og** «få uker» følger FR-23: for influensa ingen retning før sesongen som pågår har hatt minst én uke med 10 % eller mer, der usikre uker ikke teller og andelen sjekkes avrundet til én desimal, for RSV og SARS-CoV-2 ingen retning før minst 3 uker med tall. Koden setter bare regelen for riktig virus inn i prompten, og tester med konstruerte data sjekker det. *Endret 7. desember 2026: Irenes beslutning. Endret 8. desember 2026: Irenes beslutning.*
 **Og** R1–R6 beregnes per sesong, og hver begrunnelse i varselet begynner med sesongen (FR-24, FR-29). *Endret 7. desember 2026: Irenes beslutning.*
 **Og** 2–3 lagrede forklaringer for mal 2 er laget med Claude Code via abonnementet, uten API-nøkkel, som i story 7.4, og en test sjekker at promptene er lik dem appen lager (SM-4). *Endret 7. desember 2026: Irenes beslutning.*
 
@@ -910,7 +910,7 @@ slik at jeg kan sammenligne dem uke for uke (FR-23).
 **Så** vises mal 2, og hele spørsmålet står som overskrift under fanene (FR-1). Aldersgruppen følger med mellom «Uke for uke» og «Mot i fjor». *Endret 7. desember 2026: Irenes beslutning.*
 **Og** grafen har hel og stiplet linje med etiketter direkte på grafen, ikke bare farge, og toppuka i hver sesong er markert med trekant og etikett (FR-9, FR-23, NFR-7, AD-8). *Endret 7. desember 2026: Irenes beslutning.*
 **Og** over grafen står nøkkeltallene for begge sesongene og forskjellen i siste uke med tall, nøytralt i prosentpoeng med begge andelene i parentes, for eksempel «2,1 prosentpoeng høyere enn forrige sesong (5,3 % mot 3,2 %)» (FR-23, FR-30). Etiketten for forrige sesong er «Høyeste forrige sesong». *Endret 7. desember 2026: Irenes beslutning.*
-**Og** tabellen viser begge sesongene side om side, og bare de siste 8 ukene på smal skjerm (FR-11, FR-23). *Endret 7. desember 2026: Irenes beslutning.*
+**Og** tabellen viser begge sesongene side om side, og på smal skjerm 8 uker til og med siste uke med tall i sesongen som pågår (FR-11, FR-23). *Endret 7. desember 2026: Irenes beslutning. Endret 8. desember 2026: Irenes beslutning.*
 **Og** varselet, kildehenvisningen, begrepsforklaringene, «Hent nyeste tall nå» og «Les mer hos FHI» vises som for mal 1, og KI-forklaringen (FR-20–FR-24). *Endret 7. desember 2026: Irenes beslutning.*
 **Og** tester dekker mallisten, JSON-blokken med to serier og tabellen
 

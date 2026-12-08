@@ -34,7 +34,14 @@ from backend.domene import (
     Regelutslag,
     Uke,
 )
-from backend.formatering import andelstekst, kildetekst, tall, uke, utvalgstekst
+from backend.formatering import (
+    andelstekst,
+    avrundet,
+    kildetekst,
+    tall,
+    uke,
+    utvalgstekst,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -48,8 +55,8 @@ INFLUENSA_UTBRUDD = 10
 
 RETNING_INFLUENSA = (
     "Andelen positive for influensa i sesongen {sesong} har ikke vært 10 % eller "
-    "mer i noen uke ennå. Ikke skriv at andelen i denne sesongen går opp eller "
-    "ned. Beskriv bare tallene."
+    "mer i noen uke ennå. Usikre uker er ikke tatt med. Ikke skriv at andelen i "
+    "denne sesongen går opp eller ned. Beskriv bare tallene."
 )
 RETNING_FÅ_UKER = (
     "Sesongen {sesong} har bare {uker} med tall. Ikke skriv noe om retning i "
@@ -143,7 +150,9 @@ def retningsregel(denne: Dataserie, pågår: bool, minste_uker: int) -> str:
     beslutning 7.12.2026).
 
     - Influensa: ingen retning så lenge ingen uke har hatt 10 % eller mer (FHIs
-      utbruddsgrense, ECDC om trender på basisnivå).
+      utbruddsgrense, ECDC om trender på basisnivå). Usikre uker teller ikke,
+      og andelen sjekkes avrundet til én desimal, slik tabellen viser den
+      (Irenes beslutning 8.12.2026).
     - RSV og SARS-CoV-2: ingen retning før sesongen har minst 3 uker med tall,
       samme grense og samme telling som R4 (uker som ikke er manglende).
 
@@ -155,7 +164,14 @@ def retningsregel(denne: Dataserie, pågår: bool, minste_uker: int) -> str:
     if not pågår:
         return RETNING_FRI.format(sesong=sesongnavn)
     if denne.utvalg.virus == "influensa":
-        høyest = max((u.andel for u in denne.uker if u.andel is not None), default=0)
+        høyest = max(
+            (
+                avrundet(u.andel)
+                for u in denne.uker
+                if u.andel is not None and not u.usikker
+            ),
+            default=0,
+        )
         if høyest < INFLUENSA_UTBRUDD:
             return RETNING_INFLUENSA.format(sesong=sesongnavn)
         return RETNING_FRI.format(sesong=sesongnavn)

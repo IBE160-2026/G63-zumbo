@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-20-2026 23:52
-last_updated: 12-01-2026 19:53
+last_updated: 12-08-2026 14:57
 project: fhi-helsedata
 project_key: NOKEY
 tracking_system: file-system
@@ -55,7 +55,7 @@ development_status:
   2-9-sette-sammen-svaret-for-et-utvalg: done
   epic-2-retrospective: optional
 
-  epic-3: in-progress
+  epic-3: done
   3-1-velge-mal-og-utvalg-på-siden: done
   3-2-tabell-kildehenvisning-og-feilmelding: done
   3-3-graf-uke-for-uke: done
@@ -77,9 +77,10 @@ development_status:
   epic-4-retrospective: optional
 
   epic-5: in-progress
-  5-1-brukertesting-med-fem-personer-irene: backlog
+  # Brukertesten (5.1) ble gjennomført med fire personer, ikke fem (Irenes beslutning 7.12.2026).
+  5-1-brukertesting-med-fem-personer-irene: done
   5-2-skrive-om-ord-etter-brukertestingen: in-progress
-  5-3-brukeropplevelse-på-telefon-mal-1: review
+  5-3-brukeropplevelse-på-telefon-mal-1: done
   epic-5-retrospective: optional
 
   epic-6: done
@@ -91,13 +92,13 @@ development_status:
   7-1-velge-de-10-testspørsmålene-og-hente-fasit-irene: done
   7-2-testsettet-for-tall-og-kildehenvisning: done
   7-3-testsettet-for-varsel: done
-  7-4-lagre-ki-forklaringer-for-testsettet: backlog
+  7-4-lagre-ki-forklaringer-for-testsettet: review
   7-5-gå-gjennom-ki-forklaringene-irene: backlog
   7-6-endelig-readme-testet-fra-en-ny-klone: backlog
   epic-7-retrospective: optional
 
   epic-8: in-progress
-  8-1-mal-2-to-sesonger-og-kontrollregler-per-sesong-strekkmål: review
-  8-2-mal-2-graf-og-tabell-strekkmål: review
+  8-1-mal-2-to-sesonger-og-kontrollregler-per-sesong-strekkmål: done
+  8-2-mal-2-graf-og-tabell-strekkmål: done
   8-3-publisere-på-vercel-valgfritt: backlog
   epic-8-retrospective: optional

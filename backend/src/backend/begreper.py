@@ -1,6 +1,7 @@
-"""De sju faste begrepsforklaringene på siden (FR-13, AD-8).
+"""De åtte faste begrepsforklaringene på siden (FR-13, AD-8).
 
-Tekstene er skrevet av Irene i story 3.5 (issue #19) og står her ordrett. De
+Tekstene er skrevet av Irene i story 3.5 (issue #19) og står her ordrett.
+«Prosentpoeng» er lagt til 8.12.2026 med Irenes tekst (FR-30). De
 lages aldri av KI. Hver tekst har høyst tre setninger.
 
 Modulen er en del av den rene kjernen og importerer ingen andre moduler i
@@ -39,6 +40,14 @@ BEGREPER: tuple[Begrep, ...] = (
             "positiv prøve. Ble 1 000 personer testet og viruset funnet hos 50 av "
             "dem, er andelen 5 %. Andelen påvirkes av hvem som blir testet og kan "
             "endre seg selv om smitten ikke gjør det."
+        ),
+    ),
+    Begrep(
+        "prosentpoeng",
+        "Prosentpoeng",
+        (
+            "Forskjellen mellom to prosenttall. Går andelen fra 2 % til 3 %, er "
+            "det opp 1 prosentpoeng."
         ),
     ),
     Begrep(

@@ -176,9 +176,16 @@ MALER = MappingProxyType(
             "Andel positive tester uke for uke",
             "Vis andel positive tester for {virus} i sesongen {sesong}",
         ),
+        2: Mal(
+            2,
+            "Sammenligning av sesonger",
+            "Sammenlign {virus} denne sesongen med forrige",
+        ),
     }
 )
-"""Malene i v1. Mal 2 (strekkmål) legges til i epic 8 (PRD kapittel 5)."""
+"""Malene i v1 (PRD kapittel 5). Mal 2 henter tallene som to utvalg i mal 1, ett
+per sesong, og har derfor ingen egen sesong (FR-23). Mal 3 legges til når den er
+bygget (endret 7. desember 2026: Irenes beslutning)."""
 
 
 @dataclass(frozen=True)
@@ -394,8 +401,31 @@ class Dataserie:
     def __post_init__(self) -> None:
         object.__setattr__(self, "uker", tuple(self.uker))
 
+    @property
+    def toppuke(self) -> Uke | None:
+        """Uka med høyest andel, også når den er usikker, eller `None` når ingen
+        uke har andel (FR-30, Irenes beslutning 7.12.2026).
 
-REGLER = ("R1", "R2", "R3", "R4", "R5")
+        Andelene sammenlignes uavrundet. Har flere uker nøyaktig samme høyeste
+        andel, er det den første av dem. To uker kan derfor vises med samme
+        avrundede andel, og toppuka er den med høyest uavrundet andel.
+        """
+        med_andel = [u for u in self.uker if u.andel is not None]
+        return max(med_andel, key=lambda u: u.andel, default=None)
+
+    @property
+    def siste_med_andel(self) -> Uke | None:
+        """Den siste uka som har en andel, eller `None` når ingen har det."""
+        return next((u for u in reversed(self.uker) if u.andel is not None), None)
+
+    def uker_før(self, uke: Uke, antall: int) -> Uke | None:
+        """Uka `antall` uker før `uke` i serien, eller `None` når serien ikke
+        går så langt tilbake. Uka kan mangle andel."""
+        indeks = self.uker.index(uke) - antall
+        return self.uker[indeks] if indeks >= 0 else None
+
+
+REGLER = ("R1", "R2", "R3", "R4", "R5", "R6")
 
 
 @dataclass(frozen=True)

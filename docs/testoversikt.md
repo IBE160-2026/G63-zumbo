@@ -1,8 +1,8 @@
 # Testoversikt
 
-*Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker. Oppdatert igjen samme dag: «Les mer hos FHI» (story 3.9) og testsettet mot fasiten (story 7.2 og 7.3).*
+*Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker. Oppdatert igjen samme dag: «Les mer hos FHI» (story 3.9) og testsettet mot fasiten (story 7.2 og 7.3). Oppdatert 3. desember 2026: story 5.2 del 1 (varselet, forklaringen under grafen, kolonnerekkefølgen, rullehintet og 200 % tekst). Oppdatert 7. desember 2026: story 5.3 (telefon: faner, nøkkeltall, R6, toppuka i grafen, kort tabell, «Du ser nå» og lenken til telefonen). Oppdatert samme dag: mal 2 (story 8.1 og 8.2).*
 
-Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 553 testfunksjoner i 31 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
+Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 645 testfunksjoner i 34 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
 
 **Merking:**
 
@@ -17,7 +17,8 @@ Ingen tester er uten `assert` eller `pytest.raises`.
 
 `test_begreper.py`
 
-- `test_alle_sju_begrepene_finnes`: De sju begrepene finnes, i riktig rekkefølge.
+- `test_alle_åtte_begrepene_finnes`: De åtte begrepene finnes, i riktig rekkefølge.
+- `test_prosentpoeng_har_irenes_tekst`: «Prosentpoeng» har Irenes tekst, ordrett.
 - `test_hver_tekst_har_høyst_tre_setninger`: Hver forklaring har én til tre setninger.
 - ⚠️ `test_setningstellingen`: Hjelpefunksjonen `setninger` i testfila teller setninger riktig. Den tester ikke appen.
 - `test_nøklene_er_unike_og_gyldige_som_html_id`: Nøklene er unike og kan brukes som `id` i HTML.
@@ -55,10 +56,16 @@ Ingen tester er uten `assert` eller `pytest.raises`.
 
 `test_domene.py`
 
+- `test_toppuke_er_uka_med_høyest_andel_også_når_den_er_usikker`: Toppuka er uka med høyest andel, også når den er usikker (FR-30).
+- `test_toppuke_ved_lik_andel_er_den_første`: Ved lik andel er toppuka den første.
+- `test_toppuke_og_siste_hopper_over_uker_uten_andel`: Toppuka og siste uke med andel hopper over uker uten andel.
+- `test_uten_andel_er_toppuke_og_siste_none`: Uten andel finnes ingen toppuke og ingen siste uke.
+- `test_uker_før`: `uker_før` finner uka 1 og 4 uker før, og `None` når serien ikke går så langt.
+
 - `test_virus_til_tabell`: Influensa, RSV og SARS-CoV-2 hører til tabell 724, 729 og 731.
 - `test_sju_aldersgrupper_med_alle_først_og_uten_ukjent`: Det er sju aldersgrupper med «Alle» først og uten «Ukjent».
 - `test_aldersgruppekodene_finnes_hos_fhi`: Aldersgruppekodene finnes i FHIs dimensjonsliste.
-- `test_mal_1_finnes`: Bare mal 1 finnes, med riktig tittel.
+- `test_mal_1_og_mal_2_finnes`: Mal 1 og mal 2 finnes, med riktig tittel og spørsmål.
 - `test_listene_kan_ikke_endres`: De faste listene kan ikke endres mens appen kjører.
 - `test_usikker_ved_færre_enn_30_tester`: En uke er usikker ved færre enn 30 tester (29 er usikker, 30 er ikke).
 - `test_skjult_antall_tester_er_usikker_og_manglende`: Skjult antall tester gir en usikker og manglende uke uten andel.
@@ -285,8 +292,16 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 - `test_r5_slår_inn_når_serien_når_uke_9_i_2025`: R5 slår inn når serien når uke 9 i 2025.
 - `test_r5_grensen_går_ved_uke_9_i_2025`: Grensen for R5 går ved uke 9 i 2025.
 - `test_r5_teller_også_manglende_uker`: R5 teller også manglende uker.
+- `test_r6_grensetilfelle_29_tester`: R6 slår inn når toppuka har 29 tester (konstruert fixtur), med riktig tekst.
+- `test_r6_grensetilfelle_30_tester`: R6 slår ikke inn når toppuka har 30 tester (konstruert fixtur).
+- `test_r6_slår_inn_når_toppuka_har_færre_enn_30_tester`: R6 slår inn og sier hvilken uke og hvorfor.
+- `test_r6_slår_ikke_inn_når_toppuka_har_30_tester`: 30 tester i toppuka gir ikke R6.
+- `test_r6_entall_ved_1_test`: Teksten sier «1 test», ikke «1 tester».
+- `test_r6_flere_positive_enn_tester`: En toppuke med flere positive enn tester gir R6 med den grunnen.
+- `test_r6_ser_ikke_på_usikre_uker_som_ikke_er_toppen`: En usikker uke som ikke er toppuka, gir ikke R6.
+- `test_r6_uten_andel_slår_ikke_inn`: Uten noen uke med andel slår ikke R6 inn.
 - `test_ingen_utslag_gir_tom_liste`: Uten utslag blir lista tom.
-- `test_utslagene_kommer_i_rekkefølge`: Utslagene kommer i rekkefølgen R1 til R5.
+- `test_utslagene_kommer_i_rekkefølge`: Utslagene kommer i rekkefølgen R1 til R6.
 - `test_tom_serie_gir_r1_og_r4`: En tom serie gir R1 og R4.
 - `test_ekte_tall_fra_2025_2026_gir_ingen_varsel`: De ekte tallene fra 2025/2026 gir ingen varsel.
 - `test_kontrollregler_importerer_bare_domene_og_standardbiblioteket`: `kontrollregler.py` importerer bare `domene` og standardbiblioteket.
@@ -481,7 +496,7 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 - `test_andel_som_mangler_vises_som_mangler`: En andel som mangler, vises som «mangler».
 - `test_uke_vises_som_uke_og_nummer`: Uka vises som «uke 50».
 - `test_tidspunkt_i_norsk_tid`: Tidspunktet vises i norsk tid.
-- `test_tabellen_har_kolonnene_og_en_rad_per_uke`: Tabellen har de fire kolonnene og én rad per uke.
+- `test_tabellen_har_kolonnene_og_en_rad_per_uke`: Tabellen har de fire kolonnene, med «Andel positive» som andre kolonne, og én rad per uke.
 - `test_lagrede_tall_vises_uten_kall_til_fhi`: Lagrede tall vises uten kall til FHI.
 - `test_skjulte_verdier_vises_som_skjult_og_mangler`: Skjulte verdier vises som «skjult» og «mangler».
 - `test_uke_med_0_tester_viser_kan_ikke_regnes_ut`: En uke med 0 tester viser «kan ikke regnes ut».
@@ -510,7 +525,8 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 - `test_manglende_uker_er_null`: Manglende uker er `null` i grafen, ikke 0.
 - `test_usikre_uker_er_markert_også_flere_positive_enn_tester`: Usikre uker er markert, også uker med flere positive enn tester.
 - `test_grafen_har_forklaring_av_markeringen`: Grafen forklarer markeringene.
-- `test_forklaringen_vises_også_uten_usikre_uker`: Forklaringen vises også uten usikre uker.
+- `test_uten_usikre_uker_står_alle_ukene_har_nok_tester`: Uten usikre uker står «Alle ukene har nok tester.» under grafen, ikke symbolene.
+- `test_uten_usikre_uker_men_med_skjulte_positive_nevnes_bruddet`: Uten usikre uker, men med skjult antall positive, sier teksten også at uker med skjulte tall gir brudd i linjen.
 - `test_app_js_gir_usikre_uker_åpen_sirkel`: `app.js` gir usikre uker åpen sirkel og brudd for manglende uker.
 - `test_grafen_har_tittel_med_utvalget`: Grafen har utvalget som tittel.
 - `test_alternativtekst_med_utvalg_og_hovedtrekk`: Alternativteksten har utvalget og hovedtrekkene.
@@ -531,7 +547,10 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 ### Varselet – `test_web_varsel.py`
 
 - `test_varsel_med_r1_og_r5_samtidig`: Varselet viser R1 og R5 samtidig.
-- `test_varsel_har_ikon_og_overskrift`: Varselet har ikon og overskrift.
+- `test_varsel_har_ikon_og_overskrift`: Varselet har ikon og overskriften «For tynt datagrunnlag», og ikke lenger «Tallene bør tolkes med forsiktighet fordi:».
+- `test_begrunnelsen_står_først_og_lenken_nederst`: Begrunnelsen står rett under overskriften, deretter «Tallene bør derfor tolkes med forsiktighet.», og «Hva betyr dette?» nederst.
+- `test_første_setning_i_begrunnelsen_er_uthevet`: Første setning i hver begrunnelse er uthevet, og hele regelteksten står uendret i punktet.
+- `test_første_setning`: Filteret `første_setning` deler regelteksten etter første setning, men ikke ved «1. mars».
 - `test_varselet_står_over_grafen_og_tabellen`: Varselet står over grafen og tabellen.
 - `test_varsel_med_ekte_regel_r5_fra_lagrede_tall`: Lagrede tall fra 2024/2025 gir varsel med R5.
 - `test_varsel_med_ekte_regel_r1_fra_lagrede_tall`: Lagrede tall med få positive gir varsel med R1.
@@ -544,7 +563,7 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 
 ### Begrepsforklaringene – `test_web_begreper.py`
 
-- `test_siden_viser_alle_sju_forklaringene_ordrett`: Siden viser alle sju forklaringene ordrett.
+- `test_siden_viser_alle_åtte_forklaringene_ordrett`: Siden viser alle åtte forklaringene ordrett.
 - `test_forklaringene_er_lukket_og_bruker_details_og_summary`: Forklaringene er lukket og bruker `details` og `summary`.
 - `test_forklaringene_vises_også_uten_utvalg`: Forklaringene vises også uten utvalg.
 - `test_forklaringene_står_under_tabellen_og_kilden`: Forklaringene står under tabellen og kilden.
@@ -611,6 +630,91 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 - `test_ukjent_virus_viser_ikke_boksen`: Et ukjent virus viser ikke boksen.
 - `test_boksen_bruker_bare_farger_som_kontrasttestene_dekker`: Boksen bruker bare farger som kontrasttestene dekker.
 
+### Telefon – `test_web_telefon.py`
+
+Story 5.3. Det `app.js` gjør i nettleseren, er sjekket i skjermbildene fra 7. desember 2026. Testene merket ◦ sjekker bare at koden i `app.js` eller `style.css` har det som trengs.
+
+- `test_fanen_uke_for_uke_er_valgt_og_mot_i_fjor_er_nummer_to`: Fanen «Uke for uke» er valgt (`aria-current`), og «Mot i fjor» er fane nummer to (FR-1).
+- `test_fanen_tar_med_valgt_aldersgruppe`: Fanen tar med valgt aldersgruppe.
+- `test_hele_spørsmålet_står_under_fanene`: Hele spørsmålet står som overskrift mellom fanene og skjemaet.
+- `test_ingen_faner_ved_ukjent_virus`: Ukjent virus gir ingen faner og ikke noe spørsmål.
+- `test_spørsmålet_skriver_virusnavnet_riktig`: «influensa» med liten forbokstav, «RSV» og «SARS-CoV-2» som de er.
+- `test_du_ser_nå_rett_under_skjemaet`: «Du ser nå: …» står rett under skjemaet med utvalget som vises (FR-32).
+- `test_teksten_ved_knappen_er_tom_til_valget_endres`: Feltet ved knappen er tomt i HTML-en, har `aria-live` og teksten som `app.js` setter inn.
+- `test_ingen_du_ser_nå_ved_ugyldig_utvalg`: Ugyldig utvalg gir ingen «Du ser nå».
+- ◦ `test_app_js_sier_fra_når_valget_er_endret`: `app.js` sammenligner valgene med det siden ble lastet med.
+- `test_nøkkeltall_over_grafen`: Nøkkeltallene for influensa 2025/2026 stemmer med fasiten (28,8 % i uke 51) og står over grafen (FR-30).
+- `test_nøkkeltall_med_usikker_toppuke_og_r6`: En usikker toppuke merkes i nøkkeltallene, og R6 står i varselet (FR-29).
+- `test_ingen_r6_når_toppuka_har_30_tester`: Toppuke med 30 tester gir verken R6 eller merking.
+- `test_høyeste_så_langt_i_sesongen_som_pågår`: Sesongen som pågår gir «Høyeste så langt».
+- `test_ingen_nøkkeltall_uten_andel`: Uten andel vises ingen nøkkeltall.
+- `test_endring`: Endringen i prosentpoeng regnes av de avrundede andelene, med begge andelene i parentes: opp, ned, uendret og «kan ikke regnes ut».
+- `test_endring_fra_uke_uten_andel_vises_som_kan_ikke_regnes_ut`: Mangler uka før andel, kan ikke endringen regnes ut.
+- `test_grafdata_har_toppuka_og_etiketten`: JSON-blokken har indeksen til toppuka og etiketten (FR-9).
+- `test_grafdata_uten_andel_har_ingen_toppuke`: Uten andel finnes ingen toppuke i grafen.
+- ◦ `test_app_js_markerer_toppuka_med_form_farge_og_etikett`: `app.js` tegner toppuka som trekant med egen farge og etikett.
+- ◦ `test_app_js_større_tekst_og_færre_ukeetiketter_på_smal_skjerm`: `app.js` og `style.css` gir høyere graf, større tekst og færre ukeetiketter på smal skjerm.
+- `test_alle_ukene_står_i_html_uten_javascript`: Alle 33 ukene står i HTML-en, og knappen «Vis alle ukene» er skjult uten JavaScript (FR-11).
+- ◦ `test_app_js_viser_de_siste_8_ukene_på_smal_skjerm`: `app.js` viser de siste 8 ukene på smal skjerm, og alle når grafen peker på en skjult uke.
+- `test_delelenken_peker_på_samme_utvalg`: Lenken til telefonen peker på samme utvalg, og knappen er skjult uten JavaScript (FR-31).
+- `test_delelenken_har_merknad_på_localhost`: På 127.0.0.1 sier siden at lenken bare virker på maskinen.
+- `test_ingen_delelenke_uten_tall`: Uten tall vises ingen lenke.
+- `test_adressen_kan_brytes_foran_spørsmålstegn_og_og_tegn`: Adressen får `<wbr>` slik at den kan brytes med 200 % tekst, og teksten er escapet.
+- ◦ `test_app_js_deler_eller_kopierer_lenken`: `app.js` bruker delemenyen eller kopierer lenken.
+- `test_er_lokal`: localhost, 127.x, ::1 og 0.0.0.0 regnes som lokale adresser. Adresser på nettverket og domener gjør ikke det.
+- `test_toppuke_ved_lik_avrundet_andel_er_den_med_høyest_uavrundet`: To uker som begge vises som 20,8 %: toppuka er den med høyest uavrundet andel.
+- ◦ `test_meldingsfeltene_skjules_ikke_med_display_none`: Feltene med `aria-live` står i siden også når de er tomme, så skjermlesere leser teksten.
+- `test_knappen_vis_alle_ukene_styrer_radene`: `aria-controls` på «Vis alle ukene» peker på tabellen.
+- ◦ `test_app_js_kopierer_også_på_http_og_ved_feil_i_delingen`: `app.js` kopierer med et skjult tekstfelt der `navigator.clipboard` ikke finnes, og når delingen feiler av andre grunner enn at brukeren avbryter.
+
+### Mal 2 – `test_mal2.py`
+
+Story 8.1 og 8.2. Tallene sammenlignes med Irenes fasit for RSV 2025/2026 og 2026/2027 (testsett 5 og 6). Testene merket ◦ sjekker bare at koden i `app.js` eller `style.css` har det som trengs.
+
+- `test_siden_har_fanene_og_hele_spørsmålet`: «Mot i fjor» er valgt, «Uke for uke» lenker til sesongen som pågår, og spørsmålet står under fanene. Ingen sesongvalg.
+- `test_du_ser_nå`: «Du ser nå» viser virus, begge sesongene og aldersgruppen.
+- `test_aldersgruppen_følger_med_mellom_fanene`: Aldersgruppen følger med begge veier.
+- `test_gammel_adresse_med_mal_2_sendes_til_sammenlign`: `/resultat?mal=2…` sendes til `/sammenlign`.
+- `test_uten_virus_til_forsiden`: Uten virus sendes brukeren til forsiden.
+- `test_ukjent_virus_gir_norsk_melding`: Ukjent virus gir norsk melding og ingen faner.
+- `test_forsiden_har_lenke_til_mal_2_under_hvert_kort`: Lenken «Sammenlign med forrige sesong» står under hvert kort, ikke inni.
+- `test_tabellen_viser_begge_sesongene_side_om_side_som_fasiten`: Andel, tester og positive for begge sesongene stemmer med fasiten, og uker uten tall står som «finnes ikke».
+- `test_rader_stiller_opp_samme_uke_og_uke_53_bare_for_sesongen_som_har_den`: Samme uke i sesongen står på samme rad, og uke 53 bare for 2026/2027.
+- `test_uke_53_telles_ikke_som_manglende_i_den_andre_sesongen`: RSV gir ikke varsel, også med ulikt antall uker.
+- `test_nøkkeltall_for_begge_sesongene_og_forskjellen`: Nøkkeltallene og forskjellen i uke 46 stemmer med fasiten.
+- `test_forskjell`: Forskjellen er høyere, lavere eller lik, med begge andelene i parentes.
+- `test_forskjell_uten_andel`: Uten andel kan forskjellen ikke regnes ut.
+- `test_grafdata_har_to_serier_med_hel_og_stiplet_linje`: To serier, hel og stiplet linje, toppetikettene og samme tall som tabellen.
+- ◦ `test_app_js_tegner_to_linjer_med_etiketter`: `app.js` tegner to linjer med etikett ved enden.
+- `test_varselet_sier_hvilken_sesong_det_gjelder`: Hver begrunnelse i varselet begynner med sesongen.
+- `test_bare_én_sesong_gir_melding`: Uten forrige sesong står en melding.
+- `test_pågår`: En sesong med færre uker enn hele sesongen pågår.
+- `test_prompten_for_mal_1_er_uendret_og_mal_2_har_egen_fil`: Prompten for mal 1 er uendret, og prompten for mal 2 har alle reglene fra mal 1 og de fire nye.
+- `test_regelen_om_retning_står_i_prompten_for_riktig_virus`: Influensa (10 %) og RSV og SARS-CoV-2 (3 uker med tall) får hver sin regel, og bare sin egen.
+- `test_ingen_grense_når_sesongen_er_avsluttet`: En avsluttet sesong har ingen grense for retning.
+- `test_prompten_har_begge_sesongene_og_varselet_med_sesong`: Prompten har ukene for begge sesongene og sesongen foran hvert regelutslag.
+- `test_nøkkelen_for_mal_2_er_ulik_mal_1`: Nøkkelen til lagrede forklaringer skiller mal 1 og mal 2, og en annen regel om retning gir ny nøkkel.
+- `test_forklaringen_for_mal_2_bruker_begge_sesongene`: `/forklaring?mal=2` sender prompten for mal 2 til (en falsk) Claude.
+- `test_forklaringen_uten_nøkkel`: Uten nøkkel står meldingen om KI-nøkkel.
+- `test_hent_nyeste_for_mal_2_sender_tilbake_til_sammenlign`: «Hent nyeste tall nå» sender tilbake til `/sammenlign`.
+- `test_den_korte_tabellen_slutter_ved_siste_uke_med_tall`: Den korte tabellen på smal skjerm slutter ved siste uke med tall i denne sesongen.
+- ◦ `test_tabellboksen_holder_skjermlesertekstene_inne`: `.tabellboks` har `position: relative`, så siden ikke ruller vannrett.
+- ◦ `test_app_js_legger_ikke_etiketter_oppå_hverandre`: `app.js` flytter en etikett som ville treffe en annen.
+- `test_kilden_for_begge_sesongene`: Kildehenvisningen står for hver sesong, med hver sin hentetid.
+- `test_hent_nyeste_vises_når_en_sesong_mangler_tall`: Mangler en sesong tall, står meldingen med sesongen og knappen «Hent nyeste tall nå».
+- `test_resultat_med_mal_2_uten_virus_viser_feilmeldingen`: `/resultat?mal=2` uten virus viser feilmeldingen i stedet for å sende til forsiden.
+- `test_hent_nyeste_tvinger_bare_denne_sesongen`: «Hent nyeste tall nå» henter bare denne sesongen på nytt.
+- `test_forklaringen_kaster_ikke_når_prompten_feiler`: En feil i prompten gir KI-feilmeldingen, ikke 500, for både mal 1 og mal 2.
+- ◦ `test_app_js_teller_radene_som_vises`: Teksten under den korte tabellen sier hvor mange rader som faktisk vises.
+
+### KI-forklaringene for mal 2 – `test_ki_mal2.py`
+
+- `test_to_eller_tre_forklaringer`: Det finnes 2–3 lagrede forklaringer.
+- `test_fila_har_modell_og_dato`: Hver fil har modell og dato.
+- `test_svaret_er_skrevet_og_på_høyst_120_ord`: Hvert svar er skrevet og har høyst 120 ord.
+- `test_prompten_er_den_appen_lager`: Prompten i fila er den appen lager i dag.
+- `test_svaret_nevner_begge_sesongene`: Hvert svar nevner begge sesongene.
+
 ### Stil og tilgjengelighet – `test_stil.py`
 
 - ⚠️ `test_kontrastberegningen`: Hjelpefunksjonen `kontrast` i testfila regner kontrast riktig. Den tester ikke appen.
@@ -620,6 +724,8 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 - `test_app_js_leser_graffargene_og_skriften_fra_variablene`: `app.js` leser graffarger og skrift fra CSS-variablene.
 - `test_synlig_fokusmarkering_på_alt_som_kan_nås_med_tab`: Alt som kan nås med Tab, har synlig fokusmarkering.
 - `test_smal_skjerm_uten_vannrett_rulling`: Smale skjermer får ikke vannrett rulling.
+- `test_lange_ord_deles_med_bindestrek_ikke_midt_i`: Lange ord deles med bindestrek (`hyphens: auto` og `lang="nb"`), og `overflow-wrap` er fjernet.
+- `test_hint_når_tabellen_kan_rulles_sidelengs`: Hintet om å rulle tabellen sidelengs står over tabellen, er skjult i malen og vises av `app.js` bare når tabellen er bredere enn boksen.
 - `test_skriftene_ligger_lokalt_med_lisens`: Skriftene ligger lokalt med lisens, ikke hos Google.
 - `test_overskrifter_i_fraunces_og_tekst_i_poppins`: Overskrifter er i Fraunces og tekst i Poppins.
 - `test_alle_skjemafelt_har_label`: Alle skjemafelt har `label`.
@@ -630,7 +736,7 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 - ◦ `test_varselets_overskrift_er_uendret`: Overskriften i varselet står i malen.
 - `test_chatbotteksten_står_nederst_på_forsiden`: Chatbot-teksten står nederst på forsiden.
 - `test_chatbotteksten_står_ikke_på_resultatsiden`: Chatbot-teksten står ikke på resultatsiden.
-- `test_kortene_står_i_rutenett_og_er_én_lenke`: Kortene står i rutenett, og hvert kort er én lenke.
+- `test_kortene_står_i_rutenett_og_er_én_lenke`: Kortene står i rutenett, og hvert kort er én lenke. Et kort er aldri bredere enn skjermen (`min(14rem, 100%)`).
 - `test_varselet_er_rosa_med_ramme_og_ikon_i_rød_1`: Varselet er rosa med ramme og ikon i FHIs Rød 1.
 - `test_markert_rad_er_ikke_bare_farge`: En markert rad vises med mer enn farge.
 

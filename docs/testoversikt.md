@@ -20,7 +20,7 @@ Ingen tester er uten `assert` eller `pytest.raises`.
 - `test_alle_åtte_begrepene_finnes`: De åtte begrepene finnes, i riktig rekkefølge.
 - `test_prosentpoeng_har_irenes_tekst`: «Prosentpoeng» har Irenes tekst, ordrett.
 - `test_hver_tekst_har_høyst_tre_setninger`: Hver forklaring har én til tre setninger.
-- ⚠️ `test_setningstellingen`: Hjelpefunksjonen `setninger` i testfila teller setninger riktig. Den tester ikke appen.
+- `test_setningstellingen`: Hver av de sju forklaringene i `begreper.py` har akkurat de setningene som står i testen, og hjelpefunksjonen `setninger` teller dem riktig, også med «1 000», «5 %» og «1. mars 2025» midt i en setning. (Endret 2. desember 2026: testet før bare hjelpefunksjonen.)
 - `test_nøklene_er_unike_og_gyldige_som_html_id`: Nøklene er unike og kan brukes som `id` i HTML.
 - `test_varselets_begrep_finnes`: Begrepet «For tynt datagrunnlag» finnes.
 - `test_overvåkingstype_nevner_klinisk_praksis_og_fyrtårnsystemet`: Forklaringen av overvåkingstype nevner vanlig klinisk praksis og fyrtårnsystemet.
@@ -719,7 +719,7 @@ Story 8.1 og 8.2. Tallene sammenlignes med Irenes fasit for RSV 2025/2026 og 202
 
 ### Stil og tilgjengelighet – `test_stil.py`
 
-- ⚠️ `test_kontrastberegningen`: Hjelpefunksjonen `kontrast` i testfila regner kontrast riktig. Den tester ikke appen.
+- `test_kontrastberegningen`: Kontrasten for sju fargepar i appens `style.css` har akkurat verdiene regnet ut på forhånd etter WCAG 2.1. Feiler hvis en farge endres eller hjelpefunksjonen regner feil, også når grensen i testen under fortsatt holder. (Endret 2. desember 2026: testet før bare hjelpefunksjonen.)
 - `test_fargene_er_fhis_palett`: Fargene i CSS er fra FHIs palett.
 - `test_kontrasten_holder_grensene`: Kontrasten mellom fargeparene holder WCAG-grensene.
 - `test_farger_står_bare_som_variabler_i_root`: Farger står bare som variabler i `:root`.
@@ -801,6 +801,6 @@ Disse testene sjekker testoppsettet i `pyproject.toml` (sperren mot nett), ikke 
 
 ## Sammendrag av merkingen
 
-- ⚠️ **3 tester** kan ikke feile på grunn av appen: `test_setningstellingen`, `test_kontrastberegningen` og `test_neste_oppdatering_etter_26_november_er_3_desember_kl_13`. Alle tester en hjelpefunksjon i selve testfila. De er likevel nyttige, fordi andre tester bruker hjelpefunksjonene.
+- ⚠️ **1 test** kan ikke feile på grunn av appen: `test_neste_oppdatering_etter_26_november_er_3_desember_kl_13`. Den tester en hjelpefunksjon i selve testfila. `test_setningstellingen` og `test_kontrastberegningen` tester nå appens egne tekster og farger (endret 2. desember 2026).
 - ◦ **37 tester** kan nesten ikke feile. De sjekker fixturene, README, testsettets fasit og lagrede API-svar, `.env.example`, testoppsettet eller en fast verdi (for eksempel at tidsgrensen er 10 sekunder).
-- Resten, 513 tester, kjører koden i appen.
+- Resten, 515 tester, kjører koden i appen.

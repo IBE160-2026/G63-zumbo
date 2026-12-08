@@ -290,7 +290,7 @@ def test_tabellen_står_i_html_fra_serveren(klient: TestClient, mappe: Path) -> 
     mellomlager.lagre_svar(mappe, UTVALG, DATA, HENTET)
     html = klient.get(STI).text
     # Tallene står i tabellen i HTML-en, ikke i et skript som må kjøres.
-    tabell = html[html.index("<table>") : html.index("</table>")]
+    tabell = html[html.index('<table id="tabell">') : html.index("</table>")]
     assert f"7{NB}023" in tabell
     assert "<script" not in tabell
 
@@ -369,7 +369,7 @@ def test_sist_lagrede_står_over_tabellen_og_bare_når_fhi_er_nede(
     mellomlager.lagre_dimensjoner(mappe, 724, DIMENSJONER, gammel)
     _fhi_nede(fhi_mock)
     html = klient.get(STI).text
-    assert html.index("Sist lagrede tall, hentet") < html.index("<table>")
+    assert html.index("Sist lagrede tall, hentet") < html.index('<table id="tabell">')
 
 
 # --- Prompten og tabellen har de samme tallene (story 4.3) ---

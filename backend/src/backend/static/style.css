@@ -53,6 +53,9 @@
   --graf-bakgrunn: var(--bakgrunn);
   --graf-tekst: var(--tekst);
   --graf-rutenett: var(--skillelinje);
+  /* Toppuka i grafen: egen farge i tillegg til trekantformen og etiketten,
+     så den ikke skilles bare med farge (FR-9, NFR-7). */
+  --graf-topp: var(--varselfarge);
 
   --skrift-overskrift: "Fraunces", Georgia, serif;
   --skrift-tekst: "Poppins", system-ui, sans-serif;
@@ -191,6 +194,42 @@ summary:focus-visible,
   margin: 0 0 0.5rem;
 }
 
+/* --- Fanene (FR-1) ---
+   Korte navn som får plass på 375 px. Den valgte fanen har tykk strek under
+   og fet skrift, ikke bare farge. */
+.faner ul {
+  border-bottom: 1px solid var(--skillelinje);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+}
+
+.faner a {
+  border-bottom: 4px solid transparent;
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.25rem;
+  text-decoration: none;
+}
+
+.faner a[aria-current="page"] {
+  border-bottom-color: var(--hovedfarge);
+  color: var(--tekst);
+  font-weight: 600;
+}
+
+.faner a:not([aria-current]) {
+  text-decoration: underline;
+}
+
+.sporsmal {
+  font-size: 1.15rem;
+  margin: 0.5rem 0 1rem;
+}
+
 /* --- Skjemaet --- */
 
 .skjema p {
@@ -226,6 +265,24 @@ button {
   cursor: pointer;
   font-weight: 600;
   padding: 0.5rem 1.25rem;
+}
+
+/* Teksten ved knappen når valget er endret uten at det er vist, og utvalget
+   som vises (FR-32). Ingen nye farger. */
+.valg-endret {
+  font-weight: 600;
+}
+
+/* Tomt felt: ingen avstand, men feltet blir stående, så skjermlesere leser
+   teksten når den kommer (aria-live). Ikke display: none. */
+.valg-endret:empty {
+  margin: 0;
+}
+
+.du-ser-naa {
+  border-left: 4px solid var(--hovedfarge);
+  margin: 0.5rem 0 1rem;
+  padding-left: 0.75rem;
 }
 
 /* --- Meldinger og varsel --- */
@@ -283,6 +340,30 @@ button {
   font-size: 0.9rem;
 }
 
+/* --- Nøkkeltall over grafen (FR-30) --- */
+
+.nokkeltall dl {
+  display: grid;
+  gap: 0.5rem 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  margin: 1rem 0;
+}
+
+.nokkeltall dt {
+  font-weight: 600;
+}
+
+.nokkeltall dd {
+  margin: 0;
+}
+
+.stort-tall {
+  font-family: var(--skrift-overskrift);
+  font-size: 1.5rem;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  font-weight: 700;
+}
+
 /* --- Graf --- */
 
 .graf {
@@ -296,6 +377,13 @@ button {
 
 .grafboks canvas {
   max-width: 100%;
+}
+
+/* Høyere graf på telefon, så kurven ikke blir flat (FR-9). */
+@media (max-width: 40em) {
+  .grafboks {
+    height: 24rem;
+  }
 }
 
 /* --- Tabell --- */
@@ -356,6 +444,16 @@ tbody tr.markert td {
   font-weight: 600;
 }
 
+/* Knappen «Vis alle ukene» under tabellen på smal skjerm (FR-11). */
+.alle-uker {
+  margin: 0.5rem 0;
+}
+
+.alle-uker-status {
+  display: block;
+  font-size: 0.9rem;
+}
+
 .fotnoter,
 .kilde,
 .justering {
@@ -413,6 +511,17 @@ tbody tr.markert td {
 .fhi-lenker .lenkemerknad {
   display: block;
   font-size: 0.9rem;
+}
+
+/* --- Åpne siden på telefonen (FR-31) --- */
+
+.delemerknad,
+.delestatus {
+  font-size: 0.9rem;
+}
+
+.delestatus:empty {
+  margin: 0;
 }
 
 /* --- Begrepsforklaringer --- */

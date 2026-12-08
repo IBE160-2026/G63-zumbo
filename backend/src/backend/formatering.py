@@ -11,7 +11,7 @@ from datetime import datetime
 from decimal import ROUND_HALF_UP, Decimal
 from zoneinfo import ZoneInfo
 
-from backend.domene import ALDERSGRUPPER, VIRUS, Kildehenvisning, Uke, Utvalg
+from backend.domene import ALDERSGRUPPER, MALER, VIRUS, Kildehenvisning, Uke, Utvalg
 
 NORSK_TID = ZoneInfo("Europe/Oslo")
 """Hentetidspunktet vises i norsk tid (AD-5). Lagret tid er UTC."""
@@ -79,3 +79,37 @@ def kildetekst(kilde: Kildehenvisning) -> str:
         f"{kilde.kildetekst} Tabell {kilde.tabell} «{kilde.tabellnavn}». "
         f"Hentet {tidspunkt(kilde.hentet)}."
     )
+
+
+def endring(fra: Uke, til: Uke) -> str:
+    """Endringen i andel fra uka `fra` til uka `til`, med begge andelene i
+    parentes som i mal 2: «opp 2,1 prosentpoeng (5,3 % mot 3,2 %)», «ned 0,4
+    prosentpoeng (2,8 % mot 3,2 %)» eller «uendret (3,2 % mot 3,2 %)» (FR-30,
+    Irenes beslutning 8.12.2026). Den første andelen er alltid uka `til`.
+
+    Regnes av de avrundede andelene, så tallet stemmer med tabellen. Teksten er
+    nøytral og sier ikke om endringen er stor (PRD kapittel 8). Mangler en av
+    ukene andel, er svaret «kan ikke regnes ut».
+    """
+    if fra.andel is None or til.andel is None:
+        return "kan ikke regnes ut"
+    tall_ = f"({andel(til.andel)} mot {andel(fra.andel)})"
+    forskjell = avrundet(til.andel) - avrundet(fra.andel)
+    if forskjell == 0:
+        return f"uendret {tall_}"
+    retning = "opp" if forskjell > 0 else "ned"
+    tall = f"{abs(forskjell)}".replace(".", ",")
+    return f"{retning} {tall}{HARDT_MELLOMROM}prosentpoeng {tall_}"
+
+
+def spørsmål(verdi: Utvalg) -> str:
+    """Hele spørsmålet for malen, for eksempel «Vis andel positive tester for
+    influensa i sesongen 2025/2026» (FR-1).
+
+    Virusnavnet får liten forbokstav inne i setningen, men forkortelser som
+    «RSV» og «SARS-CoV-2» skrives som de er.
+    """
+    navn = VIRUS[verdi.virus].navn
+    if navn[1:].islower():
+        navn = navn[0].lower() + navn[1:]
+    return MALER[verdi.mal].spørsmål.format(virus=navn, sesong=verdi.sesong)

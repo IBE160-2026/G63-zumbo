@@ -20,7 +20,137 @@
 //    bredere enn boksen den ruller i, for eksempel på mobil eller med stor
 //    tekst. Uten JavaScript er hintet skjult (funn 4b, Irenes beslutning
 //    3.12.2026).
+// 6. Sier fra ved knappen når et valg i skjemaet er endret uten at det er
+//    vist (FR-32, funn 1 løsning B, Irenes beslutning 7.12.2026).
+// 7. Viser bare de siste ukene i tabellen på smal skjerm, med knappen «Vis
+//    alle ukene». Peker brukeren på en skjult uke i grafen, vises alle ukene,
+//    så graf og tabell alltid stemmer (FR-11, Irenes beslutning 7.12.2026).
+//    Uten JavaScript vises alle ukene.
+// 8. «Del lenken» åpner telefonens delemeny, eller kopierer lenken der det
+//    ikke finnes, også på http-adresser (FR-31). Uten JavaScript står
+//    adressen som vanlig lenke.
+// 9. Grafen markerer toppuka med egen farge, egen form og en etikett, og har
+//    større tekst og færre ukeetiketter på smal skjerm (FR-9).
 "use strict";
+
+(function () {
+  const skjema = document.querySelector("form.skjema");
+  const melding = skjema && skjema.querySelector(".valg-endret");
+  if (!melding) {
+    return;
+  }
+  const lister = [...skjema.querySelectorAll("select")];
+  // `defaultSelected` er valget siden ble lastet med, altså det som vises.
+  const endret = () =>
+    lister.some((liste) => {
+      const valgt = liste.options[liste.selectedIndex];
+      return valgt && !valgt.defaultSelected;
+    });
+  const oppdater = () => {
+    melding.textContent = endret() ? melding.dataset.tekst : "";
+  };
+  lister.forEach((liste) => liste.addEventListener("change", oppdater));
+  // Nettleseren kan huske valgene når brukeren går tilbake til siden.
+  window.addEventListener("pageshow", oppdater);
+})();
+
+(function () {
+  const boks = document.querySelector(".tabellboks");
+  const panel = document.querySelector(".alle-uker");
+  if (!boks || !panel) {
+    return;
+  }
+  const knapp = panel.querySelector("button");
+  const status = panel.querySelector(".alle-uker-status");
+  const rader = [...boks.querySelectorAll("tbody tr[data-indeks]")];
+  const ANTALL = 8;
+  const smal = window.matchMedia("(max-width: 40em)");
+  if (rader.length <= ANTALL) {
+    return;
+  }
+  let alle = !smal.matches;
+  const vis = (visAlle) => {
+    alle = visAlle;
+    rader.forEach((rad, i) => {
+      rad.hidden = !alle && i < rader.length - ANTALL;
+    });
+    panel.hidden = !smal.matches;
+    knapp.setAttribute("aria-expanded", String(alle));
+    knapp.textContent = alle ? knapp.dataset.skjul : knapp.dataset.vis;
+    status.textContent = alle
+      ? ""
+      : status.dataset.tekst
+          .replace("{antall}", ANTALL)
+          .replace("{alle}", rader.length);
+  };
+  knapp.addEventListener("click", () => vis(!alle));
+  // Bredere skjerm (for eksempel telefonen snudd): alle ukene vises.
+  smal.addEventListener("change", () => vis(!smal.matches));
+  // Grafen ber om å få vise en uke som er skjult i tabellen.
+  boks.addEventListener("vis-uke", () => {
+    if (!alle) {
+      vis(true);
+    }
+  });
+  vis(alle);
+})();
+
+(function () {
+  const knapp = document.querySelector(".del-knapp");
+  const status = document.querySelector(".delestatus");
+  if (!knapp || !status) {
+    return;
+  }
+  // Kopierer med et skjult tekstfelt. Virker også på http-adresser på det
+  // lokale nettverket, der `navigator.clipboard` og `navigator.share` ikke
+  // finnes (README: «Åpne appen på telefonen»).
+  const kopierGammelt = (lenke) => {
+    const felt = document.createElement("textarea");
+    felt.value = lenke;
+    felt.setAttribute("readonly", "");
+    felt.style.position = "fixed";
+    felt.style.opacity = "0";
+    document.body.appendChild(felt);
+    felt.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (feil) {
+      ok = false;
+    }
+    felt.remove();
+    return ok ? Promise.resolve() : Promise.reject(new Error("kopiering"));
+  };
+  const kopier = (lenke) =>
+    (navigator.clipboard
+      ? navigator.clipboard.writeText(lenke)
+      : Promise.reject(new Error("ingen clipboard"))
+    )
+      .catch(() => kopierGammelt(lenke))
+      .then(() => {
+        status.textContent = knapp.dataset.kopiert;
+      })
+      .catch(() => {
+        status.textContent = knapp.dataset.feil;
+      });
+  knapp.hidden = false;
+  knapp.addEventListener("click", () => {
+    const lenke = knapp.dataset.lenke;
+    status.textContent = "";
+    if (!navigator.share) {
+      kopier(lenke);
+      return;
+    }
+    // Avbryter brukeren delingen, skjer ingenting. Andre feil gir kopiering.
+    navigator
+      .share({ title: knapp.dataset.tittel, url: lenke })
+      .catch((feil) => {
+        if (!feil || feil.name !== "AbortError") {
+          kopier(lenke);
+        }
+      });
+  });
+})();
 
 (function () {
   const hint = document.querySelector(".rullehint");
@@ -134,6 +264,7 @@
   const bakgrunn = farge("--graf-bakgrunn");
   const tekst = farge("--graf-tekst");
   const rutenett = farge("--graf-rutenett");
+  const toppfarge = farge("--graf-topp");
 
   // Vis grafen og skjul reserveteksten først når Chart.js er lastet.
   lerret.parentElement.hidden = false;
@@ -154,18 +285,79 @@
 
   // Radene i tabellen, i samme rekkefølge som ukene i grafen.
   const rader = [...document.querySelectorAll("tbody tr[data-indeks]")];
+  const tabellboks = document.querySelector(".tabellboks");
 
   // Markerer raden for uke nummer `indeks` i tabellen, eller ingen rad.
-  // Markeringen er fet skrift og strek (style.css), ikke bare farge.
+  // Markeringen er fet skrift og strek (style.css), ikke bare farge. Er raden
+  // skjult på smal skjerm, vises alle ukene først.
   function markerRad(indeks) {
     rader.forEach((rad) => {
-      rad.classList.toggle("markert", Number(rad.dataset.indeks) === indeks);
+      const valgt = Number(rad.dataset.indeks) === indeks;
+      if (valgt && rad.hidden && tabellboks) {
+        tabellboks.dispatchEvent(new CustomEvent("vis-uke"));
+      }
+      rad.classList.toggle("markert", valgt);
     });
   }
+
+  // Smal graf, for eksempel på telefon: større tekst og færre ukeetiketter.
+  // Teksten i grafen følger tekststørrelsen på siden, også med 200 % tekst,
+  // men blir aldri så stor at aksene ikke får plass. Størrelsene settes når
+  // grafen tegnes og hver gang den endrer bredde (`tilpass`).
+  const SMAL = 640;
+  const skrift = { size: 12 };
+  let erSmal = false;
+  const tilpass = (bredde) => {
+    const smal = bredde < SMAL;
+    erSmal = smal;
+    const grunn =
+      parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    skrift.size = Math.round(Math.min(grunn * (smal ? 0.95 : 0.8), 24));
+    return smal ? 6 : 12;
+  };
+
+  // Toppuka har egen form (trekant) og farge, og en etikett (FR-9).
+  const erTopp = (ctx) => ctx.dataIndex === graf.topp;
+  const toppetikett = {
+    id: "toppetikett",
+    afterDatasetsDraw: (diagrammet) => {
+      if (graf.topp === null || !graf.topp_tekst) {
+        return;
+      }
+      const punkt = diagrammet.getDatasetMeta(0).data[graf.topp];
+      if (!punkt) {
+        return;
+      }
+      const omraade = diagrammet.chartArea;
+      const ctx = diagrammet.ctx;
+      const størrelse = skrift.size;
+      ctx.save();
+      ctx.font = "600 " + størrelse + "px " + farge("--skrift-tekst");
+      const bredde = ctx.measureText(graf.topp_tekst).width;
+      // Etiketten holdes inne i grafen, også når toppen er helt i kanten.
+      const x = Math.min(
+        Math.max(punkt.x, omraade.left + bredde / 2),
+        omraade.right - bredde / 2
+      );
+      const over = punkt.y - størrelse - 12 >= omraade.top;
+      const y = over ? punkt.y - 12 : punkt.y + størrelse + 12;
+      ctx.textAlign = "center";
+      ctx.textBaseline = over ? "bottom" : "top";
+      // Hvit kant rundt teksten, så den kan leses over linjen.
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = bakgrunn;
+      ctx.strokeText(graf.topp_tekst, x, y);
+      ctx.fillStyle = tekst;
+      ctx.fillText(graf.topp_tekst, x, y);
+      ctx.restore();
+    },
+  };
 
   // Grafen bruker samme skrift som teksten og tegnes når skriften er lastet.
   Chart.defaults.font.family = farge("--skrift-tekst");
   const tegn = () => {
+    // Leses når grafen tegnes, etter at skrift og tekststørrelse er satt.
+    const ukeetiketter = tilpass(lerret.parentElement.clientWidth);
     const diagram = new Chart(lerret, {
       type: "line",
       data: {
@@ -177,14 +369,19 @@
             borderColor: linje,
             borderWidth: 2,
             spanGaps: false,
-            pointStyle: "circle",
-            pointRadius: radius,
-            pointHoverRadius: (ctx) => radius(ctx) + 3,
+            pointStyle: (ctx) => (erTopp(ctx) ? "triangle" : "circle"),
+            pointRadius: (ctx) => (erTopp(ctx) ? radius(ctx) + 3 : radius(ctx)),
+            pointHoverRadius: (ctx) => radius(ctx) + (erTopp(ctx) ? 5 : 3),
             pointBorderWidth: (ctx) => (radius(ctx) < 3 ? 1.5 : 2),
             pointHoverBorderWidth: 3,
-            pointBorderColor: linje,
-            // Usikre uker: åpen sirkel (hvit fyll), ikke bare en annen farge (NFR-7).
-            pointBackgroundColor: graf.usikker.map((u) => (u ? bakgrunn : linje)),
+            pointBorderColor: (ctx) => (erTopp(ctx) ? toppfarge : linje),
+            // Usikre uker: åpen form (hvit fyll), ikke bare en annen farge (NFR-7).
+            pointBackgroundColor: (ctx) =>
+              graf.usikker[ctx.dataIndex]
+                ? bakgrunn
+                : erTopp(ctx)
+                  ? toppfarge
+                  : linje,
           },
         ],
       },
@@ -192,6 +389,7 @@
       // Kjøres etter hver hendelse i grafen, også når musa forlater den, så
       // markeringen forsvinner igjen (`onHover` kalles ikke utenfor grafen).
       plugins: [
+        toppetikett,
         {
           id: "markerRad",
           afterEvent: (diagrammet) => {
@@ -202,6 +400,21 @@
       ],
       options: {
         maintainAspectRatio: false,
+        // Ny bredde, for eksempel når telefonen snus: ny tekststørrelse og
+        // nytt antall ukeetiketter. Grafen tegnes på nytt etterpå.
+        // Chart.js kopierer innstillingene når grafen lages, så skriftene
+        // settes på nytt her.
+        onResize: (diagrammet, størrelse) => {
+          const { scales, plugins } = diagrammet.options;
+          scales.x.ticks.maxTicksLimit = tilpass(størrelse.width);
+          const ny = () => ({ size: skrift.size });
+          scales.x.ticks.font = ny();
+          scales.x.title.font = ny();
+          scales.y.ticks.font = ny();
+          scales.y.title.font = ny();
+          plugins.tooltip.titleFont = ny();
+          plugins.tooltip.bodyFont = ny();
+        },
         animation: false,
         color: tekst,
         // Uka nærmest musa langs den vannrette aksen, så små punkter er lette
@@ -212,6 +425,8 @@
           tooltip: {
             // Ingen fargerute: den sto bare ved første linje.
             displayColors: false,
+            titleFont: skrift,
+            bodyFont: skrift,
             callbacks: {
               // Samme tall som i tabellen, og om uka er usikker.
               label: (punkt) => {
@@ -224,6 +439,9 @@
                 if (graf.usikker[i]) {
                   linjer.push("(" + tekster.tekstUsikker + ")");
                 }
+                if (i === graf.topp) {
+                  linjer.push(graf.topp_tekst);
+                }
                 return linjer;
               },
             },
@@ -231,15 +449,27 @@
         },
         scales: {
           x: {
-            title: { display: true, text: tekster.tekstX, color: tekst },
-            ticks: { color: tekst },
+            title: { display: true, text: tekster.tekstX, color: tekst, font: skrift },
+            ticks: {
+              color: tekst,
+              font: skrift,
+              // Færre ukeetiketter på smal skjerm, så de ikke står skrått.
+              // Der står bare ukenummeret, fordi aksen heter «Uke».
+              maxTicksLimit: ukeetiketter,
+              callback: (verdi) =>
+                erSmal ? graf.uker[verdi].replace("uke ", "") : graf.uker[verdi],
+              maxRotation: 0,
+            },
             grid: { color: rutenett },
           },
           y: {
             beginAtZero: true,
-            title: { display: true, text: tekster.tekstY, color: tekst },
+            // Luft over toppen, så etiketten for toppuka får plass over punktet.
+            grace: "10%",
+            title: { display: true, text: tekster.tekstY, color: tekst, font: skrift },
             ticks: {
               color: tekst,
+              font: skrift,
               callback: (verdi) => verdi.toLocaleString("nb-NO") + " %",
             },
             grid: { color: rutenett },

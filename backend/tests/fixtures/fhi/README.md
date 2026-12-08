@@ -33,6 +33,18 @@ svarene har `updated` 26.11.2026, samme FHI-oppdatering som fasiten i
 ukene i sesongen frem til `2026-w46`. Hent dem ikke på nytt: etter torsdag
 3.12.2026 kl. 13 er de fra en annen oppdatering enn fasiten.
 
+## Influensa for mal 2 (story 8.1)
+
+`mal2-influensa-2025-2026-alle.json`, `mal2-influensa-2026-2027-alle.json` og
+`mal2-724-dimensjoner.json` er hentet 8.12.2026 kl. 09:28 UTC med
+`scripts/hent_influensa_mal2.py`, fordi testsettet ikke har influensa
+2026/2027. Siste publiserte uke var `2026-w48`, og begge svarene har `updated`
+2026-12-03T11:36:13Z (FHI-oppdateringen torsdag 3.12.2026). Det er en nyere
+oppdatering enn testsettet, men tallene for 2025/2026 er de samme som i
+`testsett-02-…`. Den lagrede KI-forklaringen for influensa i mal 2 bygger på
+disse filene. Hent dem ikke på nytt: etter torsdag 10.12.2026 er de fra en
+annen oppdatering enn fasiten Irene laster ned.
+
 Kroppen i `POST`-forespørselen, sendt med `Content-Type: application/json`.
 Alle dimensjoner må være med. `…` står for resten av ukene: i den ekte
 forespørselen er `values` alle de 33 ukene fra `2025-w40` til `2026-w20`, i

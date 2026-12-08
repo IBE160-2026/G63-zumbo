@@ -144,11 +144,13 @@ def test_tabellen_har_kolonnene_og_en_rad_per_uke(
     mellomlager.lagre_svar(mappe, UTVALG, DATA, HENTET)
     html = klient.get(STI).text
     overskrifter = re.findall(r'<th scope="col">(.*?)</th>', html)
-    assert overskrifter == ["Uke", "Tester", "Positive prøver", "Andel positive"]
+    # «Andel positive» er andre kolonne, så den synes uten å rulle på mobil
+    # (Irenes beslutning 3.12.2026, funn 4b løsning B).
+    assert overskrifter == ["Uke", "Andel positive", "Tester", "Positive prøver"]
     rader = _rader(html)
     assert len(rader) == 33
-    assert rader[0] == ["uke 40", f"7{NB}023", "64", f"0,9{NB}%"]
-    assert _rad(html, 50) == ["uke 50", f"10{NB}748", f"3{NB}068", f"28,5{NB}%"]
+    assert rader[0] == ["uke 40", f"0,9{NB}%", f"7{NB}023", "64"]
+    assert _rad(html, 50) == ["uke 50", f"28,5{NB}%", f"10{NB}748", f"3{NB}068"]
 
 
 def test_lagrede_tall_vises_uten_kall_til_fhi(
@@ -165,7 +167,7 @@ def test_skjulte_verdier_vises_som_skjult_og_mangler(
     mellomlager.lagre_svar(mappe, UTVALG, R2, HENTET)
     html = klient.get(STI).text
     rad = _rad(html, 51)
-    assert rad[1:] == ["skjult", "5", "mangler"]
+    assert rad[1:] == ["mangler", "skjult", "5"]
     assert rad[0].startswith("uke 51*")
 
 
@@ -174,7 +176,7 @@ def test_uke_med_0_tester_viser_kan_ikke_regnes_ut(
 ) -> None:
     # Irenes beslutning 24.11.2026: «mangler» bare for skjulte tall.
     mellomlager.lagre_svar(mappe, UTVALG, R2, HENTET)
-    assert _rad(klient.get(STI).text, 47)[1:] == ["0", "0", "kan ikke regnes ut"]
+    assert _rad(klient.get(STI).text, 47)[1:] == ["kan ikke regnes ut", "0", "0"]
 
 
 @pytest.mark.parametrize(
@@ -213,9 +215,9 @@ def test_flere_positive_enn_tester_har_egen_fotnote(
     rad = _rad(html, 1)
     assert rad == [
         "uke 1* (usikker uke)† (flere positive prøver enn tester)",
+        f"112,5{NB}%",
         "40",
         "45",
-        f"112,5{NB}%",
     ]
     assert f"† {FOTNOTE_FLERE_POSITIVE}" in html
 
@@ -288,7 +290,7 @@ def test_tabellen_står_i_html_fra_serveren(klient: TestClient, mappe: Path) -> 
     mellomlager.lagre_svar(mappe, UTVALG, DATA, HENTET)
     html = klient.get(STI).text
     # Tallene står i tabellen i HTML-en, ikke i et skript som må kjøres.
-    tabell = html[html.index("<table>") : html.index("</table>")]
+    tabell = html[html.index('<table id="tabell">') : html.index("</table>")]
     assert f"7{NB}023" in tabell
     assert "<script" not in tabell
 
@@ -352,7 +354,7 @@ def test_uke_med_0_tester_og_positive_har_fotnote_men_ingen_andel(
     rad = _rad(html, 41)
     assert rad[0].startswith("uke 41*")
     assert "†" in rad[0]
-    assert rad[1:] == ["0", "3", "kan ikke regnes ut"]
+    assert rad[1:] == ["kan ikke regnes ut", "0", "3"]
     assert FOTNOTE_FLERE_POSITIVE in html
 
 
@@ -367,7 +369,7 @@ def test_sist_lagrede_står_over_tabellen_og_bare_når_fhi_er_nede(
     mellomlager.lagre_dimensjoner(mappe, 724, DIMENSJONER, gammel)
     _fhi_nede(fhi_mock)
     html = klient.get(STI).text
-    assert html.index("Sist lagrede tall, hentet") < html.index("<table>")
+    assert html.index("Sist lagrede tall, hentet") < html.index('<table id="tabell">')
 
 
 # --- Prompten og tabellen har de samme tallene (story 4.3) ---
@@ -394,7 +396,7 @@ def _tall_i_prompten(prompt: str) -> dict[int, tuple[str, str, str]]:
 
 def _tall_i_tabellen(html: str) -> dict[int, tuple[str, str, str]]:
     ukene = {}
-    for uke, tester, positive, andel in _rader(html):
+    for uke, andel, tester, positive in _rader(html):
         ukenummer = int(re.match(r"uke (\d+)", uke)[1])
         ukene[ukenummer] = (tester, positive, andel)
     return ukene

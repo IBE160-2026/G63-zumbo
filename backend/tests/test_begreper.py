@@ -1,6 +1,6 @@
 """Tester for de faste begrepsforklaringene (story 3.6, FR-13).
 
-Tekstene er Irenes fra story 3.5 (issue #19). Testene sjekker at alle sju
+Tekstene er Irenes fra story 3.5 (issue #19). Testene sjekker at alle åtte
 finnes, at hver har høyst tre setninger, og at modulen hører til den rene
 kjernen.
 """
@@ -17,6 +17,7 @@ from backend.begreper import BEGREPER, TYNT_DATAGRUNNLAG
 
 NAVN = [
     "Andel positive",
+    "Prosentpoeng",
     "Test og positiv prøve",
     "Sesong",
     "Aldersgruppe",
@@ -24,7 +25,7 @@ NAVN = [
     "MSIS",
     "For tynt datagrunnlag",
 ]
-"""De sju begrepene i FR-13, i samme rekkefølge."""
+"""De åtte begrepene i FR-13, i samme rekkefølge."""
 
 
 def setninger(tekst: str) -> int:
@@ -36,7 +37,7 @@ def setninger(tekst: str) -> int:
     return len(re.findall(r"[.!?](?=$|\s+[A-ZÆØÅ«])", tekst.strip()))
 
 
-def test_alle_sju_begrepene_finnes() -> None:
+def test_alle_åtte_begrepene_finnes() -> None:
     assert [b.navn for b in BEGREPER] == NAVN
 
 
@@ -45,10 +46,35 @@ def test_hver_tekst_har_høyst_tre_setninger(begrep: begreper.Begrep) -> None:
     assert 1 <= setninger(begrep.tekst) <= 3, begrep.tekst
 
 
-def test_setningstellingen() -> None:
-    assert setninger("Én. To? Tre!") == 3
-    assert setninger("Perioden går over 1. mars 2025. Da kom alle med.") == 2
-    assert setninger("Andelen er 5 %. Den kan endre seg.") == 2
+SETNINGSSTARTER = {
+    "andel-positive": ["Andel positive viser", "Ble 1 000", "Andelen påvirkes"],
+    "prosentpoeng": ["Forskjellen mellom", "Går andelen fra"],
+    "test-og-positiv-prove": ["Tester er antall", "En person telles", "En positiv"],
+    "sesong": ["En sesong går", "Det er omtrent", "FHIs egne ukerapporter"],
+    "aldersgruppe": ["Du kan se", "Virus rammer", "Jo smalere"],
+    "overvakingstype": ["Appen viser tall", "Fyrtårnsystemet er", "Appen bruker"],
+    "msis": ["MSIS står for", "Laboratoriene sender", "Appen viser bare"],
+    "tynt-datagrunnlag": ["Varselet betyr", "Det kan skyldes", "Da kom alle"],
+}
+"""Begynnelsen på hver setning i appens begrepstekster, talt for hånd.
+
+«Ble 1 000 personer», «5 %», «2 % til 3 %» og «1. mars 2025» står midt i en
+setning og er de vanskelige tilfellene for `setninger`."""
+
+
+@pytest.mark.parametrize("begrep", BEGREPER, ids=lambda b: b.nøkkel)
+def test_setningstellingen(begrep: begreper.Begrep) -> None:
+    """`setninger` teller setningene i appens egne tekster riktig.
+
+    Testen bruker tekstene i `begreper.py`, ikke egne eksempler. Den feiler
+    hvis en tekst får en setning mer eller mindre uten at lista over er rettet,
+    og hvis `setninger` teller feil, for eksempel deler ved «1. mars».
+    """
+    starter = SETNINGSSTARTER[begrep.nøkkel]
+    assert begrep.tekst.startswith(starter[0]), begrep.tekst
+    for start in starter[1:]:
+        assert re.search(rf"[.!?] {re.escape(start)}", begrep.tekst), start
+    assert setninger(begrep.tekst) == len(starter), begrep.tekst
 
 
 def test_nøklene_er_unike_og_gyldige_som_html_id() -> None:
@@ -62,6 +88,15 @@ def test_nøklene_er_unike_og_gyldige_som_html_id() -> None:
 def test_varselets_begrep_finnes() -> None:
     begrep = next(b for b in BEGREPER if b.nøkkel == TYNT_DATAGRUNNLAG)
     assert begrep.navn == "For tynt datagrunnlag"
+
+
+def test_prosentpoeng_har_irenes_tekst() -> None:
+    """Teksten er Irenes, ordrett (beslutning 8.12.2026)."""
+    tekst = next(b.tekst for b in BEGREPER if b.navn == "Prosentpoeng")
+    assert tekst == (
+        "Forskjellen mellom to prosenttall. Går andelen fra 2 % til 3 %, er det "
+        "opp 1 prosentpoeng."
+    )
 
 
 def test_overvåkingstype_nevner_klinisk_praksis_og_fyrtårnsystemet() -> None:

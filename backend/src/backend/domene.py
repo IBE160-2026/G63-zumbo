@@ -176,9 +176,16 @@ MALER = MappingProxyType(
             "Andel positive tester uke for uke",
             "Vis andel positive tester for {virus} i sesongen {sesong}",
         ),
+        2: Mal(
+            2,
+            "Sammenligning av sesonger",
+            "Sammenlign {virus} denne sesongen med forrige",
+        ),
     }
 )
-"""Malene i v1. Mal 2 (strekkmål) legges til i epic 8 (PRD kapittel 5)."""
+"""Malene i v1 (PRD kapittel 5). Mal 2 henter tallene som to utvalg i mal 1, ett
+per sesong, og har derfor ingen egen sesong (FR-23). Mal 3 legges til når den er
+bygget (endret 7. desember 2026: Irenes beslutning)."""
 
 
 @dataclass(frozen=True)
@@ -277,6 +284,22 @@ def _liste(navn: list[str]) -> str:
     return ", ".join(navn[:-1]) + " eller " + navn[-1]
 
 
+def _spørsmål(mal: Mal, virus: str, sesong: str, sesonger: list[str]) -> str:
+    """Malens spørsmål med valgene som er gyldige, slik skjemaet viste det (FR-1).
+
+    Et gyldig virus og en gyldig sesong settes inn. Ellers står «viruset du
+    velger» og «du velger», så meldingen aldri gjentar en ugyldig verdi fra
+    adressen. Virusnavn som er vanlige ord, får liten forbokstav («influensa»),
+    mens forkortelser som «RSV» og «SARS-CoV-2» står som de er.
+    """
+    virustekst = "viruset du velger"
+    if virus in VIRUS:
+        navn = VIRUS[virus].navn
+        virustekst = navn[0].lower() + navn[1:] if navn[1:2].islower() else navn
+    sesongtekst = sesong if sesong in sesonger else "du velger"
+    return mal.spørsmål.format(virus=virustekst, sesong=sesongtekst)
+
+
 @dataclass(frozen=True)
 class Utvalg:
     """Kombinasjonen brukeren har valgt (PRD kapittel 3).
@@ -321,8 +344,10 @@ class Utvalg:
         feil = []
         malnummer = {str(nr): nr for nr in MALER}.get(mal)
         if malnummer is None:
-            titler = _liste([f"«{m.tittel}»" for m in MALER.values()])
-            feil.append(f"Velg en mal: {titler}.")
+            spørsmål = _liste(
+                [f"«{_spørsmål(m, virus, sesong, sesonger)}»" for m in MALER.values()]
+            )
+            feil.append(f"Velg en mal: {spørsmål}.")
         if virus not in VIRUS:
             navn = _liste([v.navn for v in VIRUS.values()])
             feil.append(f"Velg et virus: {navn}.")
@@ -376,8 +401,31 @@ class Dataserie:
     def __post_init__(self) -> None:
         object.__setattr__(self, "uker", tuple(self.uker))
 
+    @property
+    def toppuke(self) -> Uke | None:
+        """Uka med høyest andel, også når den er usikker, eller `None` når ingen
+        uke har andel (FR-30, Irenes beslutning 7.12.2026).
 
-REGLER = ("R1", "R2", "R3", "R4", "R5")
+        Andelene sammenlignes uavrundet. Har flere uker nøyaktig samme høyeste
+        andel, er det den første av dem. To uker kan derfor vises med samme
+        avrundede andel, og toppuka er den med høyest uavrundet andel.
+        """
+        med_andel = [u for u in self.uker if u.andel is not None]
+        return max(med_andel, key=lambda u: u.andel, default=None)
+
+    @property
+    def siste_med_andel(self) -> Uke | None:
+        """Den siste uka som har en andel, eller `None` når ingen har det."""
+        return next((u for u in reversed(self.uker) if u.andel is not None), None)
+
+    def uker_før(self, uke: Uke, antall: int) -> Uke | None:
+        """Uka `antall` uker før `uke` i serien, eller `None` når serien ikke
+        går så langt tilbake. Uka kan mangle andel."""
+        indeks = self.uker.index(uke) - antall
+        return self.uker[indeks] if indeks >= 0 else None
+
+
+REGLER = ("R1", "R2", "R3", "R4", "R5", "R6")
 
 
 @dataclass(frozen=True)

@@ -1,22 +1,16 @@
 {% extends "base.html" %}
 
-{#- Knappen «Hent nyeste tall nå» med teksten om torsdag (FR-25, AD-9). -#}
-{% macro hent_nyeste(utvalg) %}
-  <form method="post" action="/hent-nyeste" class="hent-nyeste">
-    <p class="publisering">FHI publiserer nye tall hver torsdag.</p>
-    <input type="hidden" name="mal" value="{{ utvalg.mal }}">
-    <input type="hidden" name="virus" value="{{ utvalg.virus }}">
-    <input type="hidden" name="sesong" value="{{ utvalg.sesong }}">
-    <input type="hidden" name="alder" value="{{ utvalg.aldersgruppe }}">
-    <p><button type="submit" data-ventetekst="Henter nyeste tall …">Hent nyeste tall nå</button></p>
-  </form>
-{% endmacro %}
+{% from "_deler.html" import hent_nyeste, faner_og_sporsmal, alle_uker, les_mer, telefon, hva_betyr, forklaring, chart_js %}
 
 {% block tittel %}{% if virusnavn %}{{ virusnavn }} – {% endif %}Tall fra FHI om luftveisvirus{% endblock %}
 
 {% block innhold %}
 <p class="tilbake"><a href="/">← Til forsiden</a></p>
 <h1>{{ virusnavn or "Tall fra FHI om luftveisvirus" }}</h1>
+
+{% if faner %}
+{{ faner_og_sporsmal(faner, resultat.utvalg|spørsmål if resultat else none) }}
+{% endif %}
 
 {% if virusnavn %}
 {#- Mal og virus følger med som skjulte felt. Sesong og aldersgruppe kan
@@ -40,8 +34,15 @@
       {% endfor %}
     </select>
   </p>
-  <p><button type="submit">Vis tallene</button></p>
+  <p class="vis-tallene"><button type="submit">Vis tallene</button></p>
+  {#- app.js setter inn teksten når et valg er endret uten at det er vist
+      (FR-32, funn 1 løsning B). Uten JavaScript står feltet tomt. -#}
+  <p class="valg-endret" aria-live="polite" data-tekst="Du har endret valget. Trykk «Vis tallene» for å se de nye tallene."></p>
 </form>
+{% if resultat %}
+{#- Utvalget som vises, rett under skjemaet (FR-32, funn 1 løsning C). -#}
+<p class="du-ser-naa">Du ser nå: <strong>{{ resultat.utvalg|utvalgstekst }}</strong></p>
+{% endif %}
 {% endif %}
 
 {% if feilmelding %}
@@ -59,7 +60,7 @@
   {% if resultat.serie is none %}
   {#- Uten tall kan brukeren prøve igjen, for eksempel når FHI har publisert
       en ny sesong på torsdag. -#}
-  {{ hent_nyeste(resultat.utvalg) }}
+  {{ hent_nyeste(resultat.utvalg.mal, resultat.utvalg.virus, resultat.utvalg.sesong, resultat.utvalg.aldersgruppe) }}
   {% endif %}
 </div>
 {% endif %}
@@ -71,13 +72,40 @@
 {% if resultat.regelutslag %}
 <section class="varsel" aria-labelledby="varseltittel">
   <h2 id="varseltittel"><span class="varselikon" aria-hidden="true">⚠︎</span> For tynt datagrunnlag</h2>
-  <p>Tallene bør tolkes med forsiktighet fordi:</p>
-  <ul>
+  {#- Begrunnelsen står først, og første setning er uthevet. «Hva betyr
+      dette?» står nederst (Irenes beslutning 3.12.2026, funn 2 løsning B). -#}
+  <ul class="begrunnelser">
     {% for utslag in resultat.regelutslag %}
-    <li>{{ utslag.tekst }}</li>
+    {% set første, resten = utslag.tekst|første_setning %}
+    <li><strong>{{ første }}</strong>{% if resten %} {{ resten }}{% endif %}</li>
     {% endfor %}
   </ul>
-  <p><a href="#{{ tynt_datagrunnlag }}" class="begrepslenke">Hva betyr dette?</a></p>
+  <p>Tallene bør derfor tolkes med forsiktighet.</p>
+  <p class="varselbegrep"><a href="#{{ tynt_datagrunnlag }}" class="begrepslenke">Hva betyr dette?</a></p>
+</section>
+{% endif %}
+{% set tall = resultat.serie|nøkkeltall %}
+{% if tall %}
+{#- Nøkkeltallene over grafen (FR-30). Endringen er nøytral og sier ikke om
+    den er stor (PRD kapittel 8). -#}
+<section class="nokkeltall" aria-labelledby="nokkeltalltittel">
+  <h2 id="nokkeltalltittel" class="for-skjermleser">Nøkkeltall</h2>
+  <dl>
+    <div>
+      <dt>{{ tall.høyeste }}</dt>
+      <dd><span class="stort-tall">{{ tall.topp.andel|andel }}</span> i {{ tall.topp|uke }}{% if tall.topp.usikker %}, <span class="usikker">usikker uke</span>{% endif %}</dd>
+    </div>
+    <div>
+      <dt>Siste uke med tall</dt>
+      <dd><span class="stort-tall">{{ tall.siste.andel|andel }}</span> i {{ tall.siste|uke }}{% if tall.siste.usikker %}, <span class="usikker">usikker uke</span>{% endif %}</dd>
+    </div>
+    {% for navn, fra in [("Fra uka før", tall.forrige), ("Fra 4 uker før", tall.fire_før)] if fra %}
+    <div>
+      <dt>{{ navn }} ({{ fra|uke }})</dt>
+      <dd>{{ fra|endring(tall.siste) }}{% if fra.andel is not none and fra.usikker %}, <span class="usikker">{{ fra|uke }} er usikker</span>{% endif %}</dd>
+    </div>
+    {% endfor %}
+  </dl>
 </section>
 {% endif %}
 {% if resultat.serie|har_andel %}
@@ -88,22 +116,34 @@
     <canvas id="graf" role="img" aria-label="{{ alternativ }}" data-tekst-x="Uke" data-tekst-y="Andel positive (%)" data-tekst-usikker="usikker uke" data-tekst-tester="Tester" data-tekst-positive="Positive prøver" data-tekst-andel="Andel positive">{{ alternativ }}</canvas>
   </div>
   <p class="grafreserve">{{ alternativ }}</p>
+  {#- Symbolene forklares bare når det finnes usikre uker (Irenes beslutning
+      3.12.2026, funn 3 løsning A). Uten usikre uker kan en uke likevel mangle
+      andel når antall positive er skjult. -#}
+  {% if har_usikker %}
   <p class="grafforklaring"><span aria-hidden="true">●</span> Sikker uke <span aria-hidden="true">○</span> Usikker uke: færre enn 30 tester eller flere positive prøver enn tester. Uker uten andel (skjult antall tester eller 0 tester) gir brudd i linjen.</p>
+  {% else %}
+  <p class="grafforklaring">Alle ukene har nok tester.{% if uker|selectattr("andel", "none")|list %} Uker med skjulte tall gir brudd i linjen.{% endif %}</p>
+  {% endif %}
   <script type="application/json" id="grafdata">{{ resultat.serie|grafdata|tojson }}</script>
 </figure>
 {% endif %}
 
 <section class="tall" aria-labelledby="tabelltittel">
   <h2 id="tabelltittel">Tallene uke for uke</h2>
+  {#- Hintet vises bare når tabellen er bredere enn boksen. app.js fjerner
+      `hidden` (Irenes beslutning 3.12.2026, funn 4b løsning A). -#}
+  <p class="rullehint" hidden>Rull sidelengs i tabellen for å se alle kolonnene <span aria-hidden="true">→</span></p>
   <div class="tabellboks" role="region" aria-labelledby="tabelltekst" tabindex="0">
-    <table>
+    <table id="tabell">
       <caption id="tabelltekst">{{ resultat.utvalg|utvalgstekst }}</caption>
       <thead>
         <tr>
+          {#- «Andel positive» er andre kolonne, så den synes uten å rulle
+              (funn 4b løsning B). -#}
           <th scope="col">Uke</th>
+          <th scope="col">Andel positive</th>
           <th scope="col">Tester</th>
           <th scope="col">Positive prøver</th>
-          <th scope="col">Andel positive</th>
         </tr>
       </thead>
       <tbody>
@@ -113,14 +153,15 @@
             {%- if u.usikker %}<span aria-hidden="true">*</span><span class="for-skjermleser"> (usikker uke)</span>{% endif %}
             {%- if u.flere_positive_enn_tester %}<span aria-hidden="true">†</span><span class="for-skjermleser"> (flere positive prøver enn tester)</span>{% endif -%}
           </th>
+          <td>{{ u|andelstekst }}</td>
           <td>{{ u.tester|tall }}</td>
           <td>{{ u.positive|tall }}</td>
-          <td>{{ u|andelstekst }}</td>
         </tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
+  {{ alle_uker() }}
   {% if har_usikker or har_flere_positive %}
   <div class="fotnoter">
     {% if har_usikker %}
@@ -134,54 +175,29 @@
   {% if resultat.kilde %}
   <p class="kilde">{{ resultat.kilde|kildetekst }}</p>
   <p class="justering">Tallene for den siste uka kan bli justert når flere prøvesvar kommer inn.</p>
-  {{ hent_nyeste(resultat.utvalg) }}
+  {{ hent_nyeste(resultat.utvalg.mal, resultat.utvalg.virus, resultat.utvalg.sesong, resultat.utvalg.aldersgruppe) }}
   {% endif %}
 </section>
 {% endif %}
 
 {% if fhi_lenker %}
-{#- Faste lenker til FHI (FR-28). Appen henter ikke innhold fra sidene.
-    Den siste lenken er siden om viruset i Smittevernhåndboka. -#}
-<section class="fhi-lenker" aria-labelledby="fhilenketittel">
-  <h2 id="fhilenketittel">Les mer hos FHI</h2>
-  <ul>
-    {% for lenke in fhi_lenker %}
-    <li>
-      <a href="{{ lenke.adresse }}">{{ lenke.tekst }}</a> <span class="lenkedomene">(fhi.no)</span>
-      {%- if lenke.merknad %}
-      <span class="lenkemerknad">{{ lenke.merknad }}</span>
-      {%- endif %}
-    </li>
-    {% endfor %}
-  </ul>
-</section>
+{{ les_mer(fhi_lenker) }}
 {% endif %}
 
-<section class="begreper" aria-labelledby="begrepstittel">
-  <h2 id="begrepstittel">Hva betyr ordene?</h2>
-  {% for begrep in begreper %}
-  <details id="{{ begrep.html_id }}">
-    <summary>{{ begrep.navn }}</summary>
-    <p>{{ begrep.tekst }}</p>
-  </details>
-  {% endfor %}
-</section>
+{% if delelenke %}
+{{ telefon(delelenke, lokal, resultat.utvalg|utvalgstekst) }}
+{% endif %}
+
+{{ hva_betyr(begreper) }}
 
 {% if resultat and resultat.serie is not none %}
-{% from "_ki_tekster.html" import ki_feil, uten_javascript %}
-<section class="forklaring" aria-labelledby="forklaringstittel">
-  <h2 id="forklaringstittel">Forklaring</h2>
-  <div id="forklaring" class="forklaringsfelt" aria-live="polite" data-adresse="{{ resultat.utvalg|forklaringsadresse }}" data-feiltekst="{{ ki_feil }}">
-    <p>Forklaringen lages …</p>
-  </div>
-  <noscript><p>{{ uten_javascript }}</p></noscript>
-</section>
+{{ forklaring(resultat.utvalg|forklaringsadresse) }}
 {% endif %}
 {% endblock %}
 
 {% block skript %}
 {% if resultat and resultat.serie is not none and resultat.serie|har_andel %}
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js" integrity="sha384-Emf5ZVIUiarAdhkgtqK+5/Z5qIvM6QoVrS+qAVtfyZVuD5lIHrac0me485+Antp0" crossorigin="anonymous" defer></script>
+{{ chart_js() }}
 {% endif %}
 <script src="{{ url_for('static', path='app.js') }}" defer></script>
 {% endblock %}

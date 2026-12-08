@@ -18,6 +18,7 @@ som henter uten mellomlager og svarer med `303` til `GET /resultat` for samme
 utvalg (FR-25, AD-9).
 """
 
+import ipaddress
 import logging
 import re
 from collections.abc import AsyncIterator, Callable
@@ -32,6 +33,7 @@ from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from markupsafe import Markup, escape
 
 from backend import config
 from backend.begreper import BEGREPER, TYNT_DATAGRUNNLAG
@@ -51,7 +53,10 @@ from backend.formatering import (
     andel,
     andelstekst,
     avrundet,
+    endring,
+    forskjell,
     kildetekst,
+    spørsmål,
     tall,
     tidspunkt,
     uke,
@@ -62,7 +67,9 @@ from backend.tjeneste import (
     Forklaring,
     ManglerNøkkel,
     Resultat,
+    Sammenligning,
     Tjeneste,
+    pågår,
 )
 
 if TYPE_CHECKING:
@@ -100,14 +107,51 @@ def _mislykket_forsøk(verdi: str | None, nå: datetime) -> datetime | None:
 # --- Jinja2-filtre: formateringen står i `formatering` (arkitektur §4) ---
 
 
+@dataclass(frozen=True)
+class Nøkkeltall:
+    """Tallene over grafen (FR-30, Irenes beslutning 7.12.2026).
+
+    `topp` er uka med høyest andel, også når den er usikker (R6 sier da fra i
+    varselet). `forrige` og `fire_før` er ukene endringen regnes fra. De er
+    `None` når serien ikke går så langt tilbake.
+    """
+
+    høyeste: str
+    """«Høyeste» for en avsluttet sesong, «Høyeste så langt» for sesongen som pågår."""
+    topp: Uke
+    siste: Uke
+    forrige: Uke | None
+    fire_før: Uke | None
+
+
+def nøkkeltall(serie: Dataserie) -> Nøkkeltall | None:
+    """Nøkkeltallene for serien, eller `None` når ingen uke har andel (FR-30)."""
+    topp, siste = serie.toppuke, serie.siste_med_andel
+    if topp is None or siste is None:
+        return None
+    return Nøkkeltall(
+        høyeste="Høyeste så langt" if pågår(serie) else "Høyeste",
+        topp=topp,
+        siste=siste,
+        forrige=serie.uker_før(siste, 1),
+        fire_før=serie.uker_før(siste, 4),
+    )
+
+
 def grafdata(serie: Dataserie) -> dict[str, Any]:
     """Tallene grafen tegner, fra samme `Dataserie` som tabellen (AD-8).
 
     Uker uten andel (manglende uker og uker med 0 tester) har `null`, så linjen
     får brudd (FR-9). `andel_tekst`, `tester_tekst` og `positive_tekst` er
     tallene slik tabellen viser dem, til verktøytipset. `usikker` sier hvilke punkter som får åpen sirkel (FR-10).
+    `topp` er indeksen til toppuka, og `topp_tekst` etiketten ved punktet (FR-9).
     """
+    tall_ = nøkkeltall(serie)
     return {
+        "topp": serie.uker.index(tall_.topp) if tall_ else None,
+        "topp_tekst": (
+            f"{tall_.høyeste}: {andel(tall_.topp.andel)}" if tall_ else None
+        ),
         "uker": [uke(u) for u in serie.uker],
         "andel": [
             None if u.andel is None else float(avrundet(u.andel)) for u in serie.uker
@@ -146,9 +190,7 @@ def resultatadresse(utvalg: Utvalg) -> str:
 
 def siste_uke_med_andel(serie: Dataserie | None) -> Uke | None:
     """Den siste uka i serien som har en andel, eller `None` når ingen har det."""
-    if serie is None:
-        return None
-    return next((u for u in reversed(serie.uker) if u.andel is not None), None)
+    return serie.siste_med_andel if serie is not None else None
 
 
 KORTNAVN = {"sars-cov-2": "Koronavirus (SARS-CoV-2)"}
@@ -167,6 +209,8 @@ class Viruskort:
 
     navn: str
     adresse: str
+    sammenlign: str = ""
+    """Lenken «Sammenlign med forrige sesong» under kortet (FR-23)."""
     andel: str | None = None
     uke: str | None = None
     usikker: bool = False
@@ -181,15 +225,17 @@ def viruskort(utvalg: Utvalg, resultat: Resultat | None) -> Viruskort:
     """
     navn = KORTNAVN.get(utvalg.virus, VIRUS[utvalg.virus].navn)
     adresse = resultatadresse(utvalg)
+    sammenlign = sammenligningsadresse(utvalg.virus, utvalg.aldersgruppe)
     siste = siste_uke_med_andel(resultat.serie if resultat else None)
     if resultat is None or siste is None:
-        return Viruskort(navn, adresse)
+        return Viruskort(navn, adresse, sammenlign)
     hentet = None
     if resultat.sist_lagrede and resultat.kilde is not None:
         hentet = tidspunkt(resultat.kilde.hentet)
     return Viruskort(
         navn,
         adresse,
+        sammenlign,
         andel=andel(siste.andel),
         uke=uke(siste),
         usikker=siste.usikker,
@@ -234,6 +280,146 @@ def alternativtekst(serie: Dataserie) -> str:
     return tekst
 
 
+_SETNINGSSLUTT = re.compile(r"\.\s+(?=[A-ZÆØÅ])")
+
+
+def første_setning(tekst: str) -> tuple[str, str]:
+    """Deler en regeltekst i første setning og resten, så varselet kan utheve
+    første setning (Irenes beslutning 3.12.2026, funn 2 løsning B).
+
+    En setning slutter med punktum, mellomrom og stor bokstav, så «1. mars»
+    deles ikke. En setning som begynner med et tall, regnes derfor ikke som ny
+    setning. Ingen av regeltekstene i R1–R6 gjør det. Teksten selv endres ikke,
+    og KI-prompten bruker den hele.
+    """
+    deler = _SETNINGSSLUTT.split(tekst, maxsplit=1)
+    if len(deler) == 1:
+        return tekst, ""
+    return deler[0] + ".", deler[1]
+
+
+# --- Mal 2: denne sesongen mot forrige (FR-23, FR-24) ---
+
+
+@dataclass(frozen=True)
+class Rad:
+    """Én uke i sesongen i mal 2. `denne` eller `forrige` er `None` når uka
+    ikke finnes i den sesongen, for eksempel uke 53 (FR-23)."""
+
+    ukenummer: int
+    denne: Uke | None
+    forrige: Uke | None
+
+
+def _plass_i_sesongen(ukenummer: int) -> tuple[int, int]:
+    """Rekkefølgen i en sesong: uke 40–53 først, så uke 1–39."""
+    return (0 if ukenummer >= 40 else 1, ukenummer)
+
+
+def rader(denne: Dataserie, forrige: Dataserie) -> list[Rad]:
+    """Ukene i begge sesongene stilt opp etter uke i sesongen, fra uke 40, så
+    samme uke ligger på samme rad (FR-23). Uke 53 får en rad bare når én av
+    sesongene har den, og den andre sesongen har ingen uke der."""
+    d = {u.ukenummer: u for u in denne.uker}
+    f = {u.ukenummer: u for u in forrige.uker}
+    numre = sorted(set(d) | set(f), key=_plass_i_sesongen)
+    return [Rad(nr, d.get(nr), f.get(nr)) for nr in numre]
+
+
+@dataclass(frozen=True)
+class Nøkkeltall2:
+    """Nøkkeltallene for mal 2 (FR-23, FR-30)."""
+
+    høyeste: str
+    """«Høyeste» eller «Høyeste så langt» for denne sesongen."""
+    topp: Uke
+    siste: Uke
+    topp_forrige: Uke | None
+    samme_uke_forrige: Uke | None
+    """Uka i forrige sesong med samme ukenummer som `siste`."""
+
+
+def nøkkeltall2(denne: Dataserie, forrige: Dataserie) -> Nøkkeltall2 | None:
+    """Nøkkeltallene for mal 2, eller `None` når denne sesongen ikke har noen
+    uke med andel."""
+    topp, siste = denne.toppuke, denne.siste_med_andel
+    if topp is None or siste is None:
+        return None
+    samme = next((u for u in forrige.uker if u.ukenummer == siste.ukenummer), None)
+    return Nøkkeltall2(
+        høyeste="Høyeste så langt" if pågår(denne) else "Høyeste",
+        topp=topp,
+        siste=siste,
+        topp_forrige=forrige.toppuke,
+        samme_uke_forrige=samme,
+    )
+
+
+def _serie_til_graf(
+    serie: Dataserie, rader_: list[Rad], denne: bool, etikett: str
+) -> dict[str, Any]:
+    uker = [rad.denne if denne else rad.forrige for rad in rader_]
+    topp = serie.toppuke
+    return {
+        "navn": serie.utvalg.sesong,
+        "andel": [
+            None if u is None or u.andel is None else float(avrundet(u.andel))
+            for u in uker
+        ],
+        "andel_tekst": [andelstekst(u) if u else "finnes ikke" for u in uker],
+        "tester_tekst": [tall(u.tester) if u else "finnes ikke" for u in uker],
+        "positive_tekst": [tall(u.positive) if u else "finnes ikke" for u in uker],
+        "usikker": [bool(u and u.usikker) for u in uker],
+        "topp": next((i for i, u in enumerate(uker) if u is topp), None)
+        if topp
+        else None,
+        "topp_tekst": f"{etikett}: {andel(topp.andel)}" if topp else None,
+        "stiplet": not denne,
+    }
+
+
+def grafdata2(denne: Dataserie, forrige: Dataserie) -> dict[str, Any]:
+    """Tallene grafen for mal 2 tegner, fra de samme radene som tabellen
+    (FR-23, AD-8). Denne sesongen har hel linje, forrige stiplet."""
+    rader_ = rader(denne, forrige)
+    høyeste = "Høyeste så langt" if pågår(denne) else "Høyeste"
+    return {
+        "uker": [f"uke {rad.ukenummer}" for rad in rader_],
+        "serier": [
+            _serie_til_graf(denne, rader_, True, høyeste),
+            _serie_til_graf(forrige, rader_, False, "Høyeste forrige sesong"),
+        ],
+    }
+
+
+def alternativtekst2(denne: Dataserie, forrige: Dataserie) -> str:
+    """Alternativtekst for grafen i mal 2 (NFR-6)."""
+    u = denne.utvalg
+    alder = ALDERSGRUPPER[u.aldersgruppe].etikett
+    tekst = (
+        f"Linjegraf over andel positive uke for uke for {VIRUS[u.virus].navn}, "
+        f"{alder[0].lower()}{alder[1:]}. Sesongen {u.sesong} har hel linje, og "
+        f"sesongen {forrige.utvalg.sesong} har stiplet linje."
+    )
+    for serie in (denne, forrige):
+        topp = serie.toppuke
+        if topp is not None:
+            tekst += (
+                f" I sesongen {serie.utvalg.sesong} var andelen høyest i "
+                f"{uke(topp)} med {andel(topp.andel)}."
+            )
+    return tekst
+
+
+def med_brytepunkter(adresse: str) -> Markup:
+    """Adressen med `<wbr>` etter `/` og `=` og foran `?` og `&`, så en lang
+    lenke kan brytes på smal skjerm, også med 200 % tekst, uten
+    `overflow-wrap` (FR-31, funn 4a). Ikke mellom de to skråstrekene i
+    «http://». `<wbr>` kopieres ikke med når brukeren kopierer teksten."""
+    deler = re.split(r"(?<=[/=])(?!/)|(?=[?&])", adresse)
+    return Markup("<wbr>").join(escape(d) for d in deler)
+
+
 maler = Jinja2Templates(directory=MAPPE / "templates")
 maler.env.filters.update(
     tall=tall,
@@ -245,10 +431,59 @@ maler.env.filters.update(
     utvalgstekst=utvalgstekst,
     grafdata=grafdata,
     har_andel=har_andel,
+    første_setning=første_setning,
+    forskjell=forskjell,
+    nøkkeltall=nøkkeltall,
+    endring=endring,
+    spørsmål=spørsmål,
+    med_brytepunkter=med_brytepunkter,
     alternativtekst=alternativtekst,
     avsnitt=avsnitt,
     forklaringsadresse=forklaringsadresse,
 )
+
+
+FANER = {1: "Uke for uke", 2: "Mot i fjor"}
+"""Korte navn på malene i fanene på resultatsiden (FR-1, Irenes beslutning
+7.12.2026). «Aldersgrupper» (mal 3) kommer når malen er bygget."""
+
+
+def er_lokal(vert: str | None) -> bool:
+    """Sann når adressen bare virker på maskinen appen kjører på: localhost,
+    127.x.x.x, ::1 og 0.0.0.0 (FR-31)."""
+    if not vert or vert == "localhost":
+        return True
+    try:
+        adresse = ipaddress.ip_address(vert.strip("[]"))
+    except ValueError:
+        return False
+    return adresse.is_loopback or adresse.is_unspecified
+
+
+def sammenligningsadresse(virus: str, alder: str) -> str:
+    """`/sammenlign` for mal 2 med virus og aldersgruppe (FR-23)."""
+    return "/sammenlign?" + urlencode({"virus": virus, "alder": alder})
+
+
+def faner(valgt: dict[str, str]) -> list[tuple[str, str, bool]]:
+    """(navn, adresse, valgt) for hver fane (FR-1).
+
+    Virus og aldersgruppe følger med til den andre fanen. Til «Uke for uke»
+    følger også sesongen med. «Mot i fjor» har ingen sesong (FR-23).
+    """
+    adresser = {
+        1: "/resultat?"
+        + urlencode(
+            {
+                "mal": "1",
+                "virus": valgt["virus"],
+                "sesong": valgt["sesong"],
+                "alder": valgt["alder"],
+            }
+        ),
+        2: sammenligningsadresse(valgt["virus"], valgt["alder"]),
+    }
+    return [(navn, adresser[nr], str(nr) == valgt["mal"]) for nr, navn in FANER.items()]
 
 
 def _har_valg(request: Request, navn: tuple[str, ...]) -> bool:
@@ -267,6 +502,28 @@ def _valgt(verdi: str, valg: list[str], standard: str | None = None) -> str:
     if verdi in valg:
         return verdi
     return standard if standard is not None else (valg[0] if valg else "")
+
+
+def _siste_rad_med_tall(rader_: list[Rad]) -> int:
+    """Indeksen til siste rad der denne sesongen har en andel, eller siste rad
+    når ingen har det. Den korte tabellen på smal skjerm slutter der (FR-11)."""
+    med_tall = [
+        i for i, rad in enumerate(rader_) if rad.denne and rad.denne.andel is not None
+    ]
+    return med_tall[-1] if med_tall else len(rader_) - 1
+
+
+def _merk_sist_lagrede(resultat: Resultat, forsøk: datetime) -> Resultat:
+    """Merker tallene som de sist lagrede når «Hent nyeste tall nå» nettopp ikke
+    fikk svar fra FHI, og tallene er eldre enn forsøket (FR-8, FR-25)."""
+    if (
+        resultat.serie is not None
+        and resultat.kilde is not None
+        and resultat.kilde.hentet < forsøk
+        and not resultat.sist_lagrede
+    ):
+        return replace(resultat, sist_lagrede=True, melding=FHI_NEDE_LAGRET)
+    return resultat
 
 
 def lag_app(
@@ -326,6 +583,19 @@ def lag_app(
         """
         if not _har_valg(request, PARAMETRE):
             return RedirectResponse("/", status_code=303)
+        if (
+            request.query_params.get("mal") == "2"
+            and request.query_params.get("virus", "").strip()
+        ):
+            # Mal 2 har sin egen side (FR-23, AD-9). Uten virus viser
+            # resultatsiden feilmeldingen som før (FR-5).
+            adresse = sammenligningsadresse(
+                request.query_params.get("virus", ""),
+                request.query_params.get("alder", "") or STANDARD_ALDERSGRUPPE,
+            )
+            if request.query_params.get(NYESTE):
+                adresse += "&" + urlencode({NYESTE: request.query_params[NYESTE]})
+            return RedirectResponse(adresse, status_code=303)
         tjeneste: Tjeneste = request.app.state.tjeneste
         nå = klokke()
         sesonger = tjeneste.sesonger(nå)
@@ -378,6 +648,14 @@ def lag_app(
                 "valgt": valgt,
                 "feilmelding": feilmelding,
                 "resultat": resultat,
+                "faner": faner(valgt) if virus else [],
+                # Lenken til siden, for å åpne den på telefonen (FR-31).
+                "delelenke": (
+                    str(request.base_url).rstrip("/") + resultatadresse(resultat.utvalg)
+                    if resultat and resultat.serie is not None
+                    else None
+                ),
+                "lokal": er_lokal(request.url.hostname),
                 "begreper": BEGREPER,
                 "tynt_datagrunnlag": next(
                     b.html_id for b in BEGREPER if b.nøkkel == TYNT_DATAGRUNNLAG
@@ -411,11 +689,129 @@ def lag_app(
             return RedirectResponse(
                 "/resultat?" + urlencode(parametre), status_code=303
             )
+        if utvalg.mal == 2:
+            sml = tjeneste.sammenligning(
+                utvalg.virus, utvalg.aldersgruppe, nå, tving=True
+            )
+            adresse = sammenligningsadresse(utvalg.virus, utvalg.aldersgruppe)
+            resultater = [sml.denne, sml.forrige]
+            if any(r is not None and r.sist_lagrede for r in resultater):
+                adresse += "&" + urlencode({NYESTE: str(int(nå.timestamp()))})
+            return RedirectResponse(adresse, status_code=303)
         resultat = tjeneste.svar(utvalg, nå, tving=True)
         adresse = utvalgsparametre(utvalg)
         if resultat.sist_lagrede:
             adresse[NYESTE] = str(int(nå.timestamp()))
         return RedirectResponse("/resultat?" + urlencode(adresse), status_code=303)
+
+    @app.get("/sammenlign", response_class=HTMLResponse)
+    def sammenlignside(request: Request) -> Response:
+        """Siden for mal 2: denne sesongen mot forrige (FR-23, FR-24, AD-9).
+
+        Uten virus sendes brukeren til forsiden med `303`. Virus og
+        aldersgruppe sjekkes i `Utvalg.fra_parametre`, med mal 2 og sesongen
+        som pågår. Hver sesong hentes som et utvalg i mal 1 (`tjeneste`).
+        """
+        virus_ = request.query_params.get("virus", "").strip()
+        if not virus_:
+            return RedirectResponse("/", status_code=303)
+        tjeneste: Tjeneste = request.app.state.tjeneste
+        nå = klokke()
+        sesonger = tjeneste.sesonger(nå)
+        alder = request.query_params.get("alder", "") or STANDARD_ALDERSGRUPPE
+        parametre = {
+            "mal": "2",
+            "virus": virus_,
+            "sesong": sesonger[-1],
+            "alder": alder,
+        }
+        feilmelding: str | None = None
+        sml: Sammenligning | None = None
+        try:
+            utvalg = Utvalg.fra_parametre(parametre, sesonger)
+        except UgyldigUtvalg as feil:
+            feilmelding = str(feil)
+        else:
+            sml = tjeneste.sammenligning(utvalg.virus, utvalg.aldersgruppe, nå)
+            forsøk = _mislykket_forsøk(request.query_params.get(NYESTE), nå)
+            if forsøk is not None:
+                sml = replace(
+                    sml,
+                    denne=_merk_sist_lagrede(sml.denne, forsøk),
+                    forrige=(
+                        _merk_sist_lagrede(sml.forrige, forsøk) if sml.forrige else None
+                    ),
+                )
+        virus = VIRUS.get(virus_)
+        valgt = {
+            "mal": "2",
+            "virus": virus.nøkkel if virus else "",
+            "sesong": sesonger[-1],
+            "alder": _valgt(alder, list(ALDERSGRUPPER), STANDARD_ALDERSGRUPPE),
+        }
+        denne = sml.denne if sml else None
+        forrige = sml.forrige if sml else None
+        har_tall = (
+            denne is not None
+            and forrige is not None
+            and denne.serie is not None
+            and forrige.serie is not None
+        )
+        return maler.TemplateResponse(
+            request,
+            "sammenlign.html",
+            {
+                "virusnavn": virus.navn if virus else None,
+                "fhi_lenker": (
+                    [*FHI_LENKER.felles, virus.smittevernhåndbok] if virus else []
+                ),
+                "aldersgrupper": [
+                    (g.nøkkel, g.etikett) for g in ALDERSGRUPPER.values()
+                ],
+                "valgt": valgt,
+                "faner": faner(valgt) if virus else [],
+                "sporsmal": (
+                    spørsmål(Utvalg(2, valgt["virus"], valgt["sesong"], valgt["alder"]))
+                    if virus
+                    else None
+                ),
+                "feilmelding": feilmelding,
+                "du_ser_naa": (
+                    f"{virus.navn}, sesongen {denne.utvalg.sesong} mot "
+                    f"{forrige.utvalg.sesong}, "
+                    f"{ALDERSGRUPPER[valgt['alder']].etikett.lower()}"
+                    if har_tall and virus
+                    else None
+                ),
+                "sml": sml,
+                "har_tall": har_tall,
+                "rader": rader(denne.serie, forrige.serie) if har_tall else [],
+                "slutt": (
+                    _siste_rad_med_tall(rader(denne.serie, forrige.serie))
+                    if har_tall
+                    else 0
+                ),
+                "tall": nøkkeltall2(denne.serie, forrige.serie) if har_tall else None,
+                "grafdata": grafdata2(denne.serie, forrige.serie) if har_tall else None,
+                "alternativ": (
+                    alternativtekst2(denne.serie, forrige.serie) if har_tall else None
+                ),
+                "delelenke": (
+                    str(request.base_url).rstrip("/")
+                    + sammenligningsadresse(valgt["virus"], valgt["alder"])
+                    if har_tall
+                    else None
+                ),
+                "lokal": er_lokal(request.url.hostname),
+                "forklaringsadresse": "/forklaring?" + urlencode(parametre)
+                if har_tall
+                else None,
+                "begreper": BEGREPER,
+                "tynt_datagrunnlag": next(
+                    b.html_id for b in BEGREPER if b.nøkkel == TYNT_DATAGRUNNLAG
+                ),
+            },
+        )
 
     @app.get("/forklaring", response_class=HTMLResponse)
     def forklaring(request: Request) -> Response:
@@ -438,8 +834,13 @@ def lag_app(
                 media_type="text/plain; charset=utf-8",
                 headers=uten_lagring,
             )
-        resultat = tjeneste.svar(utvalg, nå)
-        utfall = tjeneste.forklaring(resultat, nå)
+        if utvalg.mal == 2:
+            sml = tjeneste.sammenligning(utvalg.virus, utvalg.aldersgruppe, nå)
+            resultat = sml.denne
+            utfall = tjeneste.forklaring_sammenligning(sml, nå)
+        else:
+            resultat = tjeneste.svar(utvalg, nå)
+            utfall = tjeneste.forklaring(resultat, nå)
         return maler.TemplateResponse(
             request,
             "_forklaring.html",

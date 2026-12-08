@@ -31,6 +31,7 @@ Fila er fasiten for den lagrede KI-forklaringen for influensa i mal 2 (`backend/
 - Ingen skjulte verdier (.. . :) i noen av de 10 utvalgene.
 - FHIs sesongsammenligning har ingen kolonne for uke 53, selv om 2026 har 53 uker.
 - Claude sammenlignet FHI-filene for 2025/2026, alle aldre, med appens lagrede API-svar. Alle 33 uker var like for alle tre virus.
+- Influensa 2024/2025: uke 18 og uke 19 i 2025 har nøyaktig like tall hos FHI (A 180, B 98, testede 7 090 i begge ukene). Sannsynligvis en kopifeil hos FHI. Funnet 8.12.2026 under SM-4.
 
 ## Bytter
 

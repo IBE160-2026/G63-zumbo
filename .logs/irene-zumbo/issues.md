@@ -100,6 +100,6 @@
 - [x] 2026-12-07 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: godta kort tabell i mal 2 til siste uke med tall, og rette FR-23 (løst 2026-12-08)
 - [ ] 2026-12-07 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: sjekke PR #97 mot regnearket (RSV og SARS-CoV-2)
 - [ ] 2026-12-07 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Mal 3: Irenes valg (siste 4 uker samlet, stående søyler, R1 og usikker per gruppe) inn i PRD og stories – venter på avklaring, ikke før inn i PRD før Irene har svart
-- [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: last ned fasit for influensa 2025/2026 og 2026/2027, alle aldre (FHI oppdatert 3.12.2026, siste uke 48) og sjekk mot den lagrede forklaringen
+- [x] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: last ned fasit for influensa 2025/2026 og 2026/2027, alle aldre (FHI oppdatert 3.12.2026, siste uke 48) og sjekk mot den lagrede forklaringen (løst 2026-12-08: ingen avvik)
 - [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: valgfri del av influensaregelen – 10 % i to uker på rad (WHO Europa)? Ikke bygget, kilden er ikke sjekket
 - [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Mal 3: avklar «siste 4 uker samlet» og hvordan andelen vises uten mus

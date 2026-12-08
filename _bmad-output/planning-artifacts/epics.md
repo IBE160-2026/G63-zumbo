@@ -29,7 +29,7 @@ Dette dokumentet deler kravene i PRD-en (med addendum) og beslutningene i arkite
 - FR-10: Usikre uker (færre enn 30 tester, skjult antall tester, eller flere positive enn tester) markeres i graf og tabell med form, ikke bare farge, med forklaring i grafen og tegn og fotnote i tabellen. Uker med flere positive enn tester telles som usikre etter Irenes beslutning i story 2.4 (Endret 24. november 2026). De får fotnoten «Flere positive prøver enn tester denne uka. Det kan skyldes hvordan prøvene er registrert. Tolk tallet med forsiktighet.» En uke med 0 tester og flere enn 0 positive er usikker og får fotnoten, men ingen andel. Endret 24. november 2026: Irenes beslutning.
 - FR-11: Appen viser en tabell med uke, tester, positive prøver og andel positive, med de samme tallene som grafen. Skjulte verdier vises som «skjult» eller «mangler», ikke som 0.
 - FR-12: Appen viser kildehenvisning (FHIs egen kildetekst for tabellen, tabellnummer, tabellnavn, hentedato) under graf og tabell, også når KI-forklaringen mangler.
-- FR-13: Appen har sju faste begrepsforklaringer i koden (andel positive, test og positiv prøve, sesong, aldersgruppe, overvåkingstype, MSIS, «for tynt datagrunnlag»), på høyst tre setninger hver, som kan åpnes med mus og tastatur.
+- FR-13: Appen har åtte faste begrepsforklaringer i koden (andel positive, prosentpoeng, test og positiv prøve, sesong, aldersgruppe, overvåkingstype, MSIS, «for tynt datagrunnlag»), på høyst tre setninger hver, som kan åpnes med mus og tastatur.
 - FR-14: R1 – varsel når summen av positive prøver er under 20 (19 → varsel, 20 → ikke). Skjulte verdier telles ikke.
 - FR-15: R2 – varsel når mer enn 20 % av ukene har et kjent antall tester under 30. Uker med skjult antall tester telles under R3, ikke R2.
 - FR-16: R3 – varsel når mer enn 20 % av ukene er manglende uker. En uke med to skjulte verdier teller én gang.
@@ -46,7 +46,7 @@ Dette dokumentet deler kravene i PRD-en (med addendum) og beslutningene i arkite
 - FR-27: Appen har en forside med introtekst og tre viruskort med andelen positive i siste uke med tall. Et klikk på et kort åpner en egen resultatside for viruset (lagt til 25. november 2026: Irenes beslutning etter tilbakemelding fra testperson).
 - FR-28: Hver virusside viser en boks «Les mer hos FHI» med tre felles lenker og én lenke til Smittevernhåndboka for viruset på siden. Appen henter ikke innhold fra sidene og tolker dem ikke (endret 1. desember 2026: Irenes beslutning).
 - FR-29: R6 slår inn når uka med høyest andel er usikker. Varselet sier hvilken uke og hvorfor. Grensen er 29/30 tester (lagt til 7. desember 2026: Irenes beslutning).
-- FR-30: Over grafen står «Høyeste» (eller «Høyeste så langt»), «Siste uke med tall» og endringen fra uka før og fra 4 uker før, i prosentpoeng. Endringen er nøytral (lagt til 7. desember 2026: Irenes beslutning).
+- FR-30: Over grafen står «Høyeste» (eller «Høyeste så langt»), «Siste uke med tall» og endringen fra uka før og fra 4 uker før, i prosentpoeng med begge andelene i parentes. Endringen er nøytral (lagt til 7. desember 2026: Irenes beslutning; parentesen og «Prosentpoeng» i ordlista: endret 8. desember 2026: Irenes beslutning).
 - FR-31: Resultatsiden har en lenke til seg selv og knappen «Del lenken», så siden kan åpnes på telefonen. Ingen QR-kode (lagt til 7. desember 2026: Irenes beslutning).
 - FR-32: «Du ser nå: …» står rett under skjemaet, og en tekst ved knappen sier fra når valget er endret uten at det er vist (funn 1, løsning B og C, lagt til 7. desember 2026: Irenes beslutning).
 
@@ -733,7 +733,7 @@ slik at jeg kan bruke appen der jeg er (NFR-11, funn 1 og 4 fra brukertesten).
 **Når** den åpnes på en skjerm som er 375 px bred
 **Så** står fanen «Uke for uke» øverst, med hele spørsmålet som overskrift under (FR-1)
 **Og** «Du ser nå: …» står rett under skjemaet, og en tekst ved knappen sier fra når valget er endret uten at det er vist (FR-32)
-**Og** over grafen står «Høyeste» eller «Høyeste så langt», «Siste uke med tall» og endringen fra uka før og fra 4 uker før, i prosentpoeng (FR-30)
+**Og** over grafen står «Høyeste» eller «Høyeste så langt», «Siste uke med tall» og endringen fra uka før og fra 4 uker før, i prosentpoeng med begge andelene i parentes, og «Prosentpoeng» står i «Hva betyr ordene?» (FR-30, FR-13). *Endret 8. desember 2026: Irenes beslutning.*
 **Og** toppuka er markert i grafen med egen farge, trekant og etikett, ikke bare farge (FR-9, NFR-7)
 **Og** er toppuka usikker, slår R6 inn i varselet, med grensetilfellene 29/30 tester i `fixtures/konstruert/` (FR-29, SM-3)
 **Og** grafen er høyere, har høyst 6 ukeetiketter og større tekst (FR-9)

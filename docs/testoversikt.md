@@ -2,7 +2,7 @@
 
 *Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker. Oppdatert igjen samme dag: «Les mer hos FHI» (story 3.9) og testsettet mot fasiten (story 7.2 og 7.3). Oppdatert 3. desember 2026: story 5.2 del 1 (varselet, forklaringen under grafen, kolonnerekkefølgen, rullehintet og 200 % tekst). Oppdatert 7. desember 2026: story 5.3 (telefon: faner, nøkkeltall, R6, toppuka i grafen, kort tabell, «Du ser nå» og lenken til telefonen). Oppdatert samme dag: mal 2 (story 8.1 og 8.2).*
 
-Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 644 testfunksjoner i 34 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
+Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 645 testfunksjoner i 34 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
 
 **Merking:**
 
@@ -17,7 +17,8 @@ Ingen tester er uten `assert` eller `pytest.raises`.
 
 `test_begreper.py`
 
-- `test_alle_sju_begrepene_finnes`: De sju begrepene finnes, i riktig rekkefølge.
+- `test_alle_åtte_begrepene_finnes`: De åtte begrepene finnes, i riktig rekkefølge.
+- `test_prosentpoeng_har_irenes_tekst`: «Prosentpoeng» har Irenes tekst, ordrett.
 - `test_hver_tekst_har_høyst_tre_setninger`: Hver forklaring har én til tre setninger.
 - ⚠️ `test_setningstellingen`: Hjelpefunksjonen `setninger` i testfila teller setninger riktig. Den tester ikke appen.
 - `test_nøklene_er_unike_og_gyldige_som_html_id`: Nøklene er unike og kan brukes som `id` i HTML.
@@ -562,7 +563,7 @@ Alle testene her sjekker de lagrede svarene fra FHI i `tests/fixtures/fhi/`, ikk
 
 ### Begrepsforklaringene – `test_web_begreper.py`
 
-- `test_siden_viser_alle_sju_forklaringene_ordrett`: Siden viser alle sju forklaringene ordrett.
+- `test_siden_viser_alle_åtte_forklaringene_ordrett`: Siden viser alle åtte forklaringene ordrett.
 - `test_forklaringene_er_lukket_og_bruker_details_og_summary`: Forklaringene er lukket og bruker `details` og `summary`.
 - `test_forklaringene_vises_også_uten_utvalg`: Forklaringene vises også uten utvalg.
 - `test_forklaringene_står_under_tabellen_og_kilden`: Forklaringene står under tabellen og kilden.
@@ -647,7 +648,7 @@ Story 5.3. Det `app.js` gjør i nettleseren, er sjekket i skjermbildene fra 7. d
 - `test_ingen_r6_når_toppuka_har_30_tester`: Toppuke med 30 tester gir verken R6 eller merking.
 - `test_høyeste_så_langt_i_sesongen_som_pågår`: Sesongen som pågår gir «Høyeste så langt».
 - `test_ingen_nøkkeltall_uten_andel`: Uten andel vises ingen nøkkeltall.
-- `test_endring`: Endringen i prosentpoeng regnes av de avrundede andelene: opp, ned, uendret og «kan ikke regnes ut».
+- `test_endring`: Endringen i prosentpoeng regnes av de avrundede andelene, med begge andelene i parentes: opp, ned, uendret og «kan ikke regnes ut».
 - `test_endring_fra_uke_uten_andel_vises_som_kan_ikke_regnes_ut`: Mangler uka før andel, kan ikke endringen regnes ut.
 - `test_grafdata_har_toppuka_og_etiketten`: JSON-blokken har indeksen til toppuka og etiketten (FR-9).
 - `test_grafdata_uten_andel_har_ingen_toppuke`: Uten andel finnes ingen toppuke i grafen.

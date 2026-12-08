@@ -302,8 +302,9 @@ Over grafen står noen få tall, slik at brukeren ser hovedtrekkene uten å lese
 
 - «Høyeste»: uka med høyest andel og andelen, for eksempel «28,8 % i uke 51». I sesongen som pågår står det «Høyeste så langt». Toppuka velges blant alle ukene med andel, også usikre uker. Er toppuka usikker, står «usikker uke» ved tallet, og R6 slår inn (FR-29). Andelene sammenlignes uavrundet. Har flere uker nøyaktig samme høyeste andel, er det den første.
 - «Siste uke med tall»: den siste uka med andel, og andelen. Er uka usikker, står «usikker uke» ved tallet.
-- Endringen fra uka før og fra 4 uker før den siste uka med tall, i prosentpoeng: «opp 2,1 prosentpoeng», «ned 0,4 prosentpoeng» eller «uendret». Endringen regnes av de avrundede andelene, så den stemmer med tabellen. Mangler en av ukene andel, står «kan ikke regnes ut». Går sesongen ikke så langt tilbake, vises ikke linjen. Er uka det regnes fra usikker, står det ved tallet.
+- Endringen fra uka før og fra 4 uker før den siste uka med tall, i prosentpoeng, med begge andelene i parentes som i mal 2 (FR-23): «opp 2,1 prosentpoeng (5,3 % mot 3,2 %)», «ned 0,4 prosentpoeng (2,8 % mot 3,2 %)» eller «uendret (3,2 % mot 3,2 %)». Den første andelen er alltid den siste uka med tall. *Endret 8. desember 2026: Irenes beslutning.* Endringen regnes av de avrundede andelene, så den stemmer med tabellen. Mangler en av ukene andel, står «kan ikke regnes ut». Går sesongen ikke så langt tilbake, vises ikke linjen. Er uka det regnes fra usikker, står det ved tallet.
 - Endringen er nøytral. Appen sier ikke om den er stor eller liten (kapittel 8). Det kan KI-forklaringen gjøre, fordi den får alle ukene.
+- «Prosentpoeng» forklares i «Hva betyr ordene?» (FR-13). *Endret 8. desember 2026: Irenes beslutning.*
 - Uten noen uke med andel vises ingen nøkkeltall.
 
 #### FR-12: Vise kildehenvisning
@@ -320,7 +321,7 @@ Endret 23. november 2026: bruker FHIs ordlyd fra story 1.4.
 
 #### FR-13: Vise faste begrepsforklaringer
 
-Appen har faste, korte forklaringer på enkel norsk for disse begrepene: andel positive, test og positiv prøve, sesong, aldersgruppe, overvåkingstype, MSIS og «for tynt datagrunnlag».
+Appen har faste, korte forklaringer på enkel norsk for disse begrepene: andel positive, prosentpoeng, test og positiv prøve, sesong, aldersgruppe, overvåkingstype, MSIS og «for tynt datagrunnlag». *Endret 8. desember 2026: Irenes beslutning: prosentpoeng er lagt til, med teksten «Forskjellen mellom to prosenttall. Går andelen fra 2 % til 3 %, er det opp 1 prosentpoeng.»*
 
 - Tekstene er skrevet på forhånd og ligger i koden, ikke laget av KI.
 - Hver forklaring er på høyst tre setninger og bruker ingen andre faguttrykk uten å forklare dem.

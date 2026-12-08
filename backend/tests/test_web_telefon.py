@@ -206,8 +206,8 @@ def test_nøkkeltall_over_grafen(klient: TestClient, mappe: Path) -> None:
     assert "Høyeste 28,8 % i uke 51" in blokk
     assert "Høyeste så langt" not in blokk
     assert "Siste uke med tall 0,8 % i uke 20" in blokk
-    assert "Fra uka før (uke 19) ned 0,2 prosentpoeng" in blokk
-    assert "Fra 4 uker før (uke 16) ned 0,2 prosentpoeng" in blokk
+    assert "Fra uka før (uke 19) ned 0,2 prosentpoeng (0,8 % mot 1,0 %)" in blokk
+    assert "Fra 4 uker før (uke 16) ned 0,2 prosentpoeng (0,8 % mot 1,0 %)" in blokk
     assert "usikker" not in blokk
     # Over grafen og under varselet.
     assert html.index('class="nokkeltall"') < html.index('class="graf"')
@@ -249,12 +249,20 @@ def test_ingen_nøkkeltall_uten_andel() -> None:
 @pytest.mark.parametrize(
     ("fra", "til", "forventet"),
     [
-        ((100, 10), (100, 12), f"opp 2,0{NB}prosentpoeng"),
-        ((1000, 123), (1000, 119), f"ned 0,4{NB}prosentpoeng"),
-        ((100, 10), (1000, 100), "uendret"),
+        ((100, 10), (100, 12), f"opp 2,0{NB}prosentpoeng (12,0{NB}% mot 10,0{NB}%)"),
+        (
+            (1000, 123),
+            (1000, 119),
+            f"ned 0,4{NB}prosentpoeng (11,9{NB}% mot 12,3{NB}%)",
+        ),
+        ((100, 10), (1000, 100), f"uendret (10,0{NB}% mot 10,0{NB}%)"),
         # Regnes av de avrundede andelene, så tallet stemmer med tabellen:
         # 10,05 % vises som 10,1 %, og 10,0 % som 10,0 %.
-        ((10000, 1005), (100, 10), f"ned 0,1{NB}prosentpoeng"),
+        (
+            (10000, 1005),
+            (100, 10),
+            f"ned 0,1{NB}prosentpoeng (10,0{NB}% mot 10,1{NB}%)",
+        ),
         ((None, None), (100, 10), "kan ikke regnes ut"),
         ((0, 0), (100, 10), "kan ikke regnes ut"),
     ],

@@ -30,6 +30,7 @@ from backend.domene import (
     ALDERSGRUPPER,
     VIRUS,
     Dataserie,
+    Gruppetall,
     Kildehenvisning,
     Regelutslag,
     Uke,
@@ -37,7 +38,9 @@ from backend.domene import (
 from backend.formatering import (
     andelstekst,
     avrundet,
+    gruppelinje,
     kildetekst,
+    periode,
     tall,
     uke,
     utvalgstekst,
@@ -47,6 +50,9 @@ logger = logging.getLogger(__name__)
 
 PROMPT = Path(__file__).parent / "prompts" / "forklaring.md"
 PROMPT_MAL2 = Path(__file__).parent / "prompts" / "forklaring-mal2.md"
+PROMPT_MAL3 = Path(__file__).parent / "prompts" / "forklaring-mal3.md"
+"""Prompten for mal 3 (FR-33). Egen fil med reglene fra mal 1 og tre regler for
+aldersgruppene (Irenes beslutning 8.12.2026)."""
 """Prompten for mal 2 (FR-23). Egen fil, så prompten for mal 1 er uendret
 (Irenes beslutning 7.12.2026)."""
 
@@ -143,6 +149,11 @@ def _mal() -> str:
 @cache
 def _mal2() -> str:
     return PROMPT_MAL2.read_text(encoding="utf-8")
+
+
+@cache
+def _mal3() -> str:
+    return PROMPT_MAL3.read_text(encoding="utf-8")
 
 
 def retningsregel(denne: Dataserie, pågår: bool, minste_uker: int) -> str:
@@ -259,6 +270,53 @@ def nøkkel_sammenligning(
     innhold = {
         "mal": 2,
         "sesonger": [_innhold(s, r) for s, r in sesonger],
+        "prompt": prompt,
+        "ukeformat": UKEFORMAT,
+        "modell": modell,
+    }
+    kanonisk = json.dumps(
+        innhold, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+    )
+    return hashlib.sha256(kanonisk.encode("utf-8")).hexdigest()
+
+
+def lag_prompt_aldersfordeling(
+    grupper: Sequence[Gruppetall],
+    regelutslag: Sequence[tuple[str, Regelutslag]],
+    uker: Sequence[tuple[int, int]],
+    kilde: Kildehenvisning,
+) -> str:
+    """Fyller ut prompten for mal 3: andelen for hver aldersgruppe i perioden
+    (FR-33, Irenes beslutning 8.12.2026).
+
+    Hver gruppe står på én linje med de samme tallene som tabellen
+    (`gruppelinje`), og hvert regelutslag begynner med gruppa (FR-34).
+    """
+    if not grupper:
+        raise ValueError("mal 3 trenger minst én aldersgruppe")
+    u = grupper[0].serie.utvalg
+    utvalg = (
+        f"{VIRUS[u.virus].navn}, sesongen {u.sesong}: andel positive for hver "
+        f"aldersgruppe, samlet for {periode(uker)}"
+    )
+    return _mal3().format(
+        utvalg=utvalg,
+        grupper="\n".join(gruppelinje(g) for g in grupper),
+        regelutslag="\n".join(
+            f"- {ALDERSGRUPPER[gruppe].etikett}: {r.tekst}" for gruppe, r in regelutslag
+        ),
+        kildehenvisning=kildetekst(kilde),
+    )
+
+
+def nøkkel_aldersfordeling(
+    grupper: Sequence[Gruppetall], prompt: str, modell: str
+) -> str:
+    """Nøkkelen til en lagret forklaring for mal 3 (AD-7). Som for mal 2: med
+    ukene i perioden for hver gruppe, `mal: 3` og hele den utfylte prompten."""
+    innhold = {
+        "mal": 3,
+        "grupper": [_innhold(g.serie, ()) for g in grupper],
         "prompt": prompt,
         "ukeformat": UKEFORMAT,
         "modell": modell,

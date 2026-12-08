@@ -6,7 +6,7 @@ Skjulte og manglende verdier er `None`, aldri `0`.
 """
 
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime
 from types import MappingProxyType
@@ -181,11 +181,17 @@ MALER = MappingProxyType(
             "Sammenligning av sesonger",
             "Sammenlign {virus} denne sesongen med forrige",
         ),
+        3: Mal(
+            3,
+            "Aldersfordeling",
+            "Sammenlign aldersgruppene for {virus} i sesongen {sesong}",
+        ),
     }
 )
 """Malene i v1 (PRD kapittel 5). Mal 2 henter tallene som to utvalg i mal 1, ett
-per sesong, og har derfor ingen egen sesong (FR-23). Mal 3 legges til når den er
-bygget (endret 7. desember 2026: Irenes beslutning)."""
+per sesong, og har derfor ingen egen sesong (FR-23). Mal 3 henter tallene som
+seks utvalg i mal 1, ett per aldersgruppe, og har derfor ingen egen
+aldersgruppe (FR-33, Irenes beslutning 8.12.2026)."""
 
 
 @dataclass(frozen=True)
@@ -423,6 +429,94 @@ class Dataserie:
         går så langt tilbake. Uka kan mangle andel."""
         indeks = self.uker.index(uke) - antall
         return self.uker[indeks] if indeks >= 0 else None
+
+
+ANTALL_UKER_I_PERIODEN = 4
+"""Mal 3: perioden er de 4 siste ukene med tall i sesongen (FR-33)."""
+
+
+def periode(serier: Sequence[Dataserie]) -> tuple[tuple[int, int], ...]:
+    """Ukene i perioden for mal 3, som `(år, ukenummer)`, i rekkefølge (FR-33).
+
+    Perioden er de 4 siste ukene med tall i sesongen, de samme for alle
+    aldersgruppene. En uke har tall når minst én av gruppene har tall for den
+    (ikke er manglende). Har sesongen færre enn 4 slike uker, er perioden alle
+    ukene så langt. Uten uker med tall er perioden tom.
+    """
+    med_tall = sorted(
+        {(u.år, u.ukenummer) for s in serier for u in s.uker if not u.manglende}
+    )
+    return tuple(med_tall[-ANTALL_UKER_I_PERIODEN:])
+
+
+@dataclass(frozen=True)
+class Gruppetall:
+    """Tallene for én aldersgruppe i perioden i mal 3 (FR-33).
+
+    `serie` har bare ukene i perioden. Tester og positive er summene for ukene
+    som ikke er manglende, så uker med skjulte tall telles ikke med, som i R1.
+    Andelen er den samlede andelen for perioden: summen av positive delt på
+    summen av tester, ikke gjennomsnittet av ukeandelene.
+    """
+
+    serie: Dataserie
+
+    @property
+    def aldersgruppe(self) -> str:
+        return self.serie.utvalg.aldersgruppe
+
+    @property
+    def tester(self) -> int:
+        return sum(u.tester or 0 for u in self.serie.uker if not u.manglende)
+
+    @property
+    def positive(self) -> int:
+        return sum(u.positive or 0 for u in self.serie.uker if not u.manglende)
+
+    @property
+    def andel(self) -> float | None:
+        """Andelen i prosent, eller `None` når gruppa har 0 tester i perioden."""
+        return self.positive * 100 / self.tester if self.tester else None
+
+    @property
+    def skjulte_tester(self) -> bool:
+        """Sann når antall tester er skjult i minst én uke i perioden."""
+        return any(u.tester is None for u in self.serie.uker)
+
+    @property
+    def flere_positive_enn_tester(self) -> bool:
+        return self.positive > self.tester
+
+    @property
+    def usikker(self) -> bool:
+        """Sann ved færre enn 30 tester i sum, skjult antall tester i minst én
+        uke, eller flere positive enn tester i sum: regelen for usikre uker
+        (FR-10) brukt på summen (FR-33)."""
+        return (
+            self.tester < GRENSE_USIKKER_UKE
+            or self.skjulte_tester
+            or self.flere_positive_enn_tester
+        )
+
+
+def gruppetall(serie: Dataserie, uker: Sequence[tuple[int, int]]) -> Gruppetall:
+    """Tallene for gruppa i `serie` i perioden `uker` (FR-33)."""
+    i_perioden = tuple(u for u in serie.uker if (u.år, u.ukenummer) in set(uker))
+    return Gruppetall(Dataserie(serie.utvalg, i_perioden))
+
+
+def høyest(grupper: Sequence[Gruppetall]) -> Gruppetall | None:
+    """Gruppa med høyest andel, også når den er usikker (FR-33). Andelene
+    sammenlignes uavrundet, og ved lik andel er det den yngste gruppa, altså
+    den første i `grupper`."""
+    med_andel = [g for g in grupper if g.andel is not None]
+    return max(med_andel, key=lambda g: g.andel, default=None)
+
+
+def lavest(grupper: Sequence[Gruppetall]) -> Gruppetall | None:
+    """Gruppa med lavest andel, som `høyest`."""
+    med_andel = [g for g in grupper if g.andel is not None]
+    return min(med_andel, key=lambda g: g.andel, default=None)
 
 
 REGLER = ("R1", "R2", "R3", "R4", "R5", "R6")

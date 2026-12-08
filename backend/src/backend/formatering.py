@@ -7,11 +7,21 @@ at KI-en får de samme tallene som tabellen (Irenes beslutning på #23).
 Modulen er ren: den importerer bare `domene` og standardbiblioteket.
 """
 
+from collections.abc import Sequence
 from datetime import datetime
 from decimal import ROUND_HALF_UP, Decimal
 from zoneinfo import ZoneInfo
 
-from backend.domene import ALDERSGRUPPER, MALER, VIRUS, Kildehenvisning, Uke, Utvalg
+from backend.domene import (
+    ALDERSGRUPPER,
+    ANTALL_UKER_I_PERIODEN,
+    MALER,
+    VIRUS,
+    Gruppetall,
+    Kildehenvisning,
+    Uke,
+    Utvalg,
+)
 
 NORSK_TID = ZoneInfo("Europe/Oslo")
 """Hentetidspunktet vises i norsk tid (AD-5). Lagret tid er UTC."""
@@ -134,3 +144,35 @@ def forskjell(denne: Uke, forrige: Uke) -> str:
     retning = "høyere" if differanse > 0 else "lavere"
     verdi = f"{abs(differanse)}".replace(".", ",")
     return f"{verdi}{HARDT_MELLOMROM}prosentpoeng {retning} enn forrige sesong {tall_}"
+
+
+def periodetekst(uker: Sequence[tuple[int, int]]) -> str:
+    """Perioden i mal 3 som «uke 45–48», eller «uke 48» for én uke (FR-33).
+    Over nyttår står ukenumrene som de er, for eksempel «uke 51–2»."""
+    if not uker:
+        return ""
+    if len(uker) == 1:
+        return f"uke {uker[0][1]}"
+    return f"uke {uker[0][1]}–{uker[-1][1]}"
+
+
+def periode(uker: Sequence[tuple[int, int]]) -> str:
+    """Perioden med antall uker når den er kortere enn 4, for eksempel «uke
+    40–41 (2 uker med tall så langt)» (FR-33)."""
+    tekst = periodetekst(uker)
+    if 0 < len(uker) < ANTALL_UKER_I_PERIODEN:
+        antall = "1 uke" if len(uker) == 1 else f"{len(uker)} uker"
+        tekst += f" ({antall} med tall så langt)"
+    return tekst
+
+
+def gruppelinje(gruppe: Gruppetall) -> str:
+    """Én linje per aldersgruppe i prompten for mal 3, med de samme tallene som
+    tabellen: «0–4 år: 1 234 tester i sum, 56 positive i sum, 4,5 %» (FR-33).
+    En usikker gruppe får «(usikker)» til slutt."""
+    navn = ALDERSGRUPPER[gruppe.aldersgruppe].etikett
+    linje = (
+        f"{navn}: {tall(gruppe.tester)} tester i sum, "
+        f"{tall(gruppe.positive)} positive i sum, {andel(gruppe.andel)}"
+    )
+    return linje + (" (usikker)" if gruppe.usikker else "")

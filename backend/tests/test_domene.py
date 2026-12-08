@@ -49,11 +49,15 @@ def test_aldersgruppekodene_finnes_hos_fhi() -> None:
     assert {g.fhi_kode for g in domene.ALDERSGRUPPER.values()} == koder - {"Ukjent"}
 
 
-def test_mal_1_og_mal_2_finnes() -> None:
-    assert list(domene.MALER) == [1, 2]
+def test_mal_1_mal_2_og_mal_3_finnes() -> None:
+    assert list(domene.MALER) == [1, 2, 3]
     assert domene.MALER[1].tittel == "Andel positive tester uke for uke"
     assert domene.MALER[2].tittel == "Sammenligning av sesonger"
     assert domene.MALER[2].spørsmål == "Sammenlign {virus} denne sesongen med forrige"
+    assert domene.MALER[3].tittel == "Aldersfordeling"
+    assert domene.MALER[3].spørsmål == (
+        "Sammenlign aldersgruppene for {virus} i sesongen {sesong}"
+    )
 
 
 def test_listene_kan_ikke_endres() -> None:
@@ -305,11 +309,12 @@ def test_gyldige_sesonger_kan_være_en_hvilken_som_helst_iterable() -> None:
             None,
             (
                 "Velg en mal: «Vis andel positive tester for influensa i sesongen "
-                "2025/2026» eller «Sammenlign influensa denne sesongen med forrige»."
+                "2025/2026», «Sammenlign influensa denne sesongen med forrige» eller "
+                "«Sammenlign aldersgruppene for influensa i sesongen 2025/2026»."
             ),
         ),
         ("mal", "", "Velg en mal:"),
-        ("mal", "3", "Velg en mal:"),
+        ("mal", "4", "Velg en mal:"),
         ("mal", "01", "Velg en mal:"),
         ("mal", " 1", "Velg en mal:"),
         ("mal", "1.0", "Velg en mal:"),
@@ -354,10 +359,12 @@ def test_meldingen_for_ukjent_mal_viser_spørsmålet_med_gyldige_valg(
     gjentar aldri en ugyldig verdi fra adressen."""
     melding = feilmelding({"mal": "9", "virus": virus, "sesong": sesong})
     assert melding.startswith(
-        f"Velg en mal: «Vis andel positive tester {spørsmål}» eller «Sammenlign "
+        f"Velg en mal: «Vis andel positive tester {spørsmål}», «Sammenlign "
     )
     # Mal 2 har ikke noe sesongvalg, så bare viruset settes inn.
-    assert "denne sesongen med forrige»." in melding
+    assert "denne sesongen med forrige» eller «Sammenlign aldersgruppene for" in melding
+    # Mal 3 har sesongen, som mal 1.
+    assert f"aldersgruppene {spørsmål}»." in melding
     assert "ebola" not in melding
     assert "1999/2000" not in melding
 
@@ -371,8 +378,9 @@ def test_alle_feil_samles_i_én_melding_i_fast_rekkefølge() -> None:
     melding = feilmelding({"alder": "x"})
     assert melding == (
         "Velg en mal: «Vis andel positive tester for viruset du velger i sesongen "
-        "du velger» eller «Sammenlign viruset du velger denne sesongen med "
-        "forrige». "
+        "du velger», «Sammenlign viruset du velger denne sesongen med forrige» "
+        "eller «Sammenlign aldersgruppene for viruset du velger i sesongen du "
+        "velger». "
         "Velg et virus: Influensa, RSV eller SARS-CoV-2. "
         "Velg en sesong: 2024/2025, 2025/2026 eller 2026/2027. "
         "Velg en aldersgruppe: Alle aldersgrupper, 0–4 år, 5–14 år, 15–29 år, "
@@ -465,7 +473,7 @@ def test_nøkkel_er_ulik_for_ulike_utvalg() -> None:
         Utvalg(1, "influensa", "2025/2026", "../x"),
         Utvalg(1, "influensa", "2025/2026\n"),
         Utvalg(1, "influensa", "2026/2025"),
-        Utvalg(3, "influensa", "2025/2026"),
+        Utvalg(4, "influensa", "2025/2026"),
         Utvalg(True, "influensa", "2025/2026"),  # type: ignore[arg-type]
         Utvalg("1", "influensa", "2025/2026"),  # type: ignore[arg-type]
     ],

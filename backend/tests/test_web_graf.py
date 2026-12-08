@@ -390,4 +390,17 @@ def test_app_js_verktøytips_med_tester_positive_og_andel() -> None:
 def test_app_js_mindre_punkter_på_smale_skjermer() -> None:
     kode = (STATIC / "app.js").read_text(encoding="utf-8")
     assert "Math.min(5, Math.max(2, plass / 3))" in kode
-    assert "erTopp(ctx) ? radius(ctx) + 3 : radius(ctx)" in kode
+    # Trekanten for toppuka er litt større enn punktene, men mindre enn før
+    # (Irenes beslutning 8.12.2026).
+    assert kode.count("erTopp(ctx) ? radius(ctx) + 1 : radius(ctx)") == 2
+
+
+def test_app_js_klipper_ikke_toppuka_i_kanten() -> None:
+    """Trekanten for toppuka kuttes ikke når toppuka er første eller siste uke,
+    og etiketten får mindre skrift når den ellers er bredere enn grafen (Irenes
+    beslutning 8.12.2026)."""
+    kode = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert kode.count("clip: false,") == 2
+    assert kode.count("layout: { padding: { right: 8 } },") == 2
+    assert "function passendeSkrift(ctx, tekst, plass, størrelse, familie)" in kode
+    assert "while (s > 9 && ctx.measureText(tekst).width > plass - 4)" in kode

@@ -602,7 +602,17 @@ def test_tabellboksen_holder_skjermlesertekstene_inne() -> None:
 def test_app_js_legger_ikke_etiketter_oppå_hverandre() -> None:
     kode = (Path(web.__file__).parent / "static" / "app.js").read_text(encoding="utf-8")
     assert "const kolliderer = (a) =>" in kode
-    assert "if (inni(b) && !kolliderer(b))" in kode
+    assert "if (!inni(b) || kolliderer(b)) {" in kode
+
+
+def test_app_js_legger_ikke_etiketter_oppå_linjene() -> None:
+    """Etikettene i mal 2 velger en plass som ikke treffer linjene, og får
+    mindre skrift når de ellers er bredere enn grafen (Irenes beslutning
+    8.12.2026)."""
+    kode = (Path(web.__file__).parent / "static" / "app.js").read_text(encoding="utf-8")
+    assert "const linjetreff = (a) =>" in kode
+    assert "const poeng = linjetreff(b) * 40 + avstand;" in kode
+    assert "passendeSkrift(ctx, tekst_, omraade.width, skrift.size, familie)" in kode
 
 
 # --- Rettinger etter kodegjennomgangen ---

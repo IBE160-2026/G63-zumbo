@@ -82,8 +82,10 @@ def kildetekst(kilde: Kildehenvisning) -> str:
 
 
 def endring(fra: Uke, til: Uke) -> str:
-    """Endringen i andel fra uka `fra` til uka `til`: «opp 2,1 prosentpoeng»,
-    «ned 0,4 prosentpoeng» eller «uendret» (FR-30).
+    """Endringen i andel fra uka `fra` til uka `til`, med begge andelene i
+    parentes som i mal 2: «opp 2,1 prosentpoeng (5,3 % mot 3,2 %)», «ned 0,4
+    prosentpoeng (2,8 % mot 3,2 %)» eller «uendret (3,2 % mot 3,2 %)» (FR-30,
+    Irenes beslutning 8.12.2026). Den første andelen er alltid uka `til`.
 
     Regnes av de avrundede andelene, så tallet stemmer med tabellen. Teksten er
     nøytral og sier ikke om endringen er stor (PRD kapittel 8). Mangler en av
@@ -91,12 +93,13 @@ def endring(fra: Uke, til: Uke) -> str:
     """
     if fra.andel is None or til.andel is None:
         return "kan ikke regnes ut"
+    tall_ = f"({andel(til.andel)} mot {andel(fra.andel)})"
     forskjell = avrundet(til.andel) - avrundet(fra.andel)
     if forskjell == 0:
-        return "uendret"
+        return f"uendret {tall_}"
     retning = "opp" if forskjell > 0 else "ned"
     tall = f"{abs(forskjell)}".replace(".", ",")
-    return f"{retning} {tall}{HARDT_MELLOMROM}prosentpoeng"
+    return f"{retning} {tall}{HARDT_MELLOMROM}prosentpoeng {tall_}"
 
 
 def spørsmål(verdi: Utvalg) -> str:

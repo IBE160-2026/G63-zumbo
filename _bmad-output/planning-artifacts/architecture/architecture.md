@@ -206,7 +206,7 @@ fhi-helsedata/
       fhi.py                # hent (httpx) og tolk (ren)
       mellomlager.py        # JSON-filer for FHI-svar og KI-tekster
       kontrollregler.py     # R1–R6, rene funksjoner
-      begreper.py           # sju faste begrepsforklaringer
+      begreper.py           # åtte faste begrepsforklaringer
       ki.py                 # Claude, tre utfall
       prompts/forklaring.md
       tjeneste.py           # setter sammen svaret for et utvalg, lås per utvalg

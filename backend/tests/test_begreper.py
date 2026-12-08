@@ -48,6 +48,7 @@ def test_hver_tekst_har_høyst_tre_setninger(begrep: begreper.Begrep) -> None:
 
 SETNINGSSTARTER = {
     "andel-positive": ["Andel positive viser", "Ble 1 000", "Andelen påvirkes"],
+    "prosentpoeng": ["Forskjellen mellom", "Går andelen fra"],
     "test-og-positiv-prove": ["Tester er antall", "En person telles", "En positiv"],
     "sesong": ["En sesong går", "Det er omtrent", "FHIs egne ukerapporter"],
     "aldersgruppe": ["Du kan se", "Virus rammer", "Jo smalere"],
@@ -57,8 +58,8 @@ SETNINGSSTARTER = {
 }
 """Begynnelsen på hver setning i appens begrepstekster, talt for hånd.
 
-«Ble 1 000 personer», «5 %» og «1. mars 2025» står midt i en setning og er
-de vanskelige tilfellene for `setninger`."""
+«Ble 1 000 personer», «5 %», «2 % til 3 %» og «1. mars 2025» står midt i en
+setning og er de vanskelige tilfellene for `setninger`."""
 
 
 @pytest.mark.parametrize("begrep", BEGREPER, ids=lambda b: b.nøkkel)

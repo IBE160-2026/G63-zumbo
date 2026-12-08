@@ -22,6 +22,9 @@
       {% endif %}
       <p class="kortlenke">Se tallene uke for uke <span aria-hidden="true">→</span></p>
     </a>
+    {#- Egen lenke under kortet, fordi en lenke ikke kan ligge inni en annen
+        (FR-23, Irenes valg av alternativ A 7.12.2026). -#}
+    <p class="sammenlign-lenke"><a href="{{ k.sammenlign }}">Sammenlign med forrige sesong <span aria-hidden="true">→</span></a></p>
   </li>
   {% endfor %}
 </ul>

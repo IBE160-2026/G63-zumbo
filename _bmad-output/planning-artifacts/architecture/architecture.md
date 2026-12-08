@@ -4,7 +4,7 @@ type: architecture-spine
 purpose: build-substrate
 altitude: feature
 paradigm: 'Funksjonell kjerne, imperativt skall (lagdelt monolitt)'
-scope: 'Hele appen i v1: mal 1, mellomlagring, kontrollregler, KI-forklaring, FR-25 og mal 2 som strekkmål'
+scope: 'Hele appen i v1: mal 1, mellomlagring, kontrollregler, KI-forklaring, FR-25, mal 2 og mal 3 (endret 7. desember 2026: Irenes beslutning)'
 status: final
 created: '2026-11-20'
 updated: '2026-11-20'
@@ -136,6 +136,7 @@ Pilen betyr «kan importere». Kjernemodulene (`domene`, `sesong`, fhi-tolking, 
   - `GET /resultat` med utvalget som query-parametre (`mal`, `virus`, `sesong`, `alder`) er resultatsiden. Den viser viruset, et skjema der sesong og aldersgruppe kan endres (mal og virus følger med som skjulte felt), resultatet og en lenke tilbake til forsiden. Uten parametre sendes brukeren til `/`. Ugyldige parametre gir en norsk melding og ingen henting (FR-5). Validering skjer bare i `domene.Utvalg.fra_parametre`.
   - `GET /` med minst ett av parametrene for et utvalg (gamle adresser fra før 25. november 2026) svarer med `301` til `GET /resultat` med den samme query-strengen, så gamle lenker virker.
   - `GET /forklaring` med samme parametre returnerer et HTML-fragment med KI-forklaringen. `app.js` henter det etter at siden er vist og setter det inn i forklaringsområdet. Området har `aria-live="polite"` og inneholder «Forklaringen lages …» fra start (FR-20). Hvis kallet feiler (nettverksfeil eller annen status enn 200), setter `app.js` inn FR-22-meldingen «forklaringen kunne ikke lages akkurat nå». Teksten legges av malen i et `data-feiltekst`-attributt på området, slik at alle faste tekster står i malene og ikke i JavaScript.
+  - `GET /sammenlign` med `virus` og `alder` er siden for mal 2 (FR-23). Den henter denne og forrige sesong som to utvalg i mal 1 med `tjeneste.svar`, så mellomlageret og FR-8 virker som før. `GET /forklaring` og `POST /hent-nyeste` godtar `mal=2`. *Lagt til 7. desember 2026: Irenes beslutning.*
   - `POST /hent-nyeste` (skjema med samme felt) henter på nytt uten mellomlagring og svarer med `303` til `GET /resultat` for samme utvalg. `app.js` deaktiverer knappen når skjemaet sendes. I `tjeneste` sørger en lås per utvalg for at samtidige forespørsler deler ett kall til FHI.
   - Brukeren ser aldri tekniske feilkoder. `FhiUtilgjengelig` gir FR-8-meldingen, med eller uten lagrede tall.
 - **Begrunnelse:** Graf og tabell vises innen 5 sekunder selv om KI-en er treg (NFR-2). Mønsteret med POST og omdirigering gjør at FR-25-knappen ikke sendes på nytt hvis brukeren oppdaterer siden.
@@ -144,7 +145,7 @@ Pilen betyr «kan importere». Kjernemodulene (`domene`, `sesong`, fhi-tolking, 
 
 - **Binds (gjelder):** `tests/`; NFR-10, SM-1, SM-2, SM-3
 - **Prevents (hindrer):** at en test gjør et ekte kall mot FHI eller Claude og blir treg, ustabil eller koster penger.
-- **Rule (regel):** `pytest` kjøres med `pytest-socket` (`--disable-socket`), slik at alle nettverkskall feiler. HTTP mot FHI mockes med `respx` og svar fra `tests/fixtures/fhi/`. KI testes med en falsk klient og tekster fra `tests/fixtures/ki/`. Konstruerte data for grensetilfellene i R1–R5 ligger i `tests/fixtures/konstruert/`. Testsettet med 10 spørsmål (SM-1–SM-3) har fasit hentet manuelt fra FHI i `tests/fixtures/testsett/`, med hentedato i hver fil. Testene laster aldri `.env`. De lager `Innstillinger` direkte, uten nøkkel og med `CACHE_DIR` lik `tmp_path`, og overstyrer `les_innstillinger` i app-testene. `ruff check` og `ruff format --check` skal bestå før commit.
+- **Rule (regel):** `pytest` kjøres med `pytest-socket` (`--disable-socket`), slik at alle nettverkskall feiler. HTTP mot FHI mockes med `respx` og svar fra `tests/fixtures/fhi/`. KI testes med en falsk klient og tekster fra `tests/fixtures/ki/`. Konstruerte data for grensetilfellene i R1–R6 ligger i `tests/fixtures/konstruert/`. Testsettet med 10 spørsmål (SM-1–SM-3) har fasit hentet manuelt fra FHI i `tests/fixtures/testsett/`, med hentedato i hver fil. Testene laster aldri `.env`. De lager `Innstillinger` direkte, uten nøkkel og med `CACHE_DIR` lik `tmp_path`, og overstyrer `les_innstillinger` i app-testene. `ruff check` og `ruff format --check` skal bestå før commit.
 - **Begrunnelse:** Med nettsperre kan ingen test ved et uhell ringe ut, slik NFR-10 krever. Fixturene er samme format som cachen (AD-4), så vi trenger bare én tolker.
 
 ### AD-11 — Kjøring lokalt og valgfritt på Vercel `[ADOPTED]`
@@ -159,12 +160,12 @@ Pilen betyr «kan importere». Kjernemodulene (`domene`, `sesong`, fhi-tolking, 
 | Tema | Konvensjon |
 | --- | --- |
 | Navn | Moduler, funksjoner og dataklasser på norsk etter begrepene i PRD kapittel 3 (`Utvalg`, `Uke`, `Dataserie`, `kontrollregler.vurder`). Ord fra rammeverk og biblioteker beholdes på engelsk. |
-| Regelutslag | `kontrollregler.vurder(serie) -> list[Regelutslag]`. `Regelutslag` har `regel` (`"R1"`–`"R5"`) og en ferdig setning på enkel norsk med de faktiske tallene, for eksempel «6 av 20 uker har færre enn 30 tester». Tom liste betyr ingen varsel. Mal 2 kaller `vurder` én gang per sesong (FR-24). |
+| Regelutslag | `kontrollregler.vurder(serie) -> list[Regelutslag]`. `Regelutslag` har `regel` (`"R1"`–`"R6"`, R6 lagt til 7. desember 2026: Irenes beslutning) og en ferdig setning på enkel norsk med de faktiske tallene, for eksempel «6 av 20 uker har færre enn 30 tester». Tom liste betyr ingen varsel. Mal 2 kaller `vurder` én gang per sesong (FR-24). |
 | Kildehenvisning | Lages bare av `domene.kildehenvisning(tabell, hentet)` og brukes både under grafen og ved KI-forklaringen (FR-12, FR-20). |
 | Tall og datoer | Andel vises med én desimal og komma («20,8 %»), og store tall med mellomrom som tusenskille. Uker vises som «uke 50». Hentetidspunkt vises som «20.11.2026 kl. 14:05». Formateringen står bare i `formatering`, en ren modul som `web` bruker som Jinja2-filtre og `ki` bruker når prompten fylles ut, slik at KI-en får ukene slik de står i tabellen. *Endret 24. november 2026: story 4.3, Irenes beslutning på #23.* |
 | Feil | Skallet fanger feil ved grensen: `FhiUtilgjengelig` i `tjeneste`, KI-utfall i `ki`. Rutene i `web` viser bare faste norske tekster. Tekniske detaljer går til logg (`logging`, nivå INFO). |
 | Konfigurasjon | Bare `config.py` leser miljøvariabler, og bare via `les_innstillinger()`: `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `CACHE_DIR`, `VERCEL`. Alle har standardverdier eller kan mangle. |
-| Faste tekster | Begrepsforklaringer i `begreper.py` (FR-13). Feil- og varseltekster i malene. KI-prompt i `prompts/forklaring.md`. Ingen tekst lages av KI utenom forklaringen. |
+| Faste tekster | Begrepsforklaringer i `begreper.py` (FR-13). Feil- og varseltekster i malene. KI-prompt i `prompts/forklaring.md` (mal 1) og `prompts/forklaring-mal2.md` (mal 2, lagt til 7. desember 2026: Irenes beslutning). Ingen tekst lages av KI utenom forklaringen. |
 
 ## 5. Stack
 
@@ -205,10 +206,11 @@ fhi-helsedata/
       sesong.py             # ISO-uker, sesonger, er_utdatert (AD-5)
       fhi.py                # hent (httpx) og tolk (ren)
       mellomlager.py        # JSON-filer for FHI-svar og KI-tekster
-      kontrollregler.py     # R1–R5, rene funksjoner
-      begreper.py           # sju faste begrepsforklaringer
+      kontrollregler.py     # R1–R6, rene funksjoner
+      begreper.py           # åtte faste begrepsforklaringer
       ki.py                 # Claude, tre utfall
       prompts/forklaring.md
+      prompts/forklaring-mal2.md   # mal 2, lagt til 7.12.2026
       tjeneste.py           # setter sammen svaret for et utvalg, lås per utvalg
       web.py                # FastAPI-app og ruter
       templates/            # base.html, index.html, _forklaring.html
@@ -216,7 +218,7 @@ fhi-helsedata/
     tests/
       fixtures/fhi/         # lagrede FHI-svar (SM-1, SM-2)
       fixtures/ki/          # lagrede KI-svar (SM-4)
-      fixtures/konstruert/  # grensetilfeller R1–R5 (SM-3)
+      fixtures/konstruert/  # grensetilfeller R1–R6 (SM-3)
       fixtures/testsett/    # fasit for de 10 testspørsmålene (SM-1–SM-3)
       test_*.py
 ```
@@ -255,9 +257,9 @@ sequenceDiagram
 | FR-9–FR-11 (graf, usikre uker, tabell) | `templates/`, `static/app.js` | AD-8 |
 | FR-12 (kildehenvisning), SM-2 | `domene` | AD-2, konvensjon «Kildehenvisning» |
 | FR-13 (begrepsforklaringer) | `begreper`, `templates/` | AD-8 |
-| FR-14–FR-19 (R1–R5 og varsel), SM-3 | `kontrollregler`, `templates/` | AD-1, AD-3, konvensjon «Regelutslag» |
+| FR-14–FR-19, FR-29 (R1–R6 og varsel), SM-3 | `kontrollregler`, `templates/` | AD-1, AD-3, konvensjon «Regelutslag» |
 | FR-20–FR-22 (KI-forklaring), SM-4 | `ki`, `prompts/` | AD-6, AD-7, AD-9 |
-| FR-23, FR-24 (mal 2, strekkmål) | `tjeneste` (to serier), `kontrollregler` per sesong, `app.js` | AD-3, AD-8 |
+| FR-23, FR-24 (mal 2, med i v1, endret 7. desember 2026: Irenes beslutning) | `tjeneste` (to serier), `kontrollregler` per sesong, `app.js` | AD-3, AD-8 |
 | FR-25 (hente nyeste tall nå) | `web` (`POST /hent-nyeste`), `tjeneste`, `app.js` | AD-5, AD-7, AD-9 |
 | FR-26, FR-27 (chatbot-teksten, forside med viruskort) | `web` (`GET /`, `GET /resultat`), `templates/`, `static/style.css` | AD-8, AD-9 |
 | NFR-1, NFR-9 (uten nøkkel, nøkler utenfor repoet) | `config`, `ki` | AD-6 |
@@ -275,5 +277,5 @@ sequenceDiagram
 | De 10 spørsmålene i testsettet og fasiten | PRD åpent spørsmål 3. Hentes manuelt fra FHI før SM-1-testene skrives. |
 | `max_tokens`, `effort` og tidsgrense for Claude | Innstillinger inne i `ki.py`. Påvirker ingen andre moduler. |
 | Nøyaktig `[tool.vercel]`-oppsett og hvilke Python-versjoner Vercel støtter | Vercel er valgfritt. Sjekkes den dagen vi publiserer. |
-| Fyrtårnsystemet, mal 3 og mal 4 | Utenfor v1 (PRD kapittel 9). `domene` og `fhi` kan utvides uten å endre reglene. |
+| Fyrtårnsystemet og mal 4 | Utenfor v1 (PRD kapittel 9). Mal 3 er med i v1, men innholdet er ikke bestemt (endret 7. desember 2026: Irenes beslutning). `domene` og `fhi` kan utvides uten å endre reglene. |
 | Opprydding i gamle cachefiler | Filene er små, og `/tmp` på Vercel tømmes uansett. Tas opp hvis mappen blir stor. |

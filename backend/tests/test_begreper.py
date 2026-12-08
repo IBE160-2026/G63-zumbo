@@ -1,6 +1,6 @@
 """Tester for de faste begrepsforklaringene (story 3.6, FR-13).
 
-Tekstene er Irenes fra story 3.5 (issue #19). Testene sjekker at alle sju
+Tekstene er Irenes fra story 3.5 (issue #19). Testene sjekker at alle åtte
 finnes, at hver har høyst tre setninger, og at modulen hører til den rene
 kjernen.
 """
@@ -17,6 +17,7 @@ from backend.begreper import BEGREPER, TYNT_DATAGRUNNLAG
 
 NAVN = [
     "Andel positive",
+    "Prosentpoeng",
     "Test og positiv prøve",
     "Sesong",
     "Aldersgruppe",
@@ -24,7 +25,7 @@ NAVN = [
     "MSIS",
     "For tynt datagrunnlag",
 ]
-"""De sju begrepene i FR-13, i samme rekkefølge."""
+"""De åtte begrepene i FR-13, i samme rekkefølge."""
 
 
 def setninger(tekst: str) -> int:
@@ -36,7 +37,7 @@ def setninger(tekst: str) -> int:
     return len(re.findall(r"[.!?](?=$|\s+[A-ZÆØÅ«])", tekst.strip()))
 
 
-def test_alle_sju_begrepene_finnes() -> None:
+def test_alle_åtte_begrepene_finnes() -> None:
     assert [b.navn for b in BEGREPER] == NAVN
 
 
@@ -62,6 +63,15 @@ def test_nøklene_er_unike_og_gyldige_som_html_id() -> None:
 def test_varselets_begrep_finnes() -> None:
     begrep = next(b for b in BEGREPER if b.nøkkel == TYNT_DATAGRUNNLAG)
     assert begrep.navn == "For tynt datagrunnlag"
+
+
+def test_prosentpoeng_har_irenes_tekst() -> None:
+    """Teksten er Irenes, ordrett (beslutning 8.12.2026)."""
+    tekst = next(b.tekst for b in BEGREPER if b.navn == "Prosentpoeng")
+    assert tekst == (
+        "Forskjellen mellom to prosenttall. Går andelen fra 2 % til 3 %, er det "
+        "opp 1 prosentpoeng."
+    )
 
 
 def test_overvåkingstype_nevner_klinisk_praksis_og_fyrtårnsystemet() -> None:

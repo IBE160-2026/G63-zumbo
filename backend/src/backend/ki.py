@@ -17,7 +17,7 @@ tydeligere for KI-en (Irenes beslutning før merge av PR #66).
 import hashlib
 import json
 import logging
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -26,12 +26,46 @@ from typing import Any
 import anthropic
 
 from backend.config import Innstillinger
-from backend.domene import Dataserie, Kildehenvisning, Regelutslag, Uke
-from backend.formatering import andelstekst, kildetekst, tall, uke, utvalgstekst
+from backend.domene import (
+    ALDERSGRUPPER,
+    VIRUS,
+    Dataserie,
+    Kildehenvisning,
+    Regelutslag,
+    Uke,
+)
+from backend.formatering import (
+    andelstekst,
+    avrundet,
+    kildetekst,
+    tall,
+    uke,
+    utvalgstekst,
+)
 
 logger = logging.getLogger(__name__)
 
 PROMPT = Path(__file__).parent / "prompts" / "forklaring.md"
+PROMPT_MAL2 = Path(__file__).parent / "prompts" / "forklaring-mal2.md"
+"""Prompten for mal 2 (FR-23). Egen fil, så prompten for mal 1 er uendret
+(Irenes beslutning 7.12.2026)."""
+
+INFLUENSA_UTBRUDD = 10
+"""FHIs utbruddsgrense for influensa: 10 % positive av testede (FR-23)."""
+
+RETNING_INFLUENSA = (
+    "Andelen positive for influensa i sesongen {sesong} har ikke vært 10 % eller "
+    "mer i noen uke ennå. Usikre uker er ikke tatt med. Ikke skriv at andelen i "
+    "denne sesongen går opp eller ned. Beskriv bare tallene."
+)
+RETNING_FÅ_UKER = (
+    "Sesongen {sesong} har bare {uker} med tall. Ikke skriv noe om retning i "
+    "denne sesongen, for eksempel at andelen går opp eller ned, før sesongen har "
+    "minst {minst} uker med tall. Beskriv bare tallene."
+)
+RETNING_FRI = "Du kan beskrive om andelen i sesongen {sesong} går opp eller ned."
+"""Tekstene til regelen om retning i prompten for mal 2 (FR-23, Irenes beslutning
+7.12.2026). Koden velger én av dem i `retningsregel`."""
 
 MAKS_TOKENS = 4096
 """Forklaringen er høyst 120 ord. Resten gir plass til tenkingen, som er på som
@@ -106,6 +140,48 @@ def _mal() -> str:
     return PROMPT.read_text(encoding="utf-8")
 
 
+@cache
+def _mal2() -> str:
+    return PROMPT_MAL2.read_text(encoding="utf-8")
+
+
+def retningsregel(denne: Dataserie, pågår: bool, minste_uker: int) -> str:
+    """Regelen om retning for sesongen som pågår i mal 2 (FR-23, Irenes
+    beslutning 7.12.2026).
+
+    - Influensa: ingen retning så lenge ingen uke har hatt 10 % eller mer (FHIs
+      utbruddsgrense, ECDC om trender på basisnivå). Usikre uker teller ikke,
+      og andelen sjekkes avrundet til én desimal, slik tabellen viser den
+      (Irenes beslutning 8.12.2026).
+    - RSV og SARS-CoV-2: ingen retning før sesongen har minst 3 uker med tall,
+      samme grense og samme telling som R4 (uker som ikke er manglende).
+
+    Er sesongen avsluttet (`pågår` er usann), gjelder ingen av grensene.
+    `minste_uker` er grensen i R4, som `tjeneste` sender med, så `ki` ikke
+    importerer `kontrollregler` (arkitektur §2).
+    """
+    sesongnavn = denne.utvalg.sesong
+    if not pågår:
+        return RETNING_FRI.format(sesong=sesongnavn)
+    if denne.utvalg.virus == "influensa":
+        høyest = max(
+            (
+                avrundet(u.andel)
+                for u in denne.uker
+                if u.andel is not None and not u.usikker
+            ),
+            default=0,
+        )
+        if høyest < INFLUENSA_UTBRUDD:
+            return RETNING_INFLUENSA.format(sesong=sesongnavn)
+        return RETNING_FRI.format(sesong=sesongnavn)
+    med_tall = sum(1 for u in denne.uker if not u.manglende)
+    if med_tall < minste_uker:
+        uker = "1 uke" if med_tall == 1 else f"{med_tall} uker"
+        return RETNING_FÅ_UKER.format(sesong=sesongnavn, uker=uker, minst=minste_uker)
+    return RETNING_FRI.format(sesong=sesongnavn)
+
+
 def lag_prompt(
     serie: Dataserie, regelutslag: Iterable[Regelutslag], kilde: Kildehenvisning
 ) -> str:
@@ -121,6 +197,91 @@ def lag_prompt(
         regelutslag="\n".join(f"- {r.tekst}" for r in regelutslag),
         kildehenvisning=kildetekst(kilde),
     )
+
+
+def lag_prompt_sammenligning(
+    sesonger: Sequence[tuple[Dataserie, Sequence[Regelutslag]]],
+    kilder: Sequence[Kildehenvisning | None],
+    pågår: bool,
+    minste_uker: int,
+) -> str:
+    """Fyller ut prompten for mal 2: denne sesongen og forrige (FR-23, Irenes
+    beslutning 7.12.2026).
+
+    Prompten i `prompts/forklaring-mal2.md` har reglene fra mal 1 og fire regler
+    for sammenligningen. Ukene står i én blokk per sesong med samme linjer som i
+    mal 1, hvert regelutslag sier hvilken sesong det gjelder (FR-24), og regelen
+    om retning er valgt av `retningsregel`.
+    """
+    if len(sesonger) != 2:
+        raise ValueError("mal 2 trenger nøyaktig to sesonger")
+    (denne, _), (forrige, _) = sesonger
+    u = denne.utvalg
+    alder = ALDERSGRUPPER[u.aldersgruppe].etikett
+    utvalg = (
+        f"{VIRUS[u.virus].navn}, {alder[0].lower()}{alder[1:]}: denne sesongen "
+        f"({denne.utvalg.sesong}) sammenlignet med forrige sesong "
+        f"({forrige.utvalg.sesong}), uke for uke fra uke 40"
+    )
+    uker = "\n\n".join(
+        f"Sesongen {serie.utvalg.sesong}:\n"
+        + "\n".join(ukelinje(x) for x in serie.uker)
+        for serie, _ in sesonger
+    )
+    regelutslag = "\n".join(
+        f"- Sesongen {serie.utvalg.sesong}: {r.tekst}"
+        for serie, utslag in sesonger
+        for r in utslag
+    )
+    return _mal2().format(
+        retningsregel=retningsregel(denne, pågår, minste_uker),
+        utvalg=utvalg,
+        uker=uker,
+        regelutslag=regelutslag,
+        # Kilden for hver sesong, med hver sin hentetid.
+        kildehenvisning="\n".join(
+            f"Sesongen {serie.utvalg.sesong}: {kildetekst(kilde)}"
+            for (serie, _), kilde in zip(sesonger, kilder, strict=True)
+            if kilde is not None
+        ),
+    )
+
+
+def nøkkel_sammenligning(
+    sesonger: Sequence[tuple[Dataserie, Sequence[Regelutslag]]],
+    prompt: str,
+    modell: str,
+) -> str:
+    """Nøkkelen til en lagret forklaring for mal 2 (AD-7). Som `nøkkel`, men med
+    begge sesongene, `mal: 2` og hele den utfylte prompten, så også regelen om
+    retning og tekstene rundt tallene er med. Hentetidspunktet står i prompten
+    for mal 2, så en ny henting gir ny forklaring."""
+    innhold = {
+        "mal": 2,
+        "sesonger": [_innhold(s, r) for s, r in sesonger],
+        "prompt": prompt,
+        "ukeformat": UKEFORMAT,
+        "modell": modell,
+    }
+    kanonisk = json.dumps(
+        innhold, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+    )
+    return hashlib.sha256(kanonisk.encode("utf-8")).hexdigest()
+
+
+def _innhold(serie: Dataserie, regelutslag: Iterable[Regelutslag]) -> dict[str, Any]:
+    """Utvalget, ukene og regelutslagene for én sesong i nøkkelen (AD-7)."""
+    u = serie.utvalg
+    return {
+        "utvalg": {
+            "mal": u.mal,
+            "virus": u.virus,
+            "sesong": u.sesong,
+            "aldersgruppe": u.aldersgruppe,
+        },
+        "uker": [[x.år, x.ukenummer, x.tester, x.positive] for x in serie.uker],
+        "regelutslag": [[r.regel, r.tekst] for r in regelutslag],
+    }
 
 
 def nøkkel(serie: Dataserie, regelutslag: Iterable[Regelutslag], modell: str) -> str:
@@ -184,11 +345,27 @@ def forklar(
     `ny_klient` er `anthropic.Anthropic` når den er `None`. Testene sender inn
     en falsk klient og kaller aldri Claude på ekte (AD-10).
     """
+    if not innstillinger.anthropic_api_key:
+        return ManglerNøkkel()
+    try:
+        prompt = lag_prompt(serie, regelutslag, kilde)
+    except Exception as feil:  # noqa: BLE001 – forklar skal aldri kaste (AD-6)
+        logger.info("KI-forklaringen feilet: %s", type(feil).__name__)
+        return KiFeil()
+    return forklar_prompt(prompt, innstillinger, ny_klient)
+
+
+def forklar_prompt(
+    prompt: str,
+    innstillinger: Innstillinger,
+    ny_klient: Callable[..., Any] | None = None,
+) -> Utfall:
+    """Sender en ferdig utfylt prompt til Claude. Brukes av `forklar` (mal 1)
+    og av forklaringen for mal 2. Virker ellers som `forklar`, og kaster ikke."""
     nøkkel = innstillinger.anthropic_api_key
     if not nøkkel:
         return ManglerNøkkel()
     try:
-        prompt = lag_prompt(serie, regelutslag, kilde)
         # `with` lukker forbindelsene til klienten etter hvert kall.
         with (ny_klient or anthropic.Anthropic)(
             api_key=nøkkel, timeout=TIDSGRENSE, max_retries=FORSØK_PÅ_NYTT

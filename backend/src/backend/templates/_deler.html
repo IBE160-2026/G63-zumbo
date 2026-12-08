@@ -1,0 +1,100 @@
+{#- Delene som resultatsiden for mal 1 og siden for mal 2 har felles.
+    Brukes med `{% from "_deler.html" import … %}`. -#}
+
+{#- Knappen «Hent nyeste tall nå» med teksten om torsdag (FR-25, AD-9). -#}
+{% macro hent_nyeste(mal, virus, sesong, alder) %}
+  <form method="post" action="/hent-nyeste" class="hent-nyeste">
+    <p class="publisering">FHI publiserer nye tall hver torsdag.</p>
+    <input type="hidden" name="mal" value="{{ mal }}">
+    <input type="hidden" name="virus" value="{{ virus }}">
+    <input type="hidden" name="sesong" value="{{ sesong }}">
+    <input type="hidden" name="alder" value="{{ alder }}">
+    <p><button type="submit" data-ventetekst="Henter nyeste tall …">Hent nyeste tall nå</button></p>
+  </form>
+{% endmacro %}
+
+{#- Fanene har korte navn som får plass på 375 px. Hele spørsmålet står som
+    overskrift under fanene (FR-1, Irenes beslutning 7.12.2026). -#}
+{% macro faner_og_sporsmal(faner, sporsmal) %}
+<nav class="faner" aria-label="Spørsmål">
+  <ul>
+    {% for navn, adresse, aktiv in faner %}
+    <li><a href="{{ adresse }}"{% if aktiv %} aria-current="page"{% endif %}>{{ navn }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% if sporsmal %}
+<h2 class="sporsmal">{{ sporsmal }}</h2>
+{% endif %}
+{% endmacro %}
+
+{#- På smal skjerm viser app.js bare de siste ukene og denne knappen.
+    Uten JavaScript vises alle ukene og ingen knapp (FR-11). -#}
+{% macro alle_uker(tekst="Tabellen viser de siste {antall} av {alle} ukene.") %}
+  <p class="alle-uker" hidden>
+    <span class="alle-uker-status" data-tekst="{{ tekst }}"></span>
+    <button type="button" aria-controls="tabell" aria-expanded="false" data-vis="Vis alle ukene" data-skjul="Vis bare de siste ukene">Vis alle ukene</button>
+  </p>
+{% endmacro %}
+
+{#- Faste lenker til FHI (FR-28). Appen henter ikke innhold fra sidene.
+    Den siste lenken er siden om viruset i Smittevernhåndboka. -#}
+{% macro les_mer(fhi_lenker) %}
+<section class="fhi-lenker" aria-labelledby="fhilenketittel">
+  <h2 id="fhilenketittel">Les mer hos FHI</h2>
+  <ul>
+    {% for lenke in fhi_lenker %}
+    <li>
+      <a href="{{ lenke.adresse }}">{{ lenke.tekst }}</a> <span class="lenkedomene">(fhi.no)</span>
+      {%- if lenke.merknad %}
+      <span class="lenkemerknad">{{ lenke.merknad }}</span>
+      {%- endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endmacro %}
+
+{#- Lenke for å åpne siden på telefonen (FR-31). «Del lenken» bruker
+    telefonens delemeny eller kopierer lenken, og vises bare med JavaScript. -#}
+{% macro telefon(delelenke, lokal, tittel) %}
+<section class="delelenke" aria-labelledby="deletittel">
+  <h2 id="deletittel">Åpne siden på telefonen</h2>
+  <p>Send lenken til deg selv, så kan du åpne den samme siden på telefonen.</p>
+  <p class="deleadresse"><a href="{{ delelenke }}">{{ delelenke|med_brytepunkter }}</a></p>
+  {% if lokal %}
+  <p class="delemerknad">Denne lenken virker bare på maskinen appen kjører på. README forklarer hvordan du åpner appen på telefonen.</p>
+  {% endif %}
+  <p><button type="button" class="del-knapp" hidden data-lenke="{{ delelenke }}" data-tittel="{{ tittel }}" data-kopiert="Lenken er kopiert." data-feil="Lenken kunne ikke kopieres. Kopier adressen over.">Del lenken</button></p>
+  <p class="delestatus" aria-live="polite"></p>
+</section>
+{% endmacro %}
+
+{% macro hva_betyr(begreper) %}
+<section class="begreper" aria-labelledby="begrepstittel">
+  <h2 id="begrepstittel">Hva betyr ordene?</h2>
+  {% for begrep in begreper %}
+  <details id="{{ begrep.html_id }}">
+    <summary>{{ begrep.navn }}</summary>
+    <p>{{ begrep.tekst }}</p>
+  </details>
+  {% endfor %}
+</section>
+{% endmacro %}
+
+{#- Området app.js setter KI-forklaringen inn i (FR-20, AD-9). -#}
+{% macro forklaring(adresse) %}
+{% from "_ki_tekster.html" import ki_feil, uten_javascript %}
+<section class="forklaring" aria-labelledby="forklaringstittel">
+  <h2 id="forklaringstittel">Forklaring</h2>
+  <div id="forklaring" class="forklaringsfelt" aria-live="polite" data-adresse="{{ adresse }}" data-feiltekst="{{ ki_feil }}">
+    <p>Forklaringen lages …</p>
+  </div>
+  <noscript><p>{{ uten_javascript }}</p></noscript>
+</section>
+{% endmacro %}
+
+{#- Chart.js fra CDN med integrity-sjekk (AD-8). -#}
+{% macro chart_js() %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js" integrity="sha384-Emf5ZVIUiarAdhkgtqK+5/Z5qIvM6QoVrS+qAVtfyZVuD5lIHrac0me485+Antp0" crossorigin="anonymous" defer></script>
+{% endmacro %}

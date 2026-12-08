@@ -15,6 +15,12 @@
 
 Alle filer er lastet ned fra statistikk.fhi.no 1.12.2026 (Statistikk per sykdomstilfelle, Non-Sentinel). FHI sist oppdatert 26.11.2026. Utregningene står fra rad 30 i hver av de fem xlsx-filene i fasit-inn/. Radene over er FHIs tall, uendret.
 
+## Mal 2, influensa
+
+- Mal 2, influensa: influensa-alle-2026-12-03.xlsx, lastet ned 8.12.2026 fra https://statistikk.fhi.no/msis/FE9fQP5CQ39vgd2fX220tMYlFPdcsRvV (Statistikk per sykdomstilfelle, Non-Sentinel, sist oppdatert 3.12.2026). Utregningene står fra rad 70: hjelpetabellen i A–F og nøkkeltallene i H71–J81. Alle 11 nøkkeltall stemmer med appen. Første sikre uke over 10 % i 2026/2027 er uke 47.
+
+Fila er fasiten for den lagrede KI-forklaringen for influensa i mal 2 (`backend/tests/fixtures/ki/mal2/03-influensa-…md`) og for API-svarene `backend/tests/fixtures/fhi/mal2-influensa-…json`, som er fra samme FHI-oppdatering. Claude sammenlignet alle 42 uker (2025-w40 – 2026-w20 og 2026-w40 – 2026-w48) med API-svarene 8.12.2026: positive A + B, testede, andel, avrundet andel og sikker uke var like i alle.
+
 ## Funn
 
 - FHI teller testene på tre måter. «Statistikk per sykdomstilfelle» teller personer per uke, og det er det appen bruker. Statusrapportens tabell 2 teller PCR-analyser og har høyere tall (uke 5 2026: 9 126 mot 8 403). «Testaktivitet per agens» under «per laboratorietest» teller tester og utelater prøver med ukjent fylke.

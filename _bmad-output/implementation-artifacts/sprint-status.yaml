@@ -76,9 +76,10 @@ development_status:
   4-6-hente-nyeste-tall-nå: done
   epic-4-retrospective: optional
 
-  epic-5: backlog
+  epic-5: in-progress
   5-1-brukertesting-med-fem-personer-irene: backlog
-  5-2-skrive-om-ord-etter-brukertestingen: backlog
+  5-2-skrive-om-ord-etter-brukertestingen: in-progress
+  5-3-brukeropplevelse-på-telefon-mal-1: review
   epic-5-retrospective: optional
 
   epic-6: done
@@ -95,8 +96,8 @@ development_status:
   7-6-endelig-readme-testet-fra-en-ny-klone: backlog
   epic-7-retrospective: optional
 
-  epic-8: backlog
-  8-1-mal-2-to-sesonger-og-kontrollregler-per-sesong-strekkmål: backlog
-  8-2-mal-2-graf-og-tabell-strekkmål: backlog
+  epic-8: in-progress
+  8-1-mal-2-to-sesonger-og-kontrollregler-per-sesong-strekkmål: review
+  8-2-mal-2-graf-og-tabell-strekkmål: review
   8-3-publisere-på-vercel-valgfritt: backlog
   epic-8-retrospective: optional

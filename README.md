@@ -92,6 +92,14 @@ Vil du åpne appen på en telefon på samme Wi-Fi, for eksempel i en brukertest,
 
 Vent til terminalen skriver `Application startup complete`, og åpne så http://127.0.0.1:8000 i nettleseren. Er port 8000 i bruk, legger du til `--port 8002` og åpner http://127.0.0.1:8002. Forsiden på `/` viser ett kort per virus med andelen positive i siste uke med tall. Trykk på et kort for å åpne resultatsiden på `/resultat`, der du kan endre sesong og aldersgruppe. Gamle adresser med valg (`/?mal=…`) sendes videre til `/resultat`. Appen starter uten `.env`. `--reload` starter appen på nytt når koden endres. Stopp den med Ctrl+C. Første gang tar forsiden et sekund eller to, fordi tallene hentes fra FHI. Det krever nett.
 
+### Åpne appen på telefonen
+
+Lenken under «Åpne siden på telefonen» virker bare på telefonen når appen kan nås fra den. Start appen slik at den lytter på nettverket, fra `backend/`:
+
+    uv run uvicorn backend.web:app --host 0.0.0.0 --port 8000
+
+Finn maskinens adresse på det lokale nettverket (på Mac: `ipconfig getifaddr en0`), og åpne `http://<adressen>:8000` på PC-en. Lenken på resultatsiden peker da dit, og den kan sendes til en telefon på samme wifi. Med `--host 0.0.0.0` kan alle på samme nettverk åpne appen, så bruk det bare på et nettverk du stoler på. Åpner du appen på http://127.0.0.1:8000, sier siden at lenken bare virker på maskinen appen kjører på.
+
 ### KI-nøkkel er valgfri
 
 `.env` er valgfri. Appen virker uten KI-nøkkel: alt unntatt KI-forklaringen virker. Vil du ha KI-forklaringen, trenger du en nøkkel fra [Anthropic Console](https://console.anthropic.com/). Kopier `.env.example` til `.env` i reporoten (mappen over `backend/`) og fyll inn `ANTHROPIC_API_KEY`. Fra reporoten:

@@ -12,6 +12,9 @@ Appen viser hvor stor andel av testene for influensa, RSV og koronavirus (SARS-C
 
 - Forsiden har ett kort per virus med andelen positive i den siste uka med tall.
 - Et klikk på et kort åpner siden for viruset. Der kan du velge sesong og aldersgruppe og se en graf, en tabell, korte forklaringer av ordene og en kildehenvisning.
+- Siden har to faner: «Uke for uke» (mal 1) viser én sesong, og «Mot i fjor» (mal 2) viser sesongen som pågår mot forrige sesong i samme graf og tabell. Mal 2 åpnes også med lenken «Sammenlign med forrige sesong» under hvert kort på forsiden.
+- Over grafen står nøkkeltall: den høyeste andelen, siste uke med tall og endringen i prosentpoeng, med begge andelene i parentes, for eksempel «opp 3,7 prosentpoeng (14,8 % mot 11,1 %)». «Prosentpoeng» er forklart i «Hva betyr ordene?».
+- På telefon er tabellen kortere, med knappen «Vis alle ukene», og siden har en lenke for å åpne den samme siden på telefonen.
 - Hver virusside har en boks «Les mer hos FHI» med faste lenker til FHIs rapporter og Smittevernhåndboka. Appen henter ikke innhold fra sidene (FR-28).
 - Appen sier fra med et varsel når tallene er for usikre til å trekke konklusjoner, og forklarer hvorfor. Reglene for varselet står i koden (`kontrollregler.py`), ikke i KI-en.
 - En kort forklaring med enkle ord skrives av KI (Claude) hvis du har en KI-nøkkel. Uten nøkkel virker alt annet.
@@ -35,7 +38,7 @@ Tallene er ukentlige for hele landet fra uke 40 i 2024, fra vanlig klinisk praks
 - Tester er personer som ble testet den uka. En person telles bare én gang per uke, men kan telles igjen en annen uke. Derfor kan tester fra flere uker ikke legges sammen til et antall personer.
 - Appen er ikke en offisiell kilde, gir ingen råd om smittevern og spår ikke hvordan smitten vil utvikle seg.
 - Appen kjøres lokalt. Publisering på Vercel er valgfritt (story 8.3) og ikke gjort.
-- Sammenligning av to sesonger (mal 2) er et strekkmål og ikke bygget.
+- Mal 2 sammenligner bare sesongen som pågår med sesongen før. Mal 3 (aldersgrupper) er ikke bygget ennå.
 - KI-forklaringen krever en egen nøkkel fra Anthropic, som koster penger å bruke.
 
 ## Medlemmer
@@ -70,7 +73,9 @@ Sjekk at det virker med `uv --version`.
     cd G63-zumbo/backend
     uv sync
 
-`uv sync` installerer appen og utviklingsverktøyene (pytest, pytest-socket, respx og ruff) med versjonene som er låst i `uv.lock`. Første gang kan det ta et minutt, fordi uv også laster ned Python.
+`uv sync` installerer appen og utviklingsverktøyene (pytest, pytest-socket, respx, ruff, httpx2 og Playwright) med versjonene som er låst i `uv.lock`. Første gang kan det ta et minutt, fordi uv også laster ned Python. uv lagrer Python og nedlastede pakker i sin egen mappe utenfor repoet (`uv cache dir` viser hvor), mens appen installeres i `backend/.venv/`. Playwright brukes bare av skjermbildeskriptet, og nettleseren lastes ikke ned av `uv sync`.
+
+Kloner du til en mappe med et annet navn (`git clone … <mappe>`), bytter du `G63-zumbo` med det navnet i `cd`-kommandoen.
 
 ### Kjøre testene og ruff
 
@@ -88,9 +93,7 @@ Fra `backend/`:
 
     uv run uvicorn backend.web:app --reload
 
-Vil du åpne appen på en telefon på samme Wi-Fi, for eksempel i en brukertest, legger du til `--host 0.0.0.0` og åpner maskinens IP-adresse med `:8000` på telefonen.
-
-Vent til terminalen skriver `Application startup complete`, og åpne så http://127.0.0.1:8000 i nettleseren. Er port 8000 i bruk, legger du til `--port 8002` og åpner http://127.0.0.1:8002. Forsiden på `/` viser ett kort per virus med andelen positive i siste uke med tall. Trykk på et kort for å åpne resultatsiden på `/resultat`, der du kan endre sesong og aldersgruppe. Gamle adresser med valg (`/?mal=…`) sendes videre til `/resultat`. Appen starter uten `.env`. `--reload` starter appen på nytt når koden endres. Stopp den med Ctrl+C. Første gang tar forsiden et sekund eller to, fordi tallene hentes fra FHI. Det krever nett.
+Vent til terminalen skriver `Application startup complete`, og åpne så http://127.0.0.1:8000 i nettleseren. Er port 8000 i bruk, stopper appen med `[Errno 48] Address already in use` (på Linux `[Errno 98]`). Legg da til `--port 8002` og åpne http://127.0.0.1:8002. Forsiden på `/` viser ett kort per virus med andelen positive i siste uke med tall. Trykk på et kort for å åpne resultatsiden på `/resultat`, der du kan endre sesong og aldersgruppe. Fanen «Mot i fjor» og lenken «Sammenlign med forrige sesong» åpner mal 2 på `/sammenlign`, der du kan endre aldersgruppe. Gamle adresser med valg (`/?mal=…`) sendes videre til `/resultat`. Appen starter uten `.env`. `--reload` starter appen på nytt når koden endres. Stopp den med Ctrl+C. Første gang tar forsiden et sekund eller to, fordi tallene hentes fra FHI. Det krever nett.
 
 ### Åpne appen på telefonen
 
@@ -116,7 +119,7 @@ Start appen på nytt etterpå, fordi `.env` bare leses når appen starter. Verdi
 
 `ANTHROPIC_MODEL` kan stå tom; da brukes standardmodellen `claude-haiku-5-5`. `.env` og mellomlageret i `.cache/` holdes utenfor git.
 
-Forklaringen lages i `backend/src/backend/ki.py` med prompten i `backend/src/backend/prompts/forklaring.md` (story 4.3). Uten nøkkel kalles ikke Claude. Feiler kallet, blir det ingen forklaring, men resten av siden virker som før.
+Forklaringen lages i `backend/src/backend/ki.py` med prompten i `backend/src/backend/prompts/forklaring.md` (story 4.3). Mal 2 har sin egen prompt i `backend/src/backend/prompts/forklaring-mal2.md`, med fire ekstra regler for sammenligningen (FR-23). Uten nøkkel kalles ikke Claude. Feiler kallet, blir det ingen forklaring, men resten av siden virker som før.
 
 Forklaringen står nederst på siden, under «Forklaring» (story 4.5). Siden viser graf, tabell og varsel med en gang, og `app.js` henter forklaringen fra `GET /forklaring` etterpå. Mens den lages, står det «Forklaringen lages …». Uten nøkkel står det at forklaringen krever en KI-nøkkel, og feiler noe, står det at forklaringen ikke kunne lages akkurat nå.
 
@@ -126,11 +129,11 @@ Vil du se de tre utfallene uten en ekte nøkkel, starter du appen med en falsk C
     uv run python scripts/vis_forklaring.py uten-nokkel
     uv run python scripts/vis_forklaring.py feil
 
-Åpne så http://127.0.0.1:8001 (port 8001, så den ikke kolliderer med den vanlige appen), og trykk på et viruskort. Tallene hentes fra FHI som vanlig, men Claude kalles aldri, og mellomlageret er en midlertidig mappe, så den falske forklaringen havner ikke i `.cache/ki/`. Stopp med Ctrl+C.
+Åpne så http://127.0.0.1:8001 (port 8001, så den ikke kolliderer med den vanlige appen), og trykk på et viruskort. Med `forklaring` er teksten den samme faste eksempelteksten på alle sider, også i mal 2, så tallene i den stemmer ikke med grafen. Tallene hentes fra FHI som vanlig, men Claude kalles aldri, og mellomlageret er en midlertidig mappe, så den falske forklaringen havner ikke i `.cache/ki/`. Stopp med Ctrl+C.
 
 ### Testsettet med fasit
 
-`backend/tests/test_testsett.py` sammenligner appen med Irenes fasit for 10 utvalg (story 7.1–7.3): tallene uke for uke, kildehenvisningen og varselet. Fasiten er hentet for hånd fra statistikk.fhi.no og ligger i `backend/tests/fixtures/testsett/`, og regnearkene den er laget fra ligger i `fasit-inn/`. De lagrede API-svarene for de samme utvalgene ligger i `backend/tests/fixtures/fhi/testsett-*.json`. Testsettet kjører med de andre testene, uten nett.
+`backend/tests/test_testsett.py` sammenligner appen med Irenes fasit for 10 utvalg (story 7.1–7.3): tallene uke for uke, kildehenvisningen og varselet. Fasiten er hentet for hånd fra statistikk.fhi.no og ligger i `backend/tests/fixtures/testsett/`, og regnearkene den er laget fra ligger i `fasit-inn/`. De lagrede API-svarene for de samme utvalgene ligger i `backend/tests/fixtures/fhi/testsett-*.json`. Testsettet kjører med de andre testene, uten nett. Lagrede KI-forklaringer for testsettet ligger i `backend/tests/fixtures/ki/` (story 7.4) og for mal 2 i `backend/tests/fixtures/ki/mal2/` (SM-4). Fasiten for influensa i mal 2 ligger i `fasit-inn/influensa-alle-2026-12-03.xlsx`, og API-svarene i `backend/tests/fixtures/fhi/mal2-influensa-*.json`.
 
 ### Skript
 
@@ -139,6 +142,8 @@ Skriptene i `backend/scripts/` kjøres for hånd fra `backend/`, aldri av testen
 - `vis_forklaring.py`: appen med en falsk Claude (se over).
 - `hent_testsett.py`: henter og lagrer FHIs API-svar for de 10 utvalgene i testsettet. Krever nett.
 - `lag_fasit.py`: skriver fasiten fra regnearkene i `fasit-inn/` (`uv run --script scripts/lag_fasit.py`).
+- `hent_influensa_mal2.py`: henter og lagrer FHIs API-svar for influensa 2025/2026 og 2026/2027 til mal 2. Krever nett.
+- `lag_ki_prompter_mal2.py`: lager promptene for de lagrede KI-forklaringene i mal 2 med appens egen kode. Svaret skrives for hånd.
 - `skjermbilder_utvikling.py`: skjermbilder av appen ved milepæler, i `docs/skjermbilder/utvikling/`. Krever Playwright og Chromium; se toppen av skriptet.
 
 ### Mellomlager

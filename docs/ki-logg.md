@@ -46,25 +46,25 @@ Jeg kan ikke lese all koden linje for linje. Derfor ba jeg KI-en gå gjennom kod
 
 **KI gjorde:** bmad-help fant at briefen ikke var committet, og nektet å committe en gammel versjon · tok feil om én dato
 
-**Jeg dobbelsjekket.**
+**Jeg kontrollerte:**
 
-**Min vurdering:** jeg gikk med det KI foreslå denne gangen. Det virket fornuftig å ikke committe en gammel version.
+**Min vurdering:** jeg gikk med det KI foreslo denne gangen. Det virket fornuftig å ikke committe en gammel versjon.
 
 ### Session 4 – Ny retning, PRD og arkitektur
 *Dato: 20. november 2026*
 
-**Jeg ba om:** ny innramming (beredskap) i stedet for nytt register · R2, R3, uke 53. Bestemte lengden på KI-forklaringen. Jeg ønsket også at tallene skulle være senest  24 timer gamle og ikke torsdagsregelen. Altså hver torsdag som KI foreslå· Ønsket også «Hent nyeste tall nå» (FR-25)
+**Jeg ba om:** ny innramming (beredskap) i stedet for nytt register · R2, R3, uke 53. Bestemte lengden på KI-forklaringen. Jeg ønsket også at tallene skulle være senest 24 timer gamle og ikke torsdagsregelen. Altså hver torsdag som KI foreslo· Ønsket også «Hent nyeste tall nå» (FR-25)
 
 **KI gjorde:** bmad-prd stilte fire spørsmål · fant at RSV (A+B) teller ukjent type · foreslo torsdagsregelen · mistolket technology.md · ni funn i gjennomgangen
 
-**Jeg kontrollerte:** oppdaget at torsdagsregelen likevel sto i arkitekturen selv om jeg be om å endre den
+**Jeg kontrollerte:** oppdaget at torsdagsregelen likevel sto i arkitekturen selv om jeg ba om å endre den
 
 **Min vurdering:** Jeg valgte beredskap fordi det er mer aktuelt nå, og etter mer research så jeg at FHI allerede har egne registre og oversikter. I PRD-gjennomgangen viste ekte tall at to av reglene mine ikke slår inn, så eksemplene ble endret. Jeg avviste torsdagsregelen og valgte 24 timer fordi jeg ønsket så ferske tall som mulig. Med en fast tid kunne tall hentet før FHI hadde publisert, blitt regnet som ferske i en hel uke. Senere så jeg at FHI publiserer rundt kl. 13 på torsdager, så en regel på kl. 12 ville truffet feil. Jeg lærte også at KI kan gjøre feil selv om man setter rammer: beslutningen min havnet likevel feil i arkitekturen, og jeg måtte rette den.
 
 ### Session 5 – Første stories og første feil
 *Dato: 23. november 2026*
 
-**Jeg ba om:** full arbeidsflyt per story. Jeg la inn stoppregel (forklarer mer i min vurdering) og merge-kommandoen først når alle valg er tatt. Selv om mye var selvskjørt av KI ønsket jeg også å lære underveis og dobbelsjekke så jeg ba om forklaring av alle kommandoer for hver kommando den gir meg. 
+**Jeg ba om:** full arbeidsflyt per story. Jeg la inn stoppregel (forklarer mer i min vurdering) og merge-kommandoen først når alle valg er tatt. Selv om mye var selvstyrt av KI ønsket jeg også å lære underveis og dobbeltsjekke så jeg ba om forklaring av alle kommandoer for hver kommando den gir meg. 
 
 **KI gjorde:** story 1.1–1.5 og 2.1. Den hoppet over BMADs stoppunkter, seks feil funnet i gjennomgangen av 1.1
 
@@ -81,10 +81,10 @@ Jeg kan ikke lese all koden linje for linje. Derfor ba jeg KI-en gå gjennom kod
 
 **Jeg kontrollerte:** appens andel mot FHIs statusrapporter (uke 5, 8, 9, 10) · begrepet «Test» mot statusrapporten (#59, se Session 8)
 
-**Min vurdering:** Jeg ville at merging skulle gå raskere, men jeg ville fortsatt ha kontroll. Derfor fikk Claude Code merge de enkle storyene, og jeg merget kontrollreglene selv. Med uker over 100 % ville jeg være åpen om FHIs tall. Jeg var ikke sikker på om feilen lå hos FHI, så jeg viste tallene og merket dem som usikre. Jeg rettet også «Test», men fant senere ut at jeg tok feil
+**Min vurdering:** Jeg ville at merging skulle gå raskere, men jeg ville fortsatt ha kontroll. Derfor fikk Claude Code merge de enkle storyene, og jeg merget kontrollreglene selv. Med uker over 100 % ville jeg være åpen om FHIs tall. Jeg var ikke sikker på om feilen lå hos FHI, så jeg viste tallene og merket dem som usikre. Jeg rettet også «Test», men fant senere ut at jeg tok feil.
 
 ### Session 7 – Ferdig mal 1, og en streng vurdering
-*Dato: 25.–26. november 2026*89
+*Dato: 25.–26. november 2026*
 
 **Jeg bestemte og ba om:** forside etter testpersonens tilbakemelding, mulighetsstudie, ba om streng vurdering fra chatten --> «bevis før funksjoner», spurte hvordan jeg kunne ta mer styring
 
@@ -92,7 +92,7 @@ Jeg kan ikke lese all koden linje for linje. Derfor ba jeg KI-en gå gjennom kod
 
 **Jeg kontrollerte:** «Koronavirus (SARS-CoV-2)» på forsiden og utfordret vurderingen av hvem som fanget feilene
 
-**Min vurdering:** Jeg ba om en streng vurdering fordi jeg ville se hvordan jeg lå an, så jeg kunne planlegge videre. Jeg fikk inntrykk av at jeg kanskje ikke hadde så mye styring som jeg ønsket, og jeg trengte oversikt. Etter vurderingen bestemte jeg «bevis før funksjoner»: Jeg stoppet nye funksjoner en stund og brukte tiden på å vise at det som allerede fantes, var riktig jeg måtte gå nøye gjennom. Jeg fikk tilbakemelding fra en testperson og Tilbakemeldingen fra testpersonen tok jeg på alvor fordi jeg ville ha en vurdering utenfra. Jeg ønsket selv en mer dynamisk og utviklet app. Når jeg ber chatten eller Claude Code gå gjennom noe, er det også en måte å styre på. Jeg kan ikke lese alle linjene med kode, men jeg kan sørge for at koden blir gjennomgått slik at feil blir funnet.
+**Min vurdering:** Jeg ba om en streng vurdering fordi jeg ville se hvordan jeg lå an, så jeg kunne planlegge videre. Jeg fikk inntrykk av at jeg kanskje ikke hadde så mye styring som jeg ønsket, og jeg trengte oversikt. Etter vurderingen bestemte jeg «bevis før funksjoner»: Jeg stoppet nye funksjoner en stund og brukte tiden på å vise at det som allerede fantes, var riktig. Jeg måtte gå nøye gjennom. Tilbakemeldingen fra testpersonen tok jeg på alvor fordi jeg ville ha en vurdering utenfra. Jeg ønsket selv en mer dynamisk og utviklet app. Når jeg ber chatten eller Claude Code gå gjennom noe, er det også en måte å styre på. Jeg kan ikke lese alle linjene med kode, men jeg kan sørge for at koden blir gjennomgått slik at feil blir funnet.
 
 ### Session 8 – Fasiten og «tester er personer»
 *Dato: 1. desember 2026*
@@ -103,7 +103,7 @@ Jeg kan ikke lese all koden linje for linje. Derfor ba jeg KI-en gå gjennom kod
 
 **Jeg kontrollerte:** lastet ned og regnet ut fasiten selv i excel,   jeg leste «Om dataene» og sammenlignet tallene, og fant at tester er personer, stikkprøver før merge av #87
 
-**Min vurdering:** Jeg dobbeltsjekket på nett hva FHI regner som tester og ba chatten sammenligne det med tallene i appen. Da fant jeg ut at tester er personer per uke og ikke analyser, slik jeg hadde rettet det til 24. november dette er fordi jeg mente at jeg burde ha flere kilder der hvor det er mulig. Fasiten lastet jeg ned og regnet ut selv fordi den skulle være mitt eget arbeid men samtidig stemme uavhengig av FHI sin live oppdaterete tall. Jeg la til «Les mer hos FHI» ble lenker fordi appen ikke skulle ha en chatbot ennå. Jeg ville at brukeren skulle få mer informasjon. Jeg ba også om at KI ikke skulle tolke eller forklare FHIs rapporter selv. Av dette lærte jeg å dobbeltsjekke med en gang, og før jeg committer. Jeg sjekker også flere kilder, og hva jeg faktisk bruker som kilde. For eksempel sjekket jeg utvalg 7 og uke 51 mot mitt eget regneark før testsettet ble merget. Jeg sammenlignet også statistikkbanken, statusrapporten og appens tall og fant at FHI teller testene på tre ulike måter.
+**Min vurdering:** Jeg dobbeltsjekket på nett hva FHI regner som tester og ba chatten sammenligne det med tallene i appen. Da fant jeg ut at tester er personer per uke og ikke analyser, slik jeg hadde rettet det til 24. november. Det var fordi jeg mente at jeg burde ha flere kilder der hvor det er mulig. Fasiten lastet jeg ned og regnet ut selv fordi den skulle være mitt eget arbeid men samtidig stemme uavhengig av FHI sin live-oppdaterte tall. Jeg valgte at «Les mer hos FHI» skulle være lenker fordi appen ikke skulle ha en chatbot ennå. Jeg ville at brukeren skulle få mer informasjon. Jeg ba også om at KI ikke skulle tolke eller forklare FHIs rapporter selv. Av dette lærte jeg å dobbeltsjekke med en gang, og før jeg committer. Jeg sjekker også flere kilder, og hva jeg faktisk bruker som kilde. For eksempel sjekket jeg utvalg 7 og uke 51 mot mitt eget regneark før testsettet ble merget. Jeg sammenlignet også statistikkbanken, statusrapporten og appens tall og fant at FHI teller testene på tre ulike måter.
 
 ### Session 9 – Brukertesten
 *Dato: 2.–3. desember 2026*
@@ -125,6 +125,6 @@ Jeg kan ikke lese all koden linje for linje. Derfor ba jeg KI-en gå gjennom kod
 
 **Jeg kontrollerte:** rettet en unøyaktig påstand fra chatten om hva jeg ba om
 
-**Min vurdering:**
+**Min vurdering:** Det gikk greit å skrive loggen i ettertid. Der jeg ikke husket detaljene, ba jeg chatten om stikkord. Det var viktig for meg at rollene kom fram, fordi det til tider kunne se ut som om chatten tok alle avgjørelsene. Hvis jeg skulle startet på nytt, ville jeg vært tydeligere på rollefordelingen og mer bevisst på den fra begynnelsen.
 
 ---

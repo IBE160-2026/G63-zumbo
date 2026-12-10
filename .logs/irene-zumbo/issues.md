@@ -118,3 +118,5 @@
 - [ ] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Irene: legge `sm4-vurdering.md` i arbeidsmappen, så promptene for mal 1 og 2 kan endres og forklaringene lages på nytt
 - [ ] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Med 200 % tekst er etiketten «Høyeste forrige sesong» kuttet i venstre kant av grafen (mal 2, influensa)
 - [ ] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Trekanten for toppuka er halvveis kuttet når toppuka er første eller siste uke i grafen
+- [ ] 2026-12-07 [merking-av-kommentarer](949-2026-12-07-19-48-42-merking-av-kommentarer.md) — Irene: gruppe for #45 (21:29 og 21:31), #49, #53 og #54
+- [ ] 2026-12-07 [merking-av-kommentarer](949-2026-12-07-19-48-42-merking-av-kommentarer.md) — Irene: skal branchen `kommentar-merking` (docs/kommentar-sjekk.md) pushes som PR?

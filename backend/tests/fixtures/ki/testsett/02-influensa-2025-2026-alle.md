@@ -1,7 +1,7 @@
 # Utvalg 2: influensa, 2025/2026, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
-- Dato: 1. desember 2026
+- Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
 ## Prompt
@@ -15,9 +15,10 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 
 - Skriv på norsk bokmål.
 - Skriv høyst 120 ord.
-- Bruk enkle ord og korte setninger.
+- Bruk enkle ord og korte setninger, med høyst to tall i hver setning, så teksten er lett å følge.
 - Skriv vanlig tekst i ett eller to avsnitt, uten overskrifter, punktlister eller tabeller.
-- Fortell hva tallene viser: om andelen positive går opp, ned eller holder seg jevn gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Fortell hva tallene viser: hvor det er oppgang, nedgang eller stabilt gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Ikke kall andelen «lav», «svært lav» eller «høy». Beskriv heller bevegelsen med ordene oppgang, nedgang eller stabil. Stabil betyr at andelen endret seg mindre enn 0,5 prosentpoeng fra uka før. Ikke skriv tallet for endringen.
 
 ## Regler
 
@@ -30,7 +31,8 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 - Tester er personer som ble testet den uka. Ikke skriv at et antall personer var syke.
 - Ikke legg sammen testede over flere uker og kall summen et antall personer. Samme person kan telles i flere uker.
 - Ikke nevn når tallene ble hentet. Det står ved siden av forklaringen.
-- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord.
+- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord. Ikke skriv «vær forsiktig». Skriv for eksempel «Tallene er usikre fordi …».
+- Er en andel 0,0 %, men det finnes positive prøver, skriv det nøyaktige antallet positive. Skriv «ingen påvist» bare når det er 0 positive.
 
 ## Dataene
 
@@ -81,4 +83,6 @@ Kilde: MSIS-labdatabase og Referanselaboratoriet for influensa, Folkehelseinstit
 
 ## Svar
 
-Tallene viser andel positive for influensa i sesongen 2025/2026 for alle aldersgrupper. Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Andelen gikk raskt opp gjennom høsten, fra 0,9 % i uke 40 til det høyeste i uke 51, med 28,8 %. Etter det gikk den ned. Fra uke 2 til uke 8 holdt den seg nokså jevn, mellom 15,1 % og 17,2 %. Så falt den videre utover våren. Den laveste andelen var i uke 20, med 0,8 %.
+Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Sesongen startet med 0,9 % i uke 40. Deretter var det oppgang nesten hver uke fram til uke 50. Andelen var høyest i uke 51, med 28,8 %. Etter uke 51 var det nedgang fram til uke 2.
+
+Fra uke 2 til uke 8 var andelen dels stabil, med noen små oppganger og nedganger. Fra uke 9 var det nedgang igjen. Fra uke 16 til uke 20 var andelen stabil. I uke 20 var den 0,8 %.

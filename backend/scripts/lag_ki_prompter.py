@@ -39,7 +39,8 @@ FHI = BACKEND / "tests" / "fixtures" / "fhi"
 UT = BACKEND / "tests" / "fixtures" / "ki" / "testsett"
 DOKUMENT = BACKEND.parent / "docs" / "ki-forklaringer.md"
 MODELL = "Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet"
-DATO = "1. desember 2026"
+DATO = "10. desember 2026"
+"""Ny runde etter Irenes vurdering i `docs/sm4-vurdering.md` (første runde: 1. desember)."""
 SVAR = "## Svar\n\n"
 IKKE_SKREVET = "(ikke skrevet ennå)"
 FHI_URL = "https://statistikk-data.fhi.no/api/open/v1/msis/Table/{}"
@@ -102,7 +103,11 @@ def main() -> None:
         "med Claude Code via abonnementet i stedet for Haiku via API-et, fordi "
         "Irene ikke vil betale utover abonnementet. Svarene er skrevet uten å se "
         "fasiten eller forventet varsel utover det prompten selv inneholder. "
-        "Vurderingen mot FR-21 gjøres i story 7.5.\n"
+        "Vurderingen mot FR-21 gjøres i story 7.5.\n\n"
+        "*Endret 10. desember 2026: Irenes beslutning.* Ny runde etter Irenes "
+        "vurdering i `docs/sm4-vurdering.md`. Promptene har fått de fem "
+        "endringene derfra, og forklaringene er laget på nytt. Gamle og nye svar "
+        "står ved siden av hverandre i `docs/sm4-ny-runde.md`.\n"
     )
     deler = [innledning]
     for nr in sorted(UTVALG):

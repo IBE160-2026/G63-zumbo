@@ -27,7 +27,8 @@ BACKEND = Path(__file__).resolve().parent.parent
 FIXTURES = BACKEND / "tests" / "fixtures"
 MAPPE = FIXTURES / "ki" / "mal2"
 MODELL = "Claude Opus 5.5 (claude-opus-5-5)"
-DATO = {1: "7. desember 2026", 2: "7. desember 2026", 3: "8. desember 2026"}
+DATO = {1: "10. desember 2026", 2: "10. desember 2026", 3: "10. desember 2026"}
+"""Ny runde etter Irenes vurdering i `docs/sm4-vurdering.md` (første runde: 7. og 8. desember)."""
 IKKE_SKREVET = "(Svaret er ikke skrevet ennå.)"
 
 UTVALG = {

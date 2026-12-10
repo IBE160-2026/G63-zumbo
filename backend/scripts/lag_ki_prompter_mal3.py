@@ -29,7 +29,8 @@ BACKEND = Path(__file__).resolve().parent.parent
 FIXTURES = BACKEND / "tests" / "fixtures"
 MAPPE = FIXTURES / "ki" / "mal3"
 MODELL = "Claude Opus 5.5 (claude-opus-5-5)"
-DATO = "8. desember 2026"
+DATO = "10. desember 2026"
+"""Ny runde etter Irenes vurdering i `docs/sm4-vurdering.md` (første runde: 8. desember)."""
 IKKE_SKREVET = "(Svaret er ikke skrevet ennå.)"
 SESONG = "2026/2027"
 

@@ -2,7 +2,7 @@
 
 *Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker. Oppdatert igjen samme dag: «Les mer hos FHI» (story 3.9) og testsettet mot fasiten (story 7.2 og 7.3). Oppdatert 3. desember 2026: story 5.2 del 1 (varselet, forklaringen under grafen, kolonnerekkefølgen, rullehintet og 200 % tekst). Oppdatert 7. desember 2026: story 5.3 (telefon: faner, nøkkeltall, R6, toppuka i grafen, kort tabell, «Du ser nå» og lenken til telefonen). Oppdatert samme dag: mal 2 (story 8.1 og 8.2).*
 
-Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 696 testfunksjoner i 37 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
+Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 697 testfunksjoner i 37 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
 
 **Merking:**
 
@@ -725,6 +725,7 @@ Story 8.1 og 8.2. Tallene sammenlignes med Irenes fasit for RSV 2025/2026 og 202
 - `test_svaret_er_skrevet_og_på_høyst_120_ord`: Hvert svar er skrevet og har høyst 120 ord.
 - `test_prompten_er_den_appen_lager`: Prompten i fila er den appen lager i dag.
 - `test_samledokumentet_har_svaret`: `docs/ki-forklaringer.md` har hvert svar.
+- ◦ `test_promptene_har_endringene_fra_sm4_vurderingen`: De fem endringene fra `docs/sm4-vurdering.md` står i promptene for mal 1, 2 og 3, der de passer.
 
 ### Mal 3 – `test_mal3.py`
 
@@ -860,5 +861,5 @@ Disse testene sjekker testoppsettet i `pyproject.toml` (sperren mot nett), ikke 
 ## Sammendrag av merkingen
 
 - ⚠️ **1 test** kan ikke feile på grunn av appen: `test_neste_oppdatering_etter_26_november_er_3_desember_kl_13`. Den tester en hjelpefunksjon i selve testfila. `test_setningstellingen` og `test_kontrastberegningen` tester nå appens egne tekster og farger (endret 2. desember 2026).
-- ◦ **54 tester** kan nesten ikke feile. De sjekker fixturene, README, testsettets fasit og lagrede API-svar, `.env.example`, testoppsettet eller en fast verdi (for eksempel at tidsgrensen er 10 sekunder).
+- ◦ **55 tester** kan nesten ikke feile. De sjekker fixturene, README, testsettets fasit og lagrede API-svar, `.env.example`, testoppsettet eller en fast verdi (for eksempel at tidsgrensen er 10 sekunder).
 - Resten, 641 tester, kjører koden i appen (talt 8. desember 2026).

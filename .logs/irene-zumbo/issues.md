@@ -123,3 +123,5 @@
 - [ ] 2026-12-08 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — sprint-status: 7-4 står som review selv om #89 er merget
 - [ ] 2026-12-08 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — Mappetreet i arkitekturen mangler mal 2 (/sammenlign, sammenlign.html, _deler.html, nye skript)
 - [ ] 2026-12-08 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — Med 200 % tekst berører sesongnavnene i grafen for mal 2 linjene
+- [ ] 2026-12-10 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — Irene: se gjennom PR #103, merkingen av kommentarene (ikke merget)
+- [ ] 2026-12-10 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — `logg-8-des-kveld` er pushet, men har ingen PR, så loggen for 8.12 kveld er ikke i main

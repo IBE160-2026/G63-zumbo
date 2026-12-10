@@ -45,6 +45,19 @@ oppdatering enn testsettet, men tallene for 2025/2026 er de samme som i
 disse filene. Hent dem ikke på nytt: etter torsdag 10.12.2026 er de fra en
 annen oppdatering enn fasiten Irene laster ned.
 
+## Aldersgruppene for mal 3 (story 8.4)
+
+`mal3-<virus>-2026-2027-<aldersgruppe>.json` er API-svarene for de seks
+aldersgruppene (0–4, 5–14, 15–29, 30–64, 65–79 og 80+ år) for influensa, RSV og
+SARS-CoV-2 i sesongen 2026/2027, 18 filer. `mal3-<tabell>-dimensjoner.json` er
+dimensjonslistene for 724, 729 og 731. Alle er hentet 8.12.2026 kl. 22:23–22:24
+UTC med `scripts/hent_mal3.py`. Siste publiserte uke var `2026-w48` i alle tre
+tabellene. Svarene er fra FHIs oppdatering torsdag 3.12.2026, med `updated`
+2026-12-03T11:36:13Z (724), 11:36:24Z (729) og 11:36:33Z (731). Skriptet
+stopper uten å lagre noe hvis gruppene for samme tabell har ulik `updated`.
+Hent dem ikke på nytt: etter torsdag 10.12.2026 kl. 13 er de fra en annen
+oppdatering enn fasiten Irene laster ned.
+
 Kroppen i `POST`-forespørselen, sendt med `Content-Type: application/json`.
 Alle dimensjoner må være med. `…` står for resten av ukene: i den ekte
 forespørselen er `values` alle de 33 ukene fra `2025-w40` til `2026-w20`, i

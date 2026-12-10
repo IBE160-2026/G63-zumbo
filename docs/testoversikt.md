@@ -2,7 +2,7 @@
 
 *Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker. Oppdatert igjen samme dag: «Les mer hos FHI» (story 3.9) og testsettet mot fasiten (story 7.2 og 7.3). Oppdatert 3. desember 2026: story 5.2 del 1 (varselet, forklaringen under grafen, kolonnerekkefølgen, rullehintet og 200 % tekst). Oppdatert 7. desember 2026: story 5.3 (telefon: faner, nøkkeltall, R6, toppuka i grafen, kort tabell, «Du ser nå» og lenken til telefonen). Oppdatert samme dag: mal 2 (story 8.1 og 8.2).*
 
-Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 647 testfunksjoner i 34 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
+Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 696 testfunksjoner i 37 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
 
 **Merking:**
 
@@ -65,7 +65,7 @@ Ingen tester er uten `assert` eller `pytest.raises`.
 - `test_virus_til_tabell`: Influensa, RSV og SARS-CoV-2 hører til tabell 724, 729 og 731.
 - `test_sju_aldersgrupper_med_alle_først_og_uten_ukjent`: Det er sju aldersgrupper med «Alle» først og uten «Ukjent».
 - `test_aldersgruppekodene_finnes_hos_fhi`: Aldersgruppekodene finnes i FHIs dimensjonsliste.
-- `test_mal_1_og_mal_2_finnes`: Mal 1 og mal 2 finnes, med riktig tittel og spørsmål.
+- `test_mal_1_mal_2_og_mal_3_finnes`: Mal 1, mal 2 og mal 3 finnes, med riktig tittel og spørsmål.
 - `test_listene_kan_ikke_endres`: De faste listene kan ikke endres mens appen kjører.
 - `test_usikker_ved_færre_enn_30_tester`: En uke er usikker ved færre enn 30 tester (29 er usikker, 30 er ikke).
 - `test_skjult_antall_tester_er_usikker_og_manglende`: Skjult antall tester gir en usikker og manglende uke uten andel.
@@ -95,6 +95,7 @@ Ingen tester er uten `assert` eller `pytest.raises`.
 - `test_hvert_ugyldige_felt_gir_norsk_melding`: Hvert ugyldige felt gir én norsk melding som begynner med «Velg».
 - `test_ukjent_alder_godtas_ikke`: Aldersgruppen «ukjent» godtas ikke.
 - `test_alle_feil_samles_i_én_melding_i_fast_rekkefølge`: Alle feil samles i én melding i fast rekkefølge.
+- `test_meldingen_for_ukjent_mal_viser_spørsmålet_med_gyldige_valg`: Meldingen for ukjent mal viser spørsmålene for alle malene, med bare gyldige verdier fra adressen.
 - `test_sesonger_med_feil_format_eller_dubletter_hoppes_over`: Sesonger med feil format eller dubletter hoppes over.
 - `test_gyldige_sesonger_kan_ikke_være_én_tekst`: Lista over sesonger kan ikke være én tekst.
 - `test_ingen_gyldige_sesonger`: Uten sesonger å velge kommer en egen melding.
@@ -717,6 +718,63 @@ Story 8.1 og 8.2. Tallene sammenlignes med Irenes fasit for RSV 2025/2026 og 202
 - `test_prompten_er_den_appen_lager`: Prompten i fila er den appen lager i dag.
 - `test_svaret_nevner_begge_sesongene`: Hvert svar nevner begge sesongene.
 
+### KI-forklaringene for testsettet – `test_ki_testsett.py`
+
+- `test_det_finnes_en_fil_per_utvalg`: Det finnes én fil per utvalg i testsettet, 10 i alt.
+- `test_fila_har_modell_og_dato`: Hver fil har modell og dato.
+- `test_svaret_er_skrevet_og_på_høyst_120_ord`: Hvert svar er skrevet og har høyst 120 ord.
+- `test_prompten_er_den_appen_lager`: Prompten i fila er den appen lager i dag.
+- `test_samledokumentet_har_svaret`: `docs/ki-forklaringer.md` har hvert svar.
+
+### Mal 3 – `test_mal3.py`
+
+- `test_perioden_er_de_4_siste_ukene_med_tall`: Perioden er de 4 siste ukene med tall.
+- `test_perioden_er_felles_for_gruppene`: En uke er med i perioden når minst én gruppe har tall for den.
+- `test_færre_enn_4_uker_gir_alle_ukene_så_langt`: Med færre enn 4 uker er perioden alle ukene så langt, og teksten sier hvor mange.
+- `test_uten_uker_med_tall_er_perioden_tom`: Uten uker med tall er perioden tom.
+- `test_samlet_andel_er_sum_delt_på_sum_ikke_snitt`: Andelen er summen av positive delt på summen av tester, ikke snittet av ukeandelene.
+- `test_skjulte_uker_telles_ikke_i_summen`: En uke med skjulte tall telles ikke i summen, og gruppa blir usikker.
+- `test_usikker_gruppe_er_regelen_for_usikker_uke_brukt_på_summen`: 29 og 30 tester i sum, flere positive enn tester og skjult antall tester.
+- `test_høyest_og_lavest_velger_den_yngste_ved_lik_andel`: «Høyest» og «Lavest» velger den yngste gruppa ved lik andel.
+- `test_høyest_tar_med_usikre_grupper`: «Høyest» kan være en usikker gruppe.
+- `test_r1_per_gruppe_19_og_20_positive`: R1 per gruppe, 19 og 20 positive i perioden.
+- `test_r2_én_av_4_uker_med_færre_enn_30_tester`: R2 slår inn når 1 av 4 uker har færre enn 30 tester.
+- `test_r3_én_manglende_uke_i_perioden`: R3 slår inn for gruppa med én manglende uke i perioden.
+- `test_r4_når_perioden_har_færre_enn_3_uker`: R4 slår inn med 2 uker og ikke med 3.
+- `test_r6_når_gruppa_med_høyest_andel_har_29_tester`: R6 slår inn med 29 tester i sum og ikke med 30, med riktig tekst.
+- `test_r6_gjelder_bare_gruppa_med_høyest_andel`: En usikker gruppe som ikke har høyest andel, gir ikke R6.
+- `test_r5_slår_aldri_inn_i_2024_2025`: Perioden i 2024/2025 er uke 17–20, og R5 slår ikke inn.
+- `test_varselet_begynner_med_gruppa`: Utslagene sier hvilken gruppe de gjelder.
+- `test_api_svarene_er_fra_samme_fhi_oppdatering`: De lagrede API-svarene er fra FHIs oppdatering 3.12.2026.
+- `test_summene_stemmer_med_api_svaret`: Summene for hver gruppe og hvert virus stemmer med API-svaret.
+- `test_influensa_høyest_er_5_14_år`: Influensa: høyest 16,7 % for 5–14 år og lavest 7,5 % for 15–29 år, uten varsel.
+- `test_rsv_gir_r1_for_fem_grupper`: RSV: R1 for fem grupper.
+- `test_siden_har_tre_faner_og_hele_spørsmålet`: Siden har tre faner, hele spørsmålet og sesongvalg, men ikke aldersgruppe.
+- `test_nøkkeltall_og_du_ser_nå`: Nøkkeltallene og «Du ser nå».
+- `test_tabellen_har_seks_grupper_og_fotnoten`: Tabellen har seks grupper, «Tester (sum)» og fotnoten om personer.
+- `test_json_blokken_har_søylene`: JSON-blokken har søylene med navn, andel og toppgruppe.
+- `test_varselet_for_rsv_begynner_med_gruppa`: Varselet for RSV begynner med gruppa.
+- `test_forsiden_har_lenken_se_aldersgruppene`: Forsiden har lenken «Se aldersgruppene» under hvert kort.
+- `test_resultat_med_mal_3_sendes_til_aldersgrupper`: `/resultat?mal=3` sendes videre til `/aldersgrupper`.
+- `test_uten_virus_sendes_brukeren_til_forsiden`: Uten virus sendes brukeren til forsiden.
+- `test_ugyldig_sesong_gir_norsk_melding`: En ugyldig sesong gir norsk melding.
+- `test_hent_nyeste_for_mal_3_sender_tilbake_til_siden`: «Hent nyeste tall nå» sender tilbake til siden for mal 3, med merke når FHI ikke svarte.
+- `test_forklaringen_uten_nøkkel`: KI-forklaringen for mal 3 uten nøkkel.
+- ◦ `test_app_js_tegner_søyler_med_andelen_over`: `app.js` tegner søyler med andelen over, lik størrelse på andelene, aldersgrupper på to linjer ved behov og åpen søyle for usikker gruppe.
+- `test_en_gruppe_uten_tall_vises_ikke_og_siden_sier_det`: Mangler tallene for én gruppe, vises de andre, og siden sier hvilken som mangler.
+- ◦ `test_lenkene_under_kortene_renner_ikke_ut_over_seksjonen_under`: Hvert punkt på forsiden er en kolonne, så lenkene under kortene ikke legger seg oppå «Hvorfor ikke bare spørre en chatbot?».
+
+### KI-forklaringene for mal 3 – `test_ki_mal3.py`
+
+- `test_to_forklaringer`: Det finnes 2 lagrede forklaringer.
+- `test_fila_har_modell_og_dato`: Hver fil har modell og dato.
+- `test_svaret_er_skrevet_og_på_høyst_120_ord`: Hvert svar er skrevet og har høyst 120 ord.
+- `test_prompten_er_den_skriptet_lager`: Prompten i fila er den skriptet lager i dag.
+- `test_svaret_sier_ikke_personer_om_summen`: Svarene sier at summen av tester ikke er antall personer.
+- `test_rsv_svaret_sier_hvilke_grupper_varselet_gjelder`: Svaret for RSV nevner gruppene varselet gjelder.
+- `test_promptfila_har_reglene_fra_mal_1_og_tre_egne`: Prompten for mal 3 har reglene fra mal 1 og de tre reglene for mal 3.
+- `test_tjenesten_lager_samme_prompt_som_skriptet`: `Tjeneste` lager samme prompt som skriptet, og andre gang brukes den lagrede forklaringen.
+
 ### Stil og tilgjengelighet – `test_stil.py`
 
 - `test_kontrastberegningen`: Kontrasten for sju fargepar i appens `style.css` har akkurat verdiene regnet ut på forhånd etter WCAG 2.1. Feiler hvis en farge endres eller hjelpefunksjonen regner feil, også når grensen i testen under fortsatt holder. (Endret 2. desember 2026: testet før bare hjelpefunksjonen.)
@@ -802,5 +860,5 @@ Disse testene sjekker testoppsettet i `pyproject.toml` (sperren mot nett), ikke 
 ## Sammendrag av merkingen
 
 - ⚠️ **1 test** kan ikke feile på grunn av appen: `test_neste_oppdatering_etter_26_november_er_3_desember_kl_13`. Den tester en hjelpefunksjon i selve testfila. `test_setningstellingen` og `test_kontrastberegningen` tester nå appens egne tekster og farger (endret 2. desember 2026).
-- ◦ **37 tester** kan nesten ikke feile. De sjekker fixturene, README, testsettets fasit og lagrede API-svar, `.env.example`, testoppsettet eller en fast verdi (for eksempel at tidsgrensen er 10 sekunder).
-- Resten, 515 tester, kjører koden i appen.
+- ◦ **54 tester** kan nesten ikke feile. De sjekker fixturene, README, testsettets fasit og lagrede API-svar, `.env.example`, testoppsettet eller en fast verdi (for eksempel at tidsgrensen er 10 sekunder).
+- Resten, 641 tester, kjører koden i appen (talt 8. desember 2026).

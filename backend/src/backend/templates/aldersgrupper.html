@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{#- Siden for mal 3: andelen for hver aldersgruppe i perioden (FR-33, FR-34).
+    Den bruker de samme delene som mal 1 og mal 2 (_deler.html). -#}
+{% from "_deler.html" import hent_nyeste, faner_og_sporsmal, les_mer, telefon, hva_betyr, forklaring, chart_js %}
+
+{% block tittel %}{% if virusnavn %}{{ virusnavn }}, aldersgrupper – {% endif %}Tall fra FHI om luftveisvirus{% endblock %}
+
+{% block innhold %}
+<p class="tilbake"><a href="/">← Til forsiden</a></p>
+<h1>{{ virusnavn or "Tall fra FHI om luftveisvirus" }}</h1>
+
+{% if faner %}
+{{ faner_og_sporsmal(faner, sporsmal) }}
+{% endif %}
+
+{% if virusnavn %}
+{#- Virus følger med som skjult felt. Bare sesongen kan endres. Mal 3 har
+    ikke noe valg for aldersgruppe (FR-33). -#}
+<form method="get" action="/aldersgrupper" class="skjema">
+  <input type="hidden" name="virus" value="{{ valgt.virus }}">
+  <p>
+    <label for="sesong">Sesong</label>
+    <select id="sesong" name="sesong">
+      {% for verdi in sesonger %}
+      <option value="{{ verdi }}"{% if verdi == valgt.sesong %} selected{% endif %}>{{ verdi }}</option>
+      {% endfor %}
+    </select>
+  </p>
+  <p class="vis-tallene"><button type="submit">Vis tallene</button></p>
+  <p class="valg-endret" aria-live="polite" data-tekst="Du har endret valget. Trykk «Vis tallene» for å se de nye tallene."></p>
+</form>
+{% if har_tall %}
+<p class="du-ser-naa">Du ser nå: <strong>{{ du_ser_naa }}</strong></p>
+{% endif %}
+{% endif %}
+
+{% if feilmelding %}
+<div class="feilmelding" role="alert">
+  <p>{{ feilmelding }}</p>
+</div>
+{% endif %}
+
+{% if fordeling %}
+{#- Samme melding fra flere grupper vises én gang, for eksempel når FHI ikke
+    svarer (FR-8). -#}
+{% for melding in meldinger %}
+<div class="melding" role="status">
+  <p>{{ melding }}</p>
+  {% if sist_lagret %}
+  <p>Sist lagrede tall, hentet {{ sist_lagret|tidspunkt }}.</p>
+  {% endif %}
+</div>
+{% endfor %}
+{% if uten_tall and har_tall %}
+<div class="melding" role="status">
+  <p>Det finnes ingen tall for {{ uten_tall|join(", ") }}, så {{ "den gruppa" if uten_tall|length == 1 else "de gruppene" }} er ikke med.</p>
+</div>
+{% endif %}
+{% if not har_tall %}
+{{ hent_nyeste(3, valgt.virus, valgt.sesong, valgt.alder) }}
+{% endif %}
+{% endif %}
+
+{% if har_tall %}
+{% if regelutslag %}
+{#- Hver begrunnelse begynner med aldersgruppa (FR-34). -#}
+<section class="varsel" aria-labelledby="varseltittel">
+  <h2 id="varseltittel"><span class="varselikon" aria-hidden="true">⚠︎</span> For tynt datagrunnlag</h2>
+  <ul class="begrunnelser">
+    {% for gruppe, u in regelutslag %}
+    {% set første, resten = u.tekst|første_setning %}
+    <li>{{ gruppe }}: <strong>{{ første }}</strong>{% if resten %} {{ resten }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+  <p>Tallene bør derfor tolkes med forsiktighet.</p>
+  <p class="varselbegrep"><a href="#{{ tynt_datagrunnlag }}" class="begrepslenke">Hva betyr dette?</a></p>
+</section>
+{% endif %}
+
+{% if tall %}
+{#- Nøkkeltallene over grafen (FR-33, FR-30). -#}
+<section class="nokkeltall" aria-labelledby="nokkeltalltittel">
+  <h2 id="nokkeltalltittel" class="for-skjermleser">Nøkkeltall</h2>
+  <dl>
+    <div>
+      <dt>Perioden</dt>
+      <dd>{{ tall.periode }}</dd>
+    </div>
+    <div>
+      <dt>Høyest andel</dt>
+      <dd><span class="stort-tall">{{ tall.høyest.andel|andel }}</span> {{ etiketter[tall.høyest.aldersgruppe] }}{% if tall.høyest.usikker %}, <span class="usikker">usikker</span>{% endif %}</dd>
+    </div>
+    <div>
+      <dt>Lavest andel</dt>
+      <dd><span class="stort-tall">{{ tall.lavest.andel|andel }}</span> {{ etiketter[tall.lavest.aldersgruppe] }}{% if tall.lavest.usikker %}, <span class="usikker">usikker</span>{% endif %}</dd>
+    </div>
+  </dl>
+</section>
+{% endif %}
+
+<figure class="graf" aria-labelledby="graftittel">
+  <figcaption><h2 id="graftittel">{{ virusnavn }}, andel positive per aldersgruppe, {{ periodetekst }}</h2></figcaption>
+  <div class="grafboks" hidden>
+    <canvas id="graf3" role="img" aria-label="{{ alternativ }}" data-tekst-x="Aldersgruppe" data-tekst-y="Andel positive (%)" data-tekst-usikker="usikker" data-tekst-tester="Tester (sum)" data-tekst-positive="Positive prøver (sum)" data-tekst-andel="Andel positive">{{ alternativ }}</canvas>
+  </div>
+  <p class="grafreserve">{{ alternativ }}</p>
+  <p class="grafforklaring">Andelen står over hver søyle. Trykk på en søyle, eller pek på den, for å se tester og positive prøver. {% if true in grafdata.usikker %}<span aria-hidden="true">▯</span> Åpen søyle: usikker gruppe.{% else %}Alle gruppene har nok tester.{% endif %}</p>
+  <script type="application/json" id="aldersdata">{{ grafdata|tojson }}</script>
+</figure>
+
+<section class="tall" aria-labelledby="tabelltittel">
+  <h2 id="tabelltittel">Tallene for hver aldersgruppe</h2>
+  <p class="rullehint" hidden>Rull sidelengs i tabellen for å se alle kolonnene <span aria-hidden="true">→</span></p>
+  <div class="tabellboks" role="region" aria-labelledby="tabelltekst" tabindex="0">
+    <table id="tabell">
+      <caption id="tabelltekst">{{ virusnavn }}, sesongen {{ valgt.sesong }}, {{ periodetekst }}, samlet</caption>
+      <thead>
+        <tr>
+          <th scope="col">Aldersgruppe</th>
+          <th scope="col">Andel positive</th>
+          <th scope="col">Tester (sum)</th>
+          <th scope="col">Positive prøver (sum)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for g in fordeling.grupper %}
+        <tr data-indeks="{{ loop.index0 }}">
+          <th scope="row">{{ etiketter[g.aldersgruppe] }}</th>
+          <td>{{ g.andel|andel }}{% if g.usikker %}<span aria-hidden="true">*</span><span class="for-skjermleser"> (usikker gruppe)</span>{% endif %}</td>
+          <td>{{ g.tester|tall }}</td>
+          <td>{{ g.positive|tall }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="fotnoter">
+    <p>Tester er summen av testene i de {{ fordeling.periode|length }} ukene. Samme person kan være testet i flere uker, så tallet er ikke antall personer.</p>
+    <p>* Usikker gruppe: færre enn 30 tester i sum, skjult antall tester i minst én uke eller flere positive prøver enn tester.</p>
+  </div>
+  {% if kilde %}
+  <p class="kilde">{{ kilde|kildetekst }}</p>
+  {% endif %}
+  <p class="justering">Tallene for den siste uka kan bli justert når flere prøvesvar kommer inn.</p>
+  {{ hent_nyeste(3, valgt.virus, valgt.sesong, valgt.alder) }}
+</section>
+{% endif %}
+
+{% if fhi_lenker %}
+{{ les_mer(fhi_lenker) }}
+{% endif %}
+
+{% if delelenke %}
+{{ telefon(delelenke, lokal, virusnavn ~ ", aldersgruppene") }}
+{% endif %}
+
+{{ hva_betyr(begreper) }}
+
+{% if forklaringsadresse %}
+{{ forklaring(forklaringsadresse) }}
+{% endif %}
+{% endblock %}
+
+{% block skript %}
+{% if har_tall %}
+{{ chart_js() }}
+{% endif %}
+<script src="{{ url_for('static', path='app.js') }}" defer></script>
+{% endblock %}

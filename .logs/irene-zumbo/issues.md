@@ -103,18 +103,27 @@
 - [ ] 2026-12-03 [story-5-2-del-1](951-2026-12-03-23-17-05-story-5-2-del-1.md) — Irene: `overflow-wrap` tilbake ved siden av `hyphens: auto`? Ellers kan lange strenger gi vannrett rulling med 200 % tekst
 - [ ] 2026-12-03 [story-5-2-del-1](951-2026-12-03-23-17-05-story-5-2-del-1.md) — Med 200 % tekst i 375 px synes ikke andelen i tabellen uten å rulle
 - [ ] 2026-12-03 [story-5-2-del-1](951-2026-12-03-23-17-05-story-5-2-del-1.md) — «Alle aldersgrupper» ser ut til å være kuttet med 200 % tekst
-- [ ] 2026-12-07 [telefon-og-tre-maler](950-2026-12-07-16-21-40-telefon-og-tre-maler.md) — Irene: sjekke PR #96 på telefonen og 2–3 utvalg mot regnearket
+- [x] 2026-12-07 [telefon-og-tre-maler](950-2026-12-07-16-21-40-telefon-og-tre-maler.md) — Irene: sjekke PR #96 på telefonen og 2–3 utvalg mot regnearket (løst 2026-12-08)
 - [ ] 2026-12-07 [telefon-og-tre-maler](950-2026-12-07-16-21-40-telefon-og-tre-maler.md) — Irene: skal begrepsteksten «For tynt datagrunnlag» nevne R6?
 - [x] 2026-12-07 [telefon-og-tre-maler](950-2026-12-07-16-21-40-telefon-og-tre-maler.md) — Mal 2 (story 8.1 og 8.2) venter, worktree `.worktrees/story-8-mal2` (løst 2026-12-08)
 - [ ] 2026-12-07 [telefon-og-tre-maler](950-2026-12-07-16-21-40-telefon-og-tre-maler.md) — Ikke testet på ekte telefon, i Safari eller med skjermleser
 - [x] 2026-12-07 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: influensaregelen – hoppe over usikre uker og bruke avrundet andel? (løst 2026-12-08)
 - [x] 2026-12-07 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: godta kort tabell i mal 2 til siste uke med tall, og rette FR-23 (løst 2026-12-08)
-- [ ] 2026-12-07 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: sjekke PR #97 mot regnearket (RSV og SARS-CoV-2)
-- [ ] 2026-12-07 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Mal 3: Irenes valg (siste 4 uker samlet, stående søyler, R1 og usikker per gruppe) inn i PRD og stories – venter på avklaring, ikke før inn i PRD før Irene har svart
+- [x] 2026-12-07 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: sjekke PR #97 mot regnearket (RSV og SARS-CoV-2) (løst 2026-12-08)
+- [x] 2026-12-07 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Mal 3: Irenes valg (siste 4 uker samlet, stående søyler, R1 og usikker per gruppe) inn i PRD og stories – venter på avklaring, ikke før inn i PRD før Irene har svart (løst 2026-12-08)
 - [x] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: last ned fasit for influensa 2025/2026 og 2026/2027, alle aldre (FHI oppdatert 3.12.2026, siste uke 48) og sjekk mot den lagrede forklaringen (løst 2026-12-08: ingen avvik)
 - [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: valgfri del av influensaregelen – 10 % i to uker på rad (WHO Europa)? Ikke bygget, kilden er ikke sjekket
-- [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Mal 3: avklar «siste 4 uker samlet» og hvordan andelen vises uten mus
+- [x] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Mal 3: avklar «siste 4 uker samlet» og hvordan andelen vises uten mus (løst 2026-12-08)
+- [x] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: beslutning om merge av #94, #96 og #97 (egen melding) (løst 2026-12-08: alle tre merget)
+- [x] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: godkjenne PRD-diffen for mal 3 (worktree `prd-mal3`, ukommittert) og svare på de åpne spørsmålene (løst 2026-12-08)
+- [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: se gjennom PR #99, funnet om uke 18 og 19 i 2025 (ikke merget)
+- [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Mal 1: endringen med andelene i parentes er ikke sett i 375 px med 200 % tekst
+- [x] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Mal 3: avklar «siste 4 uker samlet» og hvordan andelen vises uten mus (løst 2026-12-08)
 - [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: beslutning om merge av #94, #96 og #97 (egen melding)
 - [ ] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Irene: legge `sm4-vurdering.md` i arbeidsmappen, så promptene for mal 1 og 2 kan endres og forklaringene lages på nytt
 - [ ] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Med 200 % tekst er etiketten «Høyeste forrige sesong» kuttet i venstre kant av grafen (mal 2, influensa)
 - [ ] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Trekanten for toppuka er halvveis kuttet når toppuka er første eller siste uke i grafen
+- [ ] 2026-12-08 [mal-3](945-2026-12-08-23-40-06-mal-3.md) — Irene: laste ned fasit for mal 3 før torsdag 10.12 kl. 13 (FHI 3.12.2026, uke 45–48) og sjekke PR #102
+- [ ] 2026-12-08 [mal-3](945-2026-12-08-23-40-06-mal-3.md) — Åpen søyle for usikker gruppe er bare testet i koden, ikke sett i skjermbilder
+- [ ] 2026-12-08 [mal-3](945-2026-12-08-23-40-06-mal-3.md) — Irene: godta at andelene over søylene står uten «%» med 200 % tekst
+- [ ] 2026-12-08 [mal-3](945-2026-12-08-23-40-06-mal-3.md) — README (#77) skal beskrive mal 3 før merge

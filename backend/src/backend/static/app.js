@@ -876,3 +876,272 @@ function passendeSkrift(ctx, tekst, plass, størrelse, familie) {
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(tegn);
 })();
+
+// 11. Grafen for mal 3: stående søyler, én per aldersgruppe, med andelen over
+//     hver søyle, også uten mus og på utskrift. Trykk eller mus på en søyle
+//     viser tester og positive prøver, og med tastaturet gjør radene i
+//     tabellen det samme. En usikker gruppe har åpen søyle (bare ramme) og
+//     teksten «usikker» over andelen, ikke bare en annen farge (FR-33, FR-10,
+//     Irenes beslutning 8.12.2026). Tallene og tekstene kommer fra
+//     `#aldersdata` og data-attributtene, som tabellen.
+(function () {
+  const data = document.getElementById("aldersdata");
+  const lerret = document.getElementById("graf3");
+  if (!data || !lerret || typeof Chart === "undefined") {
+    return;
+  }
+
+  const søyler = JSON.parse(data.textContent);
+  const tekster = lerret.dataset;
+  const stil = getComputedStyle(document.documentElement);
+  const farge = (navn) => stil.getPropertyValue(navn).trim();
+  const linje = farge("--graf-linje");
+  const bakgrunn = farge("--graf-bakgrunn");
+  const tekst = farge("--graf-tekst");
+  const rutenett = farge("--graf-rutenett");
+
+  lerret.parentElement.hidden = false;
+  const reserve = lerret.closest("figure").querySelector(".grafreserve");
+  if (reserve) {
+    reserve.hidden = true;
+  }
+
+  // Som i mal 1: teksten følger tekststørrelsen på siden, også med 200 % tekst.
+  const SMAL = 640;
+  const skrift = { size: 12 };
+  let erSmal = false;
+  const tilpass = (bredde) => {
+    erSmal = bredde < SMAL;
+    const grunn =
+      parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    skrift.size = Math.round(Math.min(grunn * (erSmal ? 0.95 : 0.8), 24));
+  };
+
+  const rader = [...document.querySelectorAll("tbody tr[data-indeks]")];
+  function markerRad(indeks) {
+    rader.forEach((rad) => {
+      rad.classList.toggle("markert", Number(rad.dataset.indeks) === indeks);
+    });
+  }
+
+  // Andelen over hver søyle, og «usikker» over andelen for en usikker gruppe.
+  // Skriften blir mindre når teksten ellers er bredere enn plassen til søylen.
+  const verdier = {
+    id: "verdier3",
+    afterDatasetsDraw: (diagrammet) => {
+      const ctx = diagrammet.ctx;
+      const familie = farge("--skrift-tekst");
+      const plass = diagrammet.chartArea.width / Math.max(søyler.grupper.length, 1);
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      ctx.fillStyle = tekst;
+      // Én felles størrelse for alle søylene, så ingen andel ser større ut
+      // enn en annen. Blir den mindre enn 12 px, står andelene uten «%», som
+      // aksen viser, så de kan leses også med 200 % tekst.
+      const felles = (etiketter) =>
+        Math.min(
+          ...etiketter.map((t) => passendeSkrift(ctx, t, plass, skrift.size, familie))
+        );
+      let etiketter = søyler.andelstekst;
+      let størrelse = felles(etiketter);
+      if (størrelse < 12) {
+        etiketter = etiketter.map((t) => t.replace(/\s%$/, ""));
+        størrelse = felles(etiketter);
+      }
+      const usikker = passendeSkrift(
+        ctx,
+        tekster.tekstUsikker,
+        plass,
+        størrelse,
+        familie
+      );
+      diagrammet.getDatasetMeta(0).data.forEach((søyle, i) => {
+        if (søyler.andel[i] === null) {
+          return;
+        }
+        ctx.font = "600 " + størrelse + "px " + familie;
+        ctx.fillText(etiketter[i], søyle.x, søyle.y - 4);
+        if (søyler.usikker[i]) {
+          ctx.font = "600 " + usikker + "px " + familie;
+          ctx.fillText(tekster.tekstUsikker, søyle.x, søyle.y - 6 - størrelse);
+        }
+      });
+      ctx.restore();
+    },
+  };
+
+  // Teksten under søylene er så stor som det er plass til under hver søyle,
+  // men aldri større enn resten av teksten i grafen. Blir den mindre enn
+  // 12 px, deles aldersgruppene i to linjer ved tankestreken («15–» og «29»),
+  // så de ikke går i hverandre på smal skjerm eller med 200 % tekst.
+  const måler = document.createElement("canvas").getContext("2d");
+  const akse = { size: 12, todelt: false };
+  const del = (t) => t.split(/(?<=–)/);
+  const tilpassAkse = (bredde) => {
+    // Y-aksen tar en del av bredden, mer på smal skjerm og med stor tekst.
+    const plass = (bredde * (erSmal ? 0.65 : 0.8)) / Math.max(søyler.grupper.length, 1) - 6;
+    const bredest = (navn, størrelse) => {
+      måler.font = størrelse + "px " + farge("--skrift-tekst");
+      return Math.max(...navn.map((t) => måler.measureText(t).width));
+    };
+    const hele = erSmal ? søyler.kort : søyler.grupper;
+    let størrelse = skrift.size;
+    while (størrelse > 12 && bredest(hele, størrelse) > plass) {
+      størrelse -= 1;
+    }
+    akse.todelt = bredest(hele, størrelse) > plass;
+    if (akse.todelt) {
+      const deler = hele.flatMap(del);
+      størrelse = skrift.size;
+      while (størrelse > 9 && bredest(deler, størrelse) > plass) {
+        størrelse -= 1;
+      }
+    }
+    akse.size = størrelse;
+  };
+
+  Chart.defaults.font.family = farge("--skrift-tekst");
+  const tegn = () => {
+    tilpass(lerret.parentElement.clientWidth);
+    tilpassAkse(lerret.parentElement.clientWidth);
+    const diagram = new Chart(lerret, {
+      type: "bar",
+      data: {
+        labels: søyler.grupper,
+        datasets: [
+          {
+            label: tekster.tekstY,
+            data: søyler.andel,
+            borderColor: linje,
+            borderWidth: 2,
+            // Usikker gruppe: åpen søyle, ikke bare en annen farge (FR-10).
+            backgroundColor: (ctx) =>
+              søyler.usikker[ctx.dataIndex] ? bakgrunn : linje,
+            hoverBackgroundColor: (ctx) =>
+              søyler.usikker[ctx.dataIndex] ? bakgrunn : linje,
+            hoverBorderWidth: 3,
+          },
+        ],
+      },
+      plugins: [
+        verdier,
+        {
+          id: "markerRad3",
+          afterEvent: (diagrammet) => {
+            const aktive = diagrammet.getActiveElements();
+            markerRad(aktive.length ? aktive[0].index : null);
+          },
+        },
+      ],
+      options: {
+        maintainAspectRatio: false,
+        animation: false,
+        color: tekst,
+        onResize: (diagrammet, størrelse) => {
+          const { scales, plugins } = diagrammet.options;
+          tilpass(størrelse.width);
+          tilpassAkse(størrelse.width);
+          const ny = () => ({ size: skrift.size });
+          scales.x.ticks.font = { size: akse.size };
+          scales.x.title.font = ny();
+          scales.x.title.text = erSmal ? tekster.tekstX + " (år)" : tekster.tekstX;
+          scales.y.ticks.font = ny();
+          scales.y.title.font = ny();
+          plugins.tooltip.titleFont = ny();
+          plugins.tooltip.bodyFont = ny();
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            titleFont: { size: skrift.size },
+            bodyFont: { size: skrift.size },
+            callbacks: {
+              title: (elementer) => søyler.grupper[elementer[0].dataIndex],
+              label: (ctx) => {
+                const i = ctx.dataIndex;
+                const linjer = [
+                  tekster.tekstAndel + ": " + søyler.andelstekst[i],
+                  tekster.tekstTester + ": " + søyler.tester[i],
+                  tekster.tekstPositive + ": " + søyler.positive[i],
+                ];
+                if (søyler.usikker[i]) {
+                  linjer.push(tekster.tekstUsikker);
+                }
+                return linjer;
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            title: {
+              display: true,
+              text: erSmal ? tekster.tekstX + " (år)" : tekster.tekstX,
+              color: tekst,
+              font: { size: skrift.size },
+            },
+            ticks: {
+              color: tekst,
+              font: { size: akse.size },
+              maxRotation: 0,
+              autoSkip: false,
+              // På smal skjerm står bare tallene, uten «år» (aksen sier «år»).
+              callback: (verdi) => {
+                const navn = erSmal ? søyler.kort[verdi] : søyler.grupper[verdi];
+                return akse.todelt ? del(navn) : navn;
+              },
+            },
+            grid: { display: false },
+          },
+          y: {
+            beginAtZero: true,
+            // Luft over søylene, så andelen og «usikker» får plass.
+            grace: "25%",
+            title: {
+              display: true,
+              text: tekster.tekstY,
+              color: tekst,
+              font: { size: skrift.size },
+            },
+            ticks: {
+              color: tekst,
+              font: { size: skrift.size },
+              callback: (verdi) => verdi.toLocaleString("nb-NO") + " %",
+            },
+            grid: { color: rutenett },
+          },
+        },
+      },
+    });
+
+    // Rad i tabellen → samme søyle i grafen, med tester og positive prøver.
+    function markerSøyle(indeks) {
+      const aktive = indeks === null ? [] : [{ datasetIndex: 0, index: indeks }];
+      diagram.setActiveElements(aktive);
+      const søyle = indeks === null ? null : diagram.getDatasetMeta(0).data[indeks];
+      diagram.tooltip.setActiveElements(
+        aktive,
+        søyle ? { x: søyle.x, y: søyle.y } : { x: 0, y: 0 }
+      );
+      diagram.update();
+    }
+    rader.forEach((rad) => {
+      const indeks = Number(rad.dataset.indeks);
+      rad.tabIndex = 0;
+      const vis = () => {
+        markerRad(indeks);
+        markerSøyle(indeks);
+      };
+      const skjul = () => {
+        markerRad(null);
+        markerSøyle(null);
+      };
+      rad.addEventListener("mouseenter", vis);
+      rad.addEventListener("focus", vis);
+      rad.addEventListener("mouseleave", skjul);
+      rad.addEventListener("blur", skjul);
+    });
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(tegn);
+})();

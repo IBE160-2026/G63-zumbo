@@ -23,11 +23,16 @@ from typing import Any
 from backend import fhi, ki, kontrollregler, mellomlager, sesong
 from backend.config import Innstillinger
 from backend.domene import (
+    ALDERSGRUPPER,
+    STANDARD_ALDERSGRUPPE,
     Dataserie,
+    Gruppetall,
     Kildehenvisning,
     Regelutslag,
     Utvalg,
+    gruppetall,
     kildehenvisning,
+    periode,
 )
 
 logger = logging.getLogger(__name__)
@@ -108,6 +113,39 @@ class Sammenligning:
     denne: Resultat
     forrige: Resultat | None
     melding: str | None = None
+
+
+GRUPPER = tuple(g for g in ALDERSGRUPPER if g != STANDARD_ALDERSGRUPPE)
+"""De seks aldersgruppene i mal 3, fra yngst til eldst (FR-33)."""
+
+
+@dataclass(frozen=True)
+class Aldersfordeling:
+    """Svaret for mal 3: andelen for hver aldersgruppe i perioden (FR-33, FR-34).
+
+    `resultater` er svaret i mal 1 for hver av de seks gruppene, i fast
+    rekkefølge. `grupper` er tallene i perioden for gruppene som har tall, og
+    `regelutslag` er R1–R4 og R6 per gruppe som `(aldersgruppe, Regelutslag)`.
+    """
+
+    virus: str
+    sesong: str
+    resultater: tuple[Resultat, ...]
+    periode: tuple[tuple[int, int], ...]
+    grupper: tuple[Gruppetall, ...]
+    regelutslag: tuple[tuple[str, Regelutslag], ...]
+
+    @property
+    def kilde(self) -> Kildehenvisning | None:
+        """Kilden med det eldste hentetidspunktet blant gruppene, så siden
+        aldri sier at tallene er nyere enn de er (FR-12)."""
+        kilder = [r.kilde for r in self.resultater if r.kilde is not None]
+        return min(kilder, key=lambda k: k.hentet, default=None)
+
+    @property
+    def resultat(self) -> Resultat | None:
+        """Svaret i mal 1 som `kilde` kommer fra."""
+        return next((r for r in self.resultater if r.kilde == self.kilde), None)
 
 
 class Tjeneste:
@@ -279,6 +317,32 @@ class Tjeneste:
         forrige = self.svar(Utvalg(1, virus, sesonger[-2], aldersgruppe), nå)
         return Sammenligning(virus, aldersgruppe, denne, forrige)
 
+    def aldersfordeling(
+        self, virus: str, sesong_: str, nå: datetime, tving: bool = False
+    ) -> Aldersfordeling:
+        """Andelen for hver aldersgruppe i perioden for mal 3 (FR-33, FR-34).
+
+        Hver gruppe hentes som et utvalg i mal 1 med `svar`, slik mal 2 henter
+        to sesonger, så mellomlageret, FR-8 og «Hent nyeste tall nå» virker som
+        for mal 1. Perioden er felles for gruppene (`domene.periode`), og
+        kontrollreglene regnes over ukene i perioden.
+        """
+        resultater = tuple(
+            self.svar(Utvalg(1, virus, sesong_, gruppe), nå, tving)
+            for gruppe in GRUPPER
+        )
+        serier = [r.serie for r in resultater if r.serie is not None]
+        uker = periode(serier)
+        grupper = tuple(gruppetall(s, uker) for s in serier) if uker else ()
+        return Aldersfordeling(
+            virus,
+            sesong_,
+            resultater,
+            uker,
+            grupper,
+            tuple(kontrollregler.vurder_aldersgrupper(grupper)),
+        )
+
     def _svar(self, utvalg: Utvalg, nå: datetime, tving: bool = False) -> Resultat:
         lagret = self._lagret_svar(utvalg)
         if not tving and lagret is not None and not sesong.er_utdatert(lagret[0], nå):
@@ -405,6 +469,32 @@ class Tjeneste:
             # Nøkkelen er laget av den utfylte prompten, så også regelen om
             # retning og kildene er med (AD-7).
             nøkkel = ki.nøkkel_sammenligning(sesonger, prompt, modell)
+        except Exception as feil:  # noqa: BLE001 – metoden kaster ikke (AD-6)
+            logger.info("Prompten kunne ikke lages: %r", feil)
+            return ki.KiFeil()
+        return self._forklaring(nøkkel, prompt, nå)
+
+    def forklaring_aldersfordeling(
+        self, fordeling: Aldersfordeling, nå: datetime
+    ) -> ki.Utfall:
+        """KI-forklaringen for mal 3, med tallene for hver aldersgruppe i
+        perioden og regelutslagene (FR-20–FR-22, FR-33).
+
+        Virker som `forklaring`. Uten tall for noen gruppe er utfallet
+        `KiFeil`. Metoden kaster ikke.
+        """
+        if not self._innstillinger.anthropic_api_key:
+            return ki.ManglerNøkkel()
+        kilde = fordeling.kilde
+        if not fordeling.grupper or kilde is None:
+            logger.info("Ingen aldersgrupper å forklare for %s", fordeling.virus)
+            return ki.KiFeil()
+        modell = self._innstillinger.anthropic_model
+        try:
+            prompt = ki.lag_prompt_aldersfordeling(
+                fordeling.grupper, fordeling.regelutslag, fordeling.periode, kilde
+            )
+            nøkkel = ki.nøkkel_aldersfordeling(fordeling.grupper, prompt, modell)
         except Exception as feil:  # noqa: BLE001 – metoden kaster ikke (AD-6)
             logger.info("Prompten kunne ikke lages: %r", feil)
             return ki.KiFeil()

@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{#- Siden for mal 2: denne sesongen mot forrige (FR-23, FR-24). Den bruker de
+    samme delene som resultatsiden for mal 1 (_deler.html). -#}
+{% from "_deler.html" import hent_nyeste, faner_og_sporsmal, alle_uker, les_mer, telefon, hva_betyr, forklaring, chart_js %}
+
+{% block tittel %}{% if virusnavn %}{{ virusnavn }}, mot forrige sesong – {% endif %}Tall fra FHI om luftveisvirus{% endblock %}
+
+{% block innhold %}
+<p class="tilbake"><a href="/">← Til forsiden</a></p>
+<h1>{{ virusnavn or "Tall fra FHI om luftveisvirus" }}</h1>
+
+{% if faner %}
+{{ faner_og_sporsmal(faner, sporsmal) }}
+{% endif %}
+
+{% if virusnavn %}
+{#- Virus følger med som skjult felt. Bare aldersgruppen kan endres. Mal 2 har
+    ikke noe sesongvalg (FR-23). -#}
+<form method="get" action="/sammenlign" class="skjema">
+  <input type="hidden" name="virus" value="{{ valgt.virus }}">
+  <p>
+    <label for="alder">Aldersgruppe</label>
+    <select id="alder" name="alder">
+      {% for verdi, tekst in aldersgrupper %}
+      <option value="{{ verdi }}"{% if verdi == valgt.alder %} selected{% endif %}>{{ tekst }}</option>
+      {% endfor %}
+    </select>
+  </p>
+  <p class="vis-tallene"><button type="submit">Vis tallene</button></p>
+  <p class="valg-endret" aria-live="polite" data-tekst="Du har endret valget. Trykk «Vis tallene» for å se de nye tallene."></p>
+</form>
+{% if har_tall %}
+<p class="du-ser-naa">Du ser nå: <strong>{{ du_ser_naa }}</strong></p>
+{% endif %}
+{% endif %}
+
+{% if feilmelding %}
+<div class="feilmelding" role="alert">
+  <p>{{ feilmelding }}</p>
+</div>
+{% endif %}
+
+{% if sml %}
+{#- Meldinger for hver sesong, for eksempel når FHI ikke svarer (FR-8). -#}
+{% for r in [sml.denne, sml.forrige] if r and r.melding %}
+<div class="melding" role="status">
+  <p>Sesongen {{ r.utvalg.sesong }}: {{ r.melding }}</p>
+  {% if r.sist_lagrede and r.kilde %}
+  <p>Sist lagrede tall, hentet {{ r.kilde.hentet|tidspunkt }}.</p>
+  {% endif %}
+</div>
+{% endfor %}
+{% if sml.melding %}
+<div class="melding" role="status">
+  <p>{{ sml.melding }}</p>
+</div>
+{% endif %}
+{% if not har_tall %}
+{#- Uten tall kan brukeren prøve igjen, som i mal 1 (FR-25). -#}
+{{ hent_nyeste(2, valgt.virus, valgt.sesong, valgt.alder) }}
+{% endif %}
+{% endif %}
+
+{% if har_tall %}
+{% set utslag = [] %}
+{% for r in [sml.denne, sml.forrige] %}{% for u in r.regelutslag %}{% set _ = utslag.append((r.utvalg.sesong, u)) %}{% endfor %}{% endfor %}
+{% if utslag %}
+{#- Hver begrunnelse begynner med sesongen den gjelder (FR-24). -#}
+<section class="varsel" aria-labelledby="varseltittel">
+  <h2 id="varseltittel"><span class="varselikon" aria-hidden="true">⚠︎</span> For tynt datagrunnlag</h2>
+  <ul class="begrunnelser">
+    {% for sesong, u in utslag %}
+    {% set første, resten = u.tekst|første_setning %}
+    <li>Sesongen {{ sesong }}: <strong>{{ første }}</strong>{% if resten %} {{ resten }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+  <p>Tallene bør derfor tolkes med forsiktighet.</p>
+  <p class="varselbegrep"><a href="#{{ tynt_datagrunnlag }}" class="begrepslenke">Hva betyr dette?</a></p>
+</section>
+{% endif %}
+
+{% if tall %}
+{#- Nøkkeltallene for begge sesongene (FR-23, FR-30). Forskjellen er nøytral
+    og har begge andelene i parentes. -#}
+<section class="nokkeltall" aria-labelledby="nokkeltalltittel">
+  <h2 id="nokkeltalltittel" class="for-skjermleser">Nøkkeltall</h2>
+  <dl>
+    <div>
+      <dt>{{ tall.høyeste }} ({{ sml.denne.utvalg.sesong }})</dt>
+      <dd><span class="stort-tall">{{ tall.topp.andel|andel }}</span> i {{ tall.topp|uke }}{% if tall.topp.usikker %}, <span class="usikker">usikker uke</span>{% endif %}</dd>
+    </div>
+    <div>
+      <dt>Siste uke med tall ({{ sml.denne.utvalg.sesong }})</dt>
+      <dd><span class="stort-tall">{{ tall.siste.andel|andel }}</span> i {{ tall.siste|uke }}{% if tall.siste.usikker %}, <span class="usikker">usikker uke</span>{% endif %}</dd>
+    </div>
+    {% if tall.topp_forrige %}
+    <div>
+      <dt>Høyeste forrige sesong ({{ sml.forrige.utvalg.sesong }})</dt>
+      <dd><span class="stort-tall">{{ tall.topp_forrige.andel|andel }}</span> i {{ tall.topp_forrige|uke }}{% if tall.topp_forrige.usikker %}, <span class="usikker">usikker uke</span>{% endif %}</dd>
+    </div>
+    {% endif %}
+    {% if tall.samme_uke_forrige %}
+    <div>
+      <dt>{{ tall.siste|uke|capitalize }} mot forrige sesong</dt>
+      <dd>{{ tall.siste|forskjell(tall.samme_uke_forrige) }}</dd>
+    </div>
+    {% endif %}
+  </dl>
+</section>
+{% endif %}
+
+<figure class="graf" aria-labelledby="graftittel">
+  <figcaption><h2 id="graftittel">{{ virusnavn }}, sesongen {{ sml.denne.utvalg.sesong }} og {{ sml.forrige.utvalg.sesong }}</h2></figcaption>
+  <div class="grafboks" hidden>
+    <canvas id="graf2" role="img" aria-label="{{ alternativ }}" data-tekst-x="Uke" data-tekst-y="Andel positive (%)" data-tekst-usikker="usikker uke" data-tekst-tester="Tester" data-tekst-positive="Positive prøver" data-tekst-andel="Andel positive">{{ alternativ }}</canvas>
+  </div>
+  <p class="grafreserve">{{ alternativ }}</p>
+  <p class="grafforklaring"><span aria-hidden="true">━</span> Hel linje: sesongen {{ sml.denne.utvalg.sesong }}. <span aria-hidden="true">┅</span> Stiplet linje: sesongen {{ sml.forrige.utvalg.sesong }}. <span aria-hidden="true">○</span> Åpen sirkel: usikker uke. <span aria-hidden="true">▲</span> Trekant: uka med høyest andel.</p>
+  <script type="application/json" id="sammenligningsdata">{{ grafdata|tojson }}</script>
+</figure>
+
+<section class="tall" aria-labelledby="tabelltittel">
+  <h2 id="tabelltittel">Tallene uke for uke</h2>
+  <p class="rullehint" hidden>Rull sidelengs i tabellen for å se alle kolonnene <span aria-hidden="true">→</span></p>
+  <div class="tabellboks" role="region" aria-labelledby="tabelltekst" tabindex="0">
+    <table id="tabell" data-slutt="{{ slutt }}">
+      <caption id="tabelltekst">{{ virusnavn }}, sesongen {{ sml.denne.utvalg.sesong }} og {{ sml.forrige.utvalg.sesong }}, side om side</caption>
+      <thead>
+        <tr>
+          <th scope="col">Uke</th>
+          <th scope="col">Andel {{ sml.denne.utvalg.sesong }}</th>
+          <th scope="col">Andel {{ sml.forrige.utvalg.sesong }}</th>
+          <th scope="col">Tester {{ sml.denne.utvalg.sesong }}</th>
+          <th scope="col">Tester {{ sml.forrige.utvalg.sesong }}</th>
+          <th scope="col">Positive {{ sml.denne.utvalg.sesong }}</th>
+          <th scope="col">Positive {{ sml.forrige.utvalg.sesong }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for rad in rader %}
+        <tr data-indeks="{{ loop.index0 }}">
+          <th scope="row">uke {{ rad.ukenummer }}</th>
+          {% for u in [rad.denne, rad.forrige] %}
+          <td>{% if u %}{{ u|andelstekst }}{% if u.usikker %}<span aria-hidden="true">*</span><span class="for-skjermleser"> (usikker uke)</span>{% endif %}{% else %}<span aria-hidden="true">–</span><span class="for-skjermleser">finnes ikke i sesongen</span>{% endif %}</td>
+          {% endfor %}
+          {% for u in [rad.denne, rad.forrige] %}
+          <td>{% if u %}{{ u.tester|tall }}{% else %}<span aria-hidden="true">–</span><span class="for-skjermleser">finnes ikke i sesongen</span>{% endif %}</td>
+          {% endfor %}
+          {% for u in [rad.denne, rad.forrige] %}
+          <td>{% if u %}{{ u.positive|tall }}{% else %}<span aria-hidden="true">–</span><span class="for-skjermleser">finnes ikke i sesongen</span>{% endif %}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {#- Den korte tabellen slutter ved siste uke med tall i denne sesongen, ikke
+      ved slutten av forrige sesong (FR-11, FR-23). -#}
+  {{ alle_uker("Tabellen viser {antall} av {alle} uker, til og med siste uke med tall i sesongen " ~ sml.denne.utvalg.sesong ~ ".") }}
+  <div class="fotnoter">
+    <p>* Usikker uke: færre enn 30 tester, skjult antall tester eller flere positive prøver enn tester.</p>
+    <p>– Uka finnes ikke i den sesongen, for eksempel uke 53.</p>
+  </div>
+  {#- Kilden for hver sesong, med hver sin hentetid (FR-12). -#}
+  {% for r in [sml.denne, sml.forrige] if r.kilde %}
+  <p class="kilde">Sesongen {{ r.utvalg.sesong }}: {{ r.kilde|kildetekst }}</p>
+  {% endfor %}
+  <p class="justering">Tallene for den siste uka kan bli justert når flere prøvesvar kommer inn.</p>
+  {{ hent_nyeste(2, valgt.virus, valgt.sesong, valgt.alder) }}
+</section>
+{% endif %}
+
+{% if fhi_lenker %}
+{{ les_mer(fhi_lenker) }}
+{% endif %}
+
+{% if delelenke %}
+{{ telefon(delelenke, lokal, virusnavn ~ ", denne sesongen mot forrige") }}
+{% endif %}
+
+{{ hva_betyr(begreper) }}
+
+{% if forklaringsadresse %}
+{{ forklaring(forklaringsadresse) }}
+{% endif %}
+{% endblock %}
+
+{% block skript %}
+{% if har_tall %}
+{{ chart_js() }}
+{% endif %}
+<script src="{{ url_for('static', path='app.js') }}" defer></script>
+{% endblock %}

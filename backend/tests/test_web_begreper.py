@@ -70,7 +70,7 @@ def _forklaringer(html: str) -> list[tuple[str, str, str]]:
     ]
 
 
-def test_siden_viser_alle_sju_forklaringene_ordrett(
+def test_siden_viser_alle_åtte_forklaringene_ordrett(
     klient: TestClient, mappe: Path
 ) -> None:
     mellomlager.lagre_svar(
@@ -87,13 +87,13 @@ def test_forklaringene_er_lukket_og_bruker_details_og_summary(
     """`<details>`/`<summary>` åpnes med mus, Enter og mellomrom uten
     JavaScript (NFR-5, AD-8). De er lukket når siden lastes."""
     html = klient.get(UTEN_UTVALG).text
-    assert html.count("<details") == len(BEGREPER) == 7
-    assert html.count("<summary>") == 7
+    assert html.count("<details") == len(BEGREPER) == 8
+    assert html.count("<summary>") == 8
     assert "<details open" not in html
 
 
 def test_forklaringene_vises_også_uten_utvalg(klient: TestClient) -> None:
-    assert len(_forklaringer(klient.get(UTEN_UTVALG).text)) == 7
+    assert len(_forklaringer(klient.get(UTEN_UTVALG).text)) == 8
 
 
 def test_forklaringene_står_under_tabellen_og_kilden(

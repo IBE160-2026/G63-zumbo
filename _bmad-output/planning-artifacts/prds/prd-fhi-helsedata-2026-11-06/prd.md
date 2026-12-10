@@ -2,7 +2,7 @@
 title: "PRD: FHI Helsedata-utforsker"
 status: final
 created: 2026-11-06
-updated: 2026-11-20
+updated: 2026-12-07
 ---
 
 # PRD: FHI Helsedata-utforsker
@@ -54,7 +54,7 @@ Personen «Sara» er laget for denne PRD-en ut fra hovedbrukeren i briefen, og e
 
 Disse begrepene brukes likt i hele PRD-en og i stories og kode.
 
-- **Mal** — Et ferdig spørsmål med faste felt brukeren fyller ut (virus, sesong, aldersgruppe). v1 har mal 1. Mal 2 er strekkmål.
+- **Mal** — Et ferdig spørsmål med faste felt brukeren fyller ut (virus, sesong, aldersgruppe). v1 har tre maler: mal 1, mal 2 og mal 3 (kapittel 5). *Endret 7. desember 2026: Irenes beslutning.*
 - **Utvalg** — Kombinasjonen brukeren har valgt: mal, virus, sesong og aldersgruppe. Overvåkingstypen er alltid vanlig klinisk praksis i v1.
 - **Virus** — Influensa, RSV eller SARS-CoV-2. Hvert virus har én FHI-tabell (se kapittel 4).
 - **Sesong** — Uke 40 ett år til og med uke 20 året etter, skrevet som «2025/2026». For sesongen som pågår, slutter perioden ved siste publiserte uke.
@@ -68,7 +68,7 @@ Disse begrepene brukes likt i hele PRD-en og i stories og kode.
 - **Skjult verdi** — En verdi FHI har skjult eller som mangler. I API-et vises den som `..`, `.` eller `:`, eller som tom verdi.
 - **Manglende uke** — En uke der antall tester eller antall positive prøver er en skjult verdi, slik at andelen positive ikke kan regnes ut.
 - **Usikker uke** — En uke med færre enn 30 tester, der antall tester er en skjult verdi, eller der antall positive prøver er større enn antall tester (Endret 24. november 2026: Irenes beslutning i story 2.4).
-- **Kontrollregel** — En av de fem faste reglene R1–R5 i kapittel 6.5.
+- **Kontrollregel** — En av de seks faste reglene R1–R6 i kapittel 6.5. *Endret 7. desember 2026: Irenes beslutning.*
 - **Varsel om tynt datagrunnlag** — Melding som vises når minst én kontrollregel slår inn.
 - **KI-forklaring** — Kort tekst skrevet av en språkmodell ut fra de hentede tallene.
 - **Kildehenvisning** — Henvisning til FHI-tabellen tallene kommer fra: FHIs egen kildetekst for tabellen, tabellnummer, tabellnavn og dato for hentingen. For tabell 724 er kildeteksten «Kilde: MSIS-labdatabase og Referanselaboratoriet for influensa, Folkehelseinstituttet (FHI).»
@@ -103,17 +103,22 @@ Tabell 733 («Oversikt luftveisagens», fylkestall) er ikke med i v1. Det tidlig
 | Mal | Spørsmål | Felt brukeren velger | Status |
 | --- | --- | --- | --- |
 | Mal 1 – utvikling uke for uke | «Vis andel positive tester for [virus] i sesongen [sesong]» | Virus, sesong, aldersgruppe (valgfri) | v1 |
-| Mal 2 – sammenligning av sesonger | «Sammenlign [virus] denne sesongen med forrige» | Virus, aldersgruppe (valgfri) | Strekkmål |
+| Mal 2 – sammenligning av sesonger | «Sammenlign [virus] denne sesongen med forrige» | Virus, aldersgruppe (valgfri) | v1 |
+| Mal 3 – aldersfordeling | Bestemmes senere | Bestemmes senere | v1 |
+
+*Endret 7. desember 2026: Irenes beslutning.* v1 har tre maler. Mal 2 er ikke lenger strekkmål. Alle tre malene har KI-forklaring (kapittel 6.6). Mal 2 har alt mal 1 har: graf, tabell, usikre uker, varsel, kildehenvisning, begrepsforklaringer, KI-forklaring, «Hent nyeste tall nå» og «Les mer hos FHI». Mal 3 har minst graf, tabell, varsel, kildehenvisning og KI-forklaring. Mal 3 er aldersfordeling. Hva den ellers skal vise, bestemmer Irene senere.
 
 Rekkefølge: Mal 1 bygges ferdig og testes for influensa før RSV og SARS-CoV-2 legges til. Mal 2 påbegynnes først når mal 1 virker for alle tre virusene og testene består.
 
-Mal 3 (aldersfordeling) og mal 4 (fylker) er ikke med (se kapittel 9).
+Mal 4 (fylker) er ikke med (se kapittel 9). Mal 3 er aldersfordeling. Spørsmålet og feltene bestemmes senere. *Endret 7. desember 2026: Irenes beslutning.*
 
 ## 6. Funksjoner og krav
 
 ### 6.0 Skisse av hovedskjermen
 
 Hovedskjermen er én side. Fra 25. november 2026 er dette resultatsiden, og appen har i tillegg en forside med viruskort (FR-27). På resultatsiden er viruset valgt fra forsiden, og sesong og aldersgruppe kan endres. På mobil ligger delene under hverandre i samme rekkefølge.
+
+Skissen er fra 20. november 2026. Fra 7. desember 2026 har resultatsiden også faner (FR-1), «Du ser nå» under skjemaet (FR-32), nøkkeltall over grafen (FR-30) og en lenke for å åpne siden på telefonen (FR-31). Rekkefølgen er: faner og spørsmål, skjema, varsel, nøkkeltall, graf, tabell. *Endret 7. desember 2026: Irenes beslutning.*
 
 ```
 ┌────────────────────────────────────────────────────────────────────┐
@@ -126,16 +131,16 @@ Hovedskjermen er én side. Fra 25. november 2026 er dette resultatsiden, og appe
 │    Aldersgruppe: [ Alle aldersgrupper ▾ ]        [ Vis tallene ]   │
 ├────────────────────────────────────────────────────────────────────┤
 │ ⚠ 2  VARSEL: For tynt datagrunnlag                                 │
-│    Tallene bør tolkes med forsiktighet fordi:                      │
-│    • Bare 6 positive prøver så langt i sesongen (grensen er 20)    │
+│    • [fet]Utvalget har bare 6 positive prøver.[/fet] Det trengs …  │
+│    Tallene bør derfor tolkes med forsiktighet.                     │
 │    [ Hva betyr dette? ]                                            │
 ├──────────────────────────────────────────┬─────────────────────────┤
 │ 3  GRAF                                  │ 4  TABELL               │
-│ Andel positive (%)                       │ Uke  Tester Pos. Andel  │
-│  20 ┤            ●──●                    │ 40   1 210   12  1,0 %  │
-│  10 ┤      ●──●─╯    ╲●                  │ 41   1 305   15  1,1 %  │
+│ Andel positive (%)                       │ Uke  Andel Tester Pos.  │
+│  20 ┤            ●──●                    │ 40   1,0 %  1 210  12   │
+│  10 ┤      ●──●─╯    ╲●                  │ 41   1,1 %  1 305  15   │
 │   0 ┼──●──●            ○ ← usikker uke   │ ...                     │
-│     40  44  48  52  4   8                │ 7       24    5 20,8 %* │
+│     40  44  48  52  4   8                │ 7*  20,8 %     24   5   │
 │  ● = sikker uke  ○ = usikker uke         │ * færre enn 30 tester   │
 ├──────────────────────────────────────────┴─────────────────────────┤
 │ Kilde: MSIS-labdatabase og Referanselaboratoriet for influensa,    │
@@ -166,8 +171,10 @@ Brukeren velger mal og fyller ut feltene i malen. Realiserer UJ-1 og UJ-2.
 
 Brukeren kan velge en mal fra en liste.
 
-- Listen viser mal 1. Mal 2 vises bare hvis den er bygget.
+- Listen viser mal 1 og mal 2. Mal 3 vises når den er bygget. *Endret 7. desember 2026: Irenes beslutning.*
 - Hver mal vises som et spørsmål på vanlig norsk, ikke som tabellnavn eller kode.
+- På resultatsiden velges malen med faner med korte navn som får plass på 375 px: «Uke for uke» (mal 1), «Mot i fjor» (mal 2) og «Aldersgrupper» (mal 3). Hele spørsmålet står som overskrift under fanene. Fanen som er valgt, har tykk strek under og fet skrift, ikke bare farge. *Endret 7. desember 2026: Irenes beslutning.*
+- Virus og sesong følger med når brukeren bytter fane. Aldersgruppen følger med mellom mal 1 og mal 2, men ikke til mal 3. Til mal 2 er bygget, vises bare «Uke for uke». *Endret 7. desember 2026: Irenes beslutning.*
 
 #### FR-2: Velge virus
 
@@ -196,6 +203,14 @@ Brukeren kan velge aldersgruppe. Valget er frivillig.
 Appen godtar bare utvalg som finnes i listene.
 
 - Hvis et felt mangler eller har en verdi som ikke finnes (for eksempel i en manipulert URL), hentes ingen data, og appen viser en melding på norsk om hva som må rettes.
+
+#### FR-32: Vise hvilket utvalg som vises
+
+*Lagt til 7. desember 2026: Irenes beslutning.* Etter funn 1 i brukertesten: en testperson byttet aldersgruppe uten å trykke «Vis tallene», og leste tallene for alle aldre uten å merke det.
+
+- Rett under skjemaet står «Du ser nå:» og utvalget som vises, for eksempel «Influensa, sesongen 2025/2026, alle aldersgrupper» (løsning C).
+- Endrer brukeren sesong eller aldersgruppe uten å trykke «Vis tallene», står det ved knappen: «Du har endret valget. Trykk «Vis tallene» for å se de nye tallene.» Teksten forsvinner hvis valget settes tilbake. Den leses opp av skjermlesere (`aria-live="polite"`) (løsning B).
+- Uten JavaScript står bare «Du ser nå».
 
 ### 6.2 Hente data
 
@@ -252,6 +267,10 @@ Appen viser andel positive uke for uke som en linjegraf. Realiserer UJ-1.
 - Punktene blir mindre jo smalere grafen er, slik at de ikke overlapper på smale skjermer. *Endret 24. november 2026: Irenes beslutning.*
 - Når brukeren holder musa over et punkt, viser den lille boksen (verktøytipset) uka, antall tester, antall positive prøver og andelen, med de samme tallene som i tabellen. *Endret 24. november 2026: Irenes beslutning.*
 - Grafen og tabellen henger sammen. Peker brukeren på en uke i grafen, markeres samme rad i tabellen. Peker brukeren på eller går med tastaturet til en rad i tabellen, markeres punktet i grafen. Markeringen er ikke bare farge: raden får fet skrift og strek over og under, og punktet blir større og får verktøytipset. *Endret 24. november 2026: Irenes beslutning.*
+- Under grafen står en kort tekst. Har utvalget usikre uker, forklarer den fylt og åpen sirkel (FR-10). Uten usikre uker står «Alle ukene har nok tester.» i stedet for symbolene, slik at teksten ikke leses som at grafen bare viser sikre uker. Mangler en uke andel fordi antall positive er skjult, står også «Uker med skjulte tall gir brudd i linjen.» *Endret 3. desember 2026: Irenes beslutning etter brukertesten.*
+- Toppuka (FR-30) markeres i grafen med egen farge (FHIs Rød 1), egen form (trekant) og en etikett, for eksempel «Høyeste: 28,8 %», eller «Høyeste så langt» i sesongen som pågår. Er toppuka usikker, er trekanten åpen, som andre usikre uker. *Endret 7. desember 2026: Irenes beslutning.*
+- På smal skjerm (under 40em, for eksempel en telefon) er grafen høyere, viser færre ukeetiketter (høyst 6) og har større tekst. Teksten i grafen følger tekststørrelsen på siden, også med 200 % tekst. *Endret 7. desember 2026: Irenes beslutning.*
+- Peker brukeren på en uke i grafen som er skjult i den korte tabellen på smal skjerm (FR-11), vises alle ukene i tabellen, og raden markeres. Grafen og tabellen stemmer alltid overens. *Endret 7. desember 2026: Irenes beslutning.*
 
 #### FR-10: Markere usikre uker
 
@@ -261,17 +280,32 @@ Appen markerer usikre uker (færre enn 30 tester, skjult antall tester, eller fl
 - Uker med flere positive prøver enn tester viser andelen som den er (over 100 %). De markeres som usikre og får en egen fotnote på enkel norsk: «Flere positive prøver enn tester denne uka. Det kan skyldes hvordan prøvene er registrert. Tolk tallet med forsiktighet.» De telles ikke i R2, som bare teller uker med færre enn 30 tester (FR-15). *Endret 24. november 2026: Irenes beslutning i story 2.4. Fotnoten: Endret 24. november 2026: Irenes beslutning.*
 - En uke med 0 tester og flere enn 0 positive er usikker og får fotnoten, men ingen andel, fordi andelen ikke kan regnes ut. *Endret 24. november 2026: Irenes beslutning.*
 - Usikre uker skilles fra andre uker med form (for eksempel åpen sirkel i stedet for fylt), ikke bare med farge.
-- Grafen har en forklaring som sier hva markeringen betyr. Forklaringen av fylt og åpen sirkel vises alltid under grafen, også når ingen uke er usikker. Når ingen uke har en andel, vises ingen graf og heller ingen forklaring. *Endret 24. november 2026: Irenes beslutning.*
+- Grafen har en forklaring som sier hva markeringen betyr. Forklaringen av fylt og åpen sirkel vises under grafen bare når minst én uke er usikker. Uten usikre uker står «Alle ukene har nok tester.» (FR-9). Når ingen uke har en andel, vises ingen graf og heller ingen forklaring. *Endret 24. november 2026: Irenes beslutning.* *Endret 3. desember 2026: Irenes beslutning etter brukertesten.*
 - I tabellen er usikre uker merket med tegn og fotnote.
 
 #### FR-11: Vise tabell
 
 Appen viser tallene i en tabell ved siden av eller under grafen.
 
-- Kolonner: uke, tester, positive prøver og andel positive.
+- Kolonner i denne rekkefølgen: uke, andel positive, tester og positive prøver. Andel positive står som andre kolonne, slik at den synes uten å rulle på mobil. *Endret 3. desember 2026: Irenes beslutning etter brukertesten.*
+- Er tabellen bredere enn skjermen, står «Rull sidelengs i tabellen for å se alle kolonnene» over tabellen. Hintet vises ikke når hele tabellen får plass. *Endret 3. desember 2026: Irenes beslutning etter brukertesten.*
 - Tallene i tabellen er de samme som i grafen.
+- På smal skjerm (under 40em) viser tabellen de siste 8 ukene, teksten «Tabellen viser de siste 8 av 33 ukene.» og knappen «Vis alle ukene». Etter et trykk viser knappen «Vis bare de siste ukene». Uten JavaScript, og på bredere skjerm, vises alle ukene. *Endret 7. desember 2026: Irenes beslutning.*
 - Skjulte verdier vises som «skjult» eller «mangler», ikke som 0. «mangler» brukes bare når et tall er skjult. En uke med 0 tester viser «kan ikke regnes ut» i kolonnen for andel positive. *Endret 24. november 2026: Irenes beslutning.*
 - Andelen vises med én desimal og komma, for eksempel «20,8 %». *Endret 24. november 2026: Irenes beslutning.*
+
+#### FR-30: Nøkkeltall over grafen
+
+*Lagt til 7. desember 2026: Irenes beslutning.*
+
+Over grafen står noen få tall, slik at brukeren ser hovedtrekkene uten å lese hele grafen.
+
+- «Høyeste»: uka med høyest andel og andelen, for eksempel «28,8 % i uke 51». I sesongen som pågår står det «Høyeste så langt». Toppuka velges blant alle ukene med andel, også usikre uker. Er toppuka usikker, står «usikker uke» ved tallet, og R6 slår inn (FR-29). Andelene sammenlignes uavrundet. Har flere uker nøyaktig samme høyeste andel, er det den første.
+- «Siste uke med tall»: den siste uka med andel, og andelen. Er uka usikker, står «usikker uke» ved tallet.
+- Endringen fra uka før og fra 4 uker før den siste uka med tall, i prosentpoeng, med begge andelene i parentes som i mal 2 (FR-23): «opp 2,1 prosentpoeng (5,3 % mot 3,2 %)», «ned 0,4 prosentpoeng (2,8 % mot 3,2 %)» eller «uendret (3,2 % mot 3,2 %)». Den første andelen er alltid den siste uka med tall. *Endret 8. desember 2026: Irenes beslutning.* Endringen regnes av de avrundede andelene, så den stemmer med tabellen. Mangler en av ukene andel, står «kan ikke regnes ut». Går sesongen ikke så langt tilbake, vises ikke linjen. Er uka det regnes fra usikker, står det ved tallet.
+- Endringen er nøytral. Appen sier ikke om den er stor eller liten (kapittel 8). Det kan KI-forklaringen gjøre, fordi den får alle ukene.
+- «Prosentpoeng» forklares i «Hva betyr ordene?» (FR-13). *Endret 8. desember 2026: Irenes beslutning.*
+- Uten noen uke med andel vises ingen nøkkeltall.
 
 #### FR-12: Vise kildehenvisning
 
@@ -287,7 +321,7 @@ Endret 23. november 2026: bruker FHIs ordlyd fra story 1.4.
 
 #### FR-13: Vise faste begrepsforklaringer
 
-Appen har faste, korte forklaringer på enkel norsk for disse begrepene: andel positive, test og positiv prøve, sesong, aldersgruppe, overvåkingstype, MSIS og «for tynt datagrunnlag».
+Appen har faste, korte forklaringer på enkel norsk for disse begrepene: andel positive, prosentpoeng, test og positiv prøve, sesong, aldersgruppe, overvåkingstype, MSIS og «for tynt datagrunnlag». *Endret 8. desember 2026: Irenes beslutning: prosentpoeng er lagt til, med teksten «Forskjellen mellom to prosenttall. Går andelen fra 2 % til 3 %, er det opp 1 prosentpoeng.»*
 
 - Tekstene er skrevet på forhånd og ligger i koden, ikke laget av KI.
 - Hver forklaring er på høyst tre setninger og bruker ingen andre faguttrykk uten å forklare dem.
@@ -296,7 +330,7 @@ Appen har faste, korte forklaringer på enkel norsk for disse begrepene: andel p
 
 ### 6.5 Varsel om tynt datagrunnlag
 
-Appen sjekker hvert utvalg mot fem faste kontrollregler. Hvis minst én slår inn, vises et varsel om tynt datagrunnlag. Reglene beregnes i koden, ikke av KI, og gir samme svar hver gang for de samme tallene. Realiserer UJ-2.
+Appen sjekker hvert utvalg mot seks faste kontrollregler (R6 er lagt til 7. desember 2026: Irenes beslutning). Hvis minst én slår inn, vises et varsel om tynt datagrunnlag. Reglene beregnes i koden, ikke av KI, og gir samme svar hver gang for de samme tallene. Realiserer UJ-2.
 
 Alle reglene beregnes over **ukene i utvalget**: ukene i valgt sesong (uke 40 til uke 20, eller til siste publiserte uke) for valgt virus og aldersgruppe.
 
@@ -344,20 +378,34 @@ Appen viser varsel når utvalget har minst én uke som starter før 1. mars 2025
 - Sesongen 2024/2025 gir alltid varsel etter R5. Sesongene 2025/2026 og 2026/2027 gir aldri varsel etter R5.
 - Begrunnelse: Fra 1. mars 2025 er alle norske mikrobiologiske laboratorier med i MSIS-labdatabasen, så tall før og etter kan ikke sammenlignes direkte (FHI, metadata for tabell 724, 729 og 731).
 
+#### FR-29: R6 – toppuka er usikker
+
+*Lagt til 7. desember 2026: Irenes beslutning.*
+
+Appen viser varsel når uka med høyest andel (toppuka i FR-30) er en usikker uke.
+
+- Toppuka har 29 tester → varsel. Toppuka har 30 tester → ikke varsel etter R6.
+- En toppuke med flere positive prøver enn tester gir varsel.
+- Usikre uker som ikke er toppuka, gir ikke varsel etter R6.
+- Teksten sier hvilken uke det gjelder og hvorfor, for eksempel «Uka med høyest andel, uke 49, er usikker fordi den har bare 29 tester. Toppen i grafen kan derfor være tilfeldig.»
+- Begrunnelse: Nøkkeltallet «Høyeste» og etiketten i grafen trekker blikket mot toppuka. En topp fra en uke med få tester kan være tilfeldig, og det skal brukeren få vite.
+- Per 7.12.2026 slår R6 ikke inn for noen av de 10 utvalgene i testsettet. Toppuka har der minst 729 tester.
+
 #### FR-19: Vise varselet
 
 Når minst én kontrollregel slår inn, viser appen varselet over grafen. Varselet sier hvilke regler som slo inn.
 
 - Varselet lister hver regel som slo inn, med en setning på enkel norsk og de faktiske tallene, for eksempel «6 av 20 uker har færre enn 30 tester».
+- Overskriften er «For tynt datagrunnlag» for alle regler. Begrunnelsen står rett under overskriften, og første setning i hver begrunnelse er uthevet med fet skrift. Deretter står «Tallene bør derfor tolkes med forsiktighet.», og lenken «Hva betyr dette?» står nederst. Teksten til hver regel er den samme som før, og KI-prompten bruker den uendret. *Endret 3. desember 2026: Irenes beslutning etter brukertesten.*
 - Når ingen regel slår inn, vises ikke varselet.
 - Varselet skilles fra resten av siden med ikon og overskrift, ikke bare med farge.
 - Varselet har FHIs Rød 3 (#FBD1CD) som bakgrunn, slik at det er tydelig rosa. Rammen og ikonet har Rød 1 (#D14641), og ikonet har minst 3:1 kontrast mot bakgrunnen. *Endret 24. november 2026: Irenes beslutning.*
-- Varselet har en lenke til begrepsforklaringen for «for tynt datagrunnlag». Lenken har FHIs Blå 1 (#393C61) og er understreket. Kontrasten mot den rosa bakgrunnen er 7,6:1, over kravet på 4,5:1. *Endret 24. november 2026: Irenes beslutning.*
-- For hvert tilfelle i testsettet (SM-3) gir R1–R5 riktig resultat og riktig begrunnelse.
+- Varselet har en lenke til begrepsforklaringen for «for tynt datagrunnlag», nederst i varselet. Lenken har FHIs Blå 1 (#393C61) og er understreket. Kontrasten mot den rosa bakgrunnen er 7,6:1, over kravet på 4,5:1. *Endret 24. november 2026: Irenes beslutning.*
+- For hvert tilfelle i testsettet (SM-3) gir R1–R6 riktig resultat og riktig begrunnelse. *Endret 7. desember 2026: Irenes beslutning.*
 
 ### 6.6 KI-forklaring
 
-En språkmodell skriver en kort forklaring av tallene. Dette er det eneste KI-en gjør i v1.
+En språkmodell skriver en kort forklaring av tallene. Dette er det eneste KI-en gjør i v1. Alle tre malene har KI-forklaring. *Endret 7. desember 2026: Irenes beslutning.*
 
 #### FR-20: Skrive KI-forklaring
 
@@ -388,23 +436,37 @@ Når KI-nøkkelen mangler, eller språkmodellen gir feil, virker resten av appen
 - Hvis selve hentingen av forklaringen feiler, for eksempel ved nettverksfeil, vises den samme meldingen.
 - Graf, tabell, begrepsforklaringer, varsel og kildehenvisning vises i begge tilfellene.
 
-### 6.7 Mal 2 – sammenligning av sesonger (strekkmål)
+### 6.7 Mal 2 – sammenligning av sesonger
 
-Bygges bare hvis tiden tillater det (se kapittel 5).
+*Endret 7. desember 2026: Irenes beslutning.* Mal 2 er med i v1 og er ikke lenger strekkmål. Mal 2 har alt mal 1 har: graf, tabell, usikre uker, varsel, kildehenvisning, begrepsforklaringer, KI-forklaring, «Hent nyeste tall nå» og «Les mer hos FHI». Mal 2 bygger på resultatsiden for mal 1 fra story 5.3 og bruker fanene (FR-1), nøkkeltallene (FR-30), toppuka i grafen (FR-9), R6 (FR-29), «Du ser nå» (FR-32), den korte tabellen på smal skjerm (FR-11) og lenken til telefonen (FR-31). *Endret 7. desember 2026: Irenes beslutning.*
 
 #### FR-23: Sammenligne to sesonger
 
 Brukeren kan velge mal 2, virus og eventuelt aldersgruppe, og se denne sesongen og forrige sesong i samme graf.
 
 - «Denne sesongen» er siste sesong med data. «Forrige» er sesongen før.
+- Mal 2 velges med fanen «Mot i fjor», som er fane nummer to etter «Uke for uke» (FR-1), eller med lenken «Sammenlign med forrige sesong» under hvert viruskort på forsiden. Virus og aldersgruppe følger med. Mal 2 har ikke noe sesongvalg. Hele spørsmålet står som overskrift under fanene, for eksempel «Sammenlign RSV denne sesongen med forrige». *Endret 7. desember 2026: Irenes beslutning.*
 - Begge sesongene vises uke for uke fra uke 40, slik at samme uke i sesongen ligger på samme sted.
 - 2026 har uke 53. Når bare den ene sesongen har uke 53, vises den uken bare for den sesongen, og den andre sesongen har ikke noe punkt der.
 - De to linjene skilles med linjetype (hel og stiplet) og etiketter direkte på grafen, ikke bare med farge.
-- Tabellen viser begge sesongene side om side.
+- Toppuka i hver sesong markeres som i mal 1: trekant, egen farge og etikett, for eksempel «Høyeste så langt: 0,3 %» for denne sesongen og «Høyeste forrige sesong: 16,7 %» for forrige (FR-9). *Endret 7. desember 2026: Irenes beslutning.*
+- Over grafen står nøkkeltall som i FR-30: «Høyeste så langt» og «Siste uke med tall» for denne sesongen, «Høyeste» for forrige sesong, og andelen i forrige sesong i samme uke i sesongen som siste uke med tall. Forskjellen i den uka står nøytralt i prosentpoeng, med begge andelene i parentes, for eksempel «2,1 prosentpoeng høyere enn forrige sesong (5,3 % mot 3,2 %)», «0,4 prosentpoeng lavere enn forrige sesong (2,8 % mot 3,2 %)» eller «lik forrige sesong (3,2 % mot 3,2 %)». Den første andelen er alltid denne sesongen. Mangler en av ukene andel, står «kan ikke regnes ut». *Endret 7. desember 2026: Irenes beslutning.*
+- Tabellen viser begge sesongene side om side: uke, andel positive for hver sesong, og tester og positive prøver for hver sesong. På smal skjerm vises 8 uker som i FR-11, til og med siste uke med tall i sesongen som pågår, ikke de siste 8 ukene av sesongen. Ellers ville den korte tabellen bare vist uker uten tall for denne sesongen. Teksten over knappen er for eksempel «Tabellen viser 8 av 33 uker, til og med siste uke med tall i sesongen 2026/2027.» *Endret 7. desember 2026: Irenes beslutning. Endret 8. desember 2026: Irenes beslutning.*
+- Kildehenvisningen (FR-12), begrepsforklaringene (FR-13), «Hent nyeste tall nå» (FR-25) og «Les mer hos FHI» (FR-28) vises som for mal 1. *Endret 7. desember 2026: Irenes beslutning.*
+- Mal 2 har KI-forklaring etter FR-20–FR-22. Språkmodellen får tallene for begge sesongene og resultatet av kontrollreglene for hver sesong. *Endret 7. desember 2026: Irenes beslutning.*
+- KI-forklaringen for mal 2 følger reglene i FR-21, og i tillegg disse fire (Irenes beslutning 7. desember 2026):
+  - Sammenlign samme uke i sesongen, ikke samme dato.
+  - Si hvilken sesong som ligger høyest nå, og om toppen kom tidligere eller senere.
+  - Ikke kall forskjellen en trend når sesongen som pågår har få uker. «Få uker» er bestemt slik (Irenes beslutning 7. desember 2026):
+    - **Influensa:** Så lenge andelen i sesongen som pågår ikke har vært 10 % eller mer i noen uke, skal forklaringen ikke si at andelen går opp eller ned, bare beskrive tallene. Kilde: FHIs utbruddsgrense for influensa (10 % positive av testede) og ECDCs regel om at trender på basisnivå ikke sier noe (ECDC, «Indicators of influenza activity»). Usikre uker (FR-10) teller ikke, og andelen sjekkes avrundet til én desimal, slik tabellen viser den: 9,96 % vises som 10,0 % og teller. *Endret 8. desember 2026: Irenes beslutning.*
+    - **RSV og SARS-CoV-2:** Forklaringen skal ikke si noe om retning før sesongen som pågår har minst 3 uker med tall. Jeg fant ingen standard for disse virusene hos FHI, ECDC eller CDC. Grensen er valgt for å henge sammen med R4 (FR-17), som også krever 3 uker med tall for å se en retning.
+    - Koden avgjør hvilken regel som gjelder, ut fra viruset og tallene for sesongen som pågår, og setter bare den regelen inn i prompten. «Uker med tall» teller som i R4: uker som ikke er manglende. Tester med konstruerte data sjekker at riktig regel står i prompten for hvert virus, at den forsvinner når grensen er nådd, og for influensa at usikre uker ikke teller og at grensen gjelder den avrundede andelen. *Endret 8. desember 2026: Irenes beslutning.*
+  - Si hvilken sesong et varsel gjelder.
+- Prompten for mal 2 står i en egen fil (`prompts/forklaring-mal2.md`). Den har de samme reglene som prompten for mal 1, og de fire reglene over. Prompten for mal 1 endres ikke, så de lagrede forklaringene for testsettet (SM-4, story 7.4) gjelder fortsatt. *Endret 7. desember 2026: Irenes beslutning.*
 
 #### FR-24: Kontrollregler for mal 2
 
-Kontrollreglene R1–R5 beregnes for hver sesong for seg. Varselet vises hvis minst én regel slår inn for én av sesongene, og sier hvilken sesong det gjelder.
+Kontrollreglene R1–R6 beregnes for hver sesong for seg. Varselet vises hvis minst én regel slår inn for én av sesongene, og sier hvilken sesong det gjelder: hver begrunnelse begynner med sesongen, for eksempel «Sesongen 2026/2027: Utvalget har bare 6 kjente positive prøver …». *Endret 7. desember 2026: Irenes beslutning.*
 
 - Per 20.11.2026 sammenligner mal 2 sesongen 2026/2027 med 2025/2026. Ingen av dem går over 1. mars 2025, så R5 slår ikke inn. R5 slår bare inn hvis forrige sesong er 2024/2025.
 - Tidlig i sesongen som pågår kan R1 og R4 slå inn for «denne sesongen».
@@ -448,6 +510,17 @@ Hver virusside viser en boks «Les mer hos FHI» med faste lenker til FHI.
 - Lenkene viser tydelig at de går til FHI, med de samme fargene som resten av appen og kontrast etter NFR-4.
 - Appen henter ikke innhold fra disse sidene og tolker dem ikke. Boksen gir ingen nye nettkall.
 - Utsiktene for sesongen 2025–26 er ikke med, fordi de gjelder forrige sesong.
+
+#### FR-31: Åpne siden på telefonen
+
+*Lagt til 7. desember 2026: Irenes beslutning.*
+
+Resultatsiden har en lenke til seg selv, slik at brukeren kan åpne samme utvalg på telefonen.
+
+- Under «Åpne siden på telefonen» står adressen til siden med valgt utvalg, som vanlig lenke.
+- Knappen «Del lenken» åpner telefonens delemeny der nettleseren har det, og kopierer ellers lenken, også på http-adresser på det lokale nettverket. Knappen vises bare når nettleseren kan dele eller kopiere. Uten JavaScript står bare adressen.
+- Er siden åpnet på localhost, 127.x.x.x, ::1 eller 0.0.0.0, sier siden at lenken bare virker på maskinen appen kjører på. README forklarer hvordan appen startes slik at telefonen kan nå den.
+- Ingen QR-kode og ingen nye avhengigheter (Irenes valg 7.12.2026, alternativ 3).
 
 ## 7. Ikke-funksjonelle krav
 
@@ -511,6 +584,8 @@ Alle automatiske tester kjører uten nett og uten KI-nøkkel. De bruker lagrede 
 
 Hentet fra `docs/sjekkliste.md` og bekreftet av gruppen 20. november 2026. Hovedskjermen kan brukes på mobil (fra 360 piksler bredde) og PC uten vannrett rulling.
 
+- Det gjelder også med 200 % tekststørrelse. Kortene på forsiden er aldri bredere enn skjermen, og lange ord deles med bindestrek etter norske regler (`lang="nb"`), ikke midt i ordet. Tabellen kan rulle sidelengs inni sin egen boks (FR-11). *Endret 3. desember 2026: Irenes beslutning etter brukertesten.*
+
 ## 8. Ikke-mål
 
 - Appen tolker ikke tallene selv utover KI-forklaringen, og gir ingen råd om smittevern.
@@ -523,19 +598,22 @@ Hentet fra `docs/sjekkliste.md` og bekreftet av gruppen 20. november 2026. Hoved
 **Med i v1**
 - Mal 1 for influensa (tabell 724), RSV (729) og SARS-CoV-2 (731), bygget i den rekkefølgen.
 - Overvåkingstype: vanlig klinisk praksis.
-- Graf, tabell, usikre uker, begrepsforklaringer, kildehenvisning, varsel (R1–R5) og KI-forklaring.
+- Graf, tabell, usikre uker, begrepsforklaringer, kildehenvisning, varsel (R1–R6) og KI-forklaring. Alle tre malene har KI-forklaring. *Endret 7. desember 2026: Irenes beslutning.*
+- Mal 2, sammenligning av sesonger (FR-23, FR-24), med alt mal 1 har, også KI-forklaring. *Endret 7. desember 2026: Irenes beslutning.*
+- Mal 3, med minst graf, tabell, varsel, kildehenvisning og KI-forklaring. Resten av innholdet bestemmer Irene senere. *Endret 7. desember 2026: Irenes beslutning.*
 - Mellomlagring og feilmelding når FHI-API-et ikke svarer.
 - Knappen «Hent nyeste tall nå» (FR-25, lagt til 20. november 2026).
 - Teksten «Hvorfor ikke bare spørre en chatbot?» (FR-26, lagt til 24. november 2026, på forsiden fra 25. november 2026).
 - Forside med viruskort og egen resultatside (FR-27, lagt til 25. november 2026).
 - Boksen «Les mer hos FHI» med faste lenker (FR-28, endret 1. desember 2026: Irenes beslutning).
+- Brukeropplevelse på telefon for mal 1: faner (FR-1), R6 (FR-29), nøkkeltall (FR-30), lenke for å åpne siden på telefonen (FR-31), «Du ser nå» og teksten ved knappen (FR-32), kort tabell og større graf på smal skjerm (FR-9, FR-11). *Lagt til 7. desember 2026: Irenes beslutning.*
 
 **Strekkmål**
-- Mal 2, sammenligning av sesonger (FR-23, FR-24).
+- Ingen. Mal 2 er flyttet til v1. *Endret 7. desember 2026: Irenes beslutning.*
 
 **Ikke med nå**
 - Fyrtårnsystemet som eget valg. Mulig utvidelse: gir prøver som er tatt bare for overvåking, men færre prøver og flere usikre uker.
-- Mal 3 (aldersfordeling) og mal 4 (fylker, tabell 733).
+- Mal 4 (fylker, tabell 733). Mal 3 er flyttet til v1. *Endret 7. desember 2026: Irenes beslutning.*
 - Fritekstspørsmål (se briefens Vision).
 - Data fra før uke 40 i 2024 (finnes bare på bestilling fra FHI).
 - Andre registre enn MSIS, andre MSIS-tabeller og mage-tarm-virus.
@@ -548,8 +626,8 @@ Hentet fra `docs/sjekkliste.md` og bekreftet av gruppen 20. november 2026. Hoved
 
 - **SM-1: Korrekte tall.** Et fast testsett med 10 malspørsmål fordelt på influensa, RSV og SARS-CoV-2, med fasit hentet manuelt fra FHI. Mål: 10 av 10 gir samme tall som fasiten. Automatiske tester mot lagrede API-svar. For utvalg i sesongen som pågår, er kravet at fasiten og API-svaret er fra samme FHI-oppdatering (samme «sist oppdatert»), ikke at de er hentet samme dag. Testen sjekker at API-svaret er hentet før neste oppdatering torsdag kl. 13. *Endret 1. desember 2026: Irenes beslutning.* Validerer FR-2, FR-3, FR-4, FR-6.
 - **SM-2: Kildehenvisning.** Mål: 100 % av svarene i testsettet har korrekt kildehenvisning. Automatiske tester. Validerer FR-12.
-- **SM-3: Riktig varsel.** Testsettet har utvalg som kan velges i appen, både der varselet skal vises og der det ikke skal vises. Eksempler på utvalg som kan gi varsel er smale aldersgrupper tidlig i sesongen som pågår (R1, for eksempel RSV 80+ år i 2026/2027) og sesongen 2024/2025, som alltid gir varsel etter R5. De konkrete tilfellene bekreftes når testsettet lages fra ekte tall. R2 og R3 slår ikke inn i ekte data per 20.11.2026 (se kapittel 6.5), så de testes bare med konstruerte data. Grensetilfellene for hver regel (19/20 positive, 20 %/25 % uker med færre enn 30 tester, 20 %/30 % manglende uker, 2/3 uker) testes med konstruerte testdata i `tests/fixtures/`. Mål: riktig varsel med riktig begrunnelse i alle tilfeller. Automatiske tester. Validerer FR-14–FR-19.
-- **SM-4: Forklaringens kvalitet.** KI-forklaringene i testsettet vurderes mot sjekklisten i FR-21. Mål: alle består. Manuell gjennomgang av lagrede forklaringer. Validerer FR-20, FR-21.
+- **SM-3: Riktig varsel.** Testsettet har utvalg som kan velges i appen, både der varselet skal vises og der det ikke skal vises. Eksempler på utvalg som kan gi varsel er smale aldersgrupper tidlig i sesongen som pågår (R1, for eksempel RSV 80+ år i 2026/2027) og sesongen 2024/2025, som alltid gir varsel etter R5. De konkrete tilfellene bekreftes når testsettet lages fra ekte tall. R2 og R3 slår ikke inn i ekte data per 20.11.2026 (se kapittel 6.5), så de testes bare med konstruerte data. Grensetilfellene for hver regel (19/20 positive, 20 %/25 % uker med færre enn 30 tester, 20 %/30 % manglende uker, 2/3 uker, og for R6 en toppuke med 29/30 tester, lagt til 7. desember 2026) testes med konstruerte testdata i `tests/fixtures/`. Mål: riktig varsel med riktig begrunnelse i alle tilfeller. Automatiske tester. Validerer FR-14–FR-19 og FR-29.
+- **SM-4: Forklaringens kvalitet.** KI-forklaringene i testsettet vurderes mot sjekklisten i FR-21. Mål: alle består. Manuell gjennomgang av lagrede forklaringer. Validerer FR-20, FR-21. *Endret 1. desember 2026: Irenes beslutning.* De lagrede forklaringene for testsettet er laget med Claude Code via abonnementet, med modellen Claude Opus 5.5 (`claude-opus-5-5`), i stedet for Haiku (`claude-haiku-5-5`) via API-et, fordi Irene ikke vil betale utover abonnementet. Promptene er bygget med appens egen kode og `prompts/forklaring.md`, og prompt og svar står i `docs/ki-forklaringer.md`. Appen selv bruker fortsatt Haiku via API-et når det finnes en nøkkel. For mal 2 lages 2–3 lagrede forklaringer på samme måte som i story 7.4: prompten lages av appens kode med lagrede API-svar, og svaret skrives av Claude Code via abonnementet, uten API-nøkkel. De vurderes mot FR-21 og de fire reglene for mal 2 i FR-23. *Endret 7. desember 2026: Irenes beslutning.*
 
 **Brukertesting**
 
@@ -572,6 +650,12 @@ FR-25 («Hente nyeste tall nå») ble lagt til 20. november 2026, etter at PRD-e
 FR-26 («Hvorfor ikke bare spørre en chatbot?») ble lagt til 24. november 2026 etter Irenes beslutning, under arbeidet med story 3.7.
 
 FR-27 («Forside med viruskort») ble lagt til 25. november 2026 etter Irenes beslutning, etter tilbakemelding fra en testperson. Skissen i kapittel 6.0 viser resultatsiden. Forsiden er beskrevet i FR-27.
+
+Mal 2 ble flyttet fra strekkmål til v1, og mal 3 ble lagt til i v1, 7. desember 2026 etter Irenes beslutning. Alle tre malene har KI-forklaring. Mal 3 er aldersfordeling, og resten av innholdet bestemmes senere.
+
+Mal 2 bygges etter story 5.3 og bruker fanene, nøkkeltallene, toppuka og R6 derfra (Irenes beslutning 7. desember 2026). KI-forklaringen for mal 2 har fire egne regler og en egen promptfil, slik at prompten for mal 1 er uendret.
+
+FR-29–FR-32 ble lagt til 7. desember 2026 etter Irenes beslutning, i story 5.3 (brukeropplevelse på telefon). Telefonen ble prioritert foran mal 2. FR-32 bygger på funn 1 fra brukertesten (løsning B og C i `docs/brukertest-forslag.md`).
 
 ## 12. Åpne spørsmål
 

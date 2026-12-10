@@ -277,6 +277,56 @@ def test_r5_teller_også_manglende_uker() -> None:
     assert utslag_for(serie, "R5")
 
 
+# --- R6: uka med høyest andel er usikker (FR-29) ---
+
+
+def test_r6_grensetilfelle_29_tester() -> None:
+    serie = serie_fra_fixtur("724-r6-29-tester.json")
+    assert serie.toppuke == serie.uker[-1]
+    assert utslag_for(serie, "R6") == Regelutslag(
+        "R6",
+        "Uka med høyest andel, uke 49, er usikker fordi den har bare 29 tester. "
+        "Toppen i grafen kan derfor være tilfeldig.",
+    )
+
+
+def test_r6_grensetilfelle_30_tester() -> None:
+    serie = serie_fra_fixtur("724-r6-30-tester.json")
+    assert serie.toppuke == serie.uker[-1]
+    assert utslag_for(serie, "R6") is None
+
+
+def test_r6_slår_inn_når_toppuka_har_færre_enn_30_tester() -> None:
+    serie = serie_av(*[(1000, 50)] * 9, (29, 10))
+    assert tekst_for(serie, "R6") == (
+        "Uka med høyest andel, uke 49, er usikker fordi den har bare 29 tester. "
+        "Toppen i grafen kan derfor være tilfeldig."
+    )
+
+
+def test_r6_slår_ikke_inn_når_toppuka_har_30_tester() -> None:
+    assert utslag_for(serie_av(*[(1000, 50)] * 9, (30, 10)), "R6") is None
+
+
+def test_r6_entall_ved_1_test() -> None:
+    serie = serie_av(*[(1000, 50)] * 9, (1, 1))
+    assert "fordi den har bare 1 test." in tekst_for(serie, "R6")
+
+
+def test_r6_flere_positive_enn_tester() -> None:
+    serie = serie_av(*[(1000, 50)] * 9, (40, 50))
+    assert "fordi den har flere positive prøver enn tester." in tekst_for(serie, "R6")
+
+
+def test_r6_ser_ikke_på_usikre_uker_som_ikke_er_toppen() -> None:
+    serie = serie_av(*[(1000, 300)] * 9, (10, 1))
+    assert utslag_for(serie, "R6") is None
+
+
+def test_r6_uten_andel_slår_ikke_inn() -> None:
+    assert utslag_for(serie_av((None, None), (0, 0)), "R6") is None
+
+
 # --- Alle regler ---
 
 
@@ -289,7 +339,7 @@ def test_utslagene_kommer_i_rekkefølge() -> None:
     uker = (Uke(2025, 8, 10, 1), Uke(2025, 9, None, None), Uke(2025, 10, None, None))
     serie = Dataserie(utvalg, uker)
     regler = [u.regel for u in kontrollregler.vurder(serie)]
-    assert regler == ["R1", "R2", "R3", "R4", "R5"]
+    assert regler == ["R1", "R2", "R3", "R4", "R5", "R6"]
 
 
 def test_tom_serie_gir_r1_og_r4() -> None:

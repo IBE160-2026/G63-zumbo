@@ -119,10 +119,10 @@
 - [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Irene: se gjennom PR #99, funnet om uke 18 og 19 i 2025 (ikke merget)
 - [ ] 2026-12-08 [mal-2](948-2026-12-07-20-52-18-mal-2.md) — Mal 1: endringen med andelene i parentes er ikke sett i 375 px med 200 % tekst
 - [ ] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Irene: legge `sm4-vurdering.md` i arbeidsmappen, så promptene for mal 1 og 2 kan endres og forklaringene lages på nytt
-- [ ] 2026-12-08 [mal-3](945-2026-12-08-23-40-06-mal-3.md) — Irene: laste ned fasit for mal 3 før torsdag 10.12 kl. 13 (FHI 3.12.2026, uke 45–48) og sjekke PR #102
+- [x] 2026-12-08 [mal-3](945-2026-12-08-23-40-06-mal-3.md) — Irene: laste ned fasit for mal 3 før torsdag 10.12 kl. 13 (FHI 3.12.2026, uke 45–48) og sjekke PR #102 (løst 2026-12-10)
 - [ ] 2026-12-08 [mal-3](945-2026-12-08-23-40-06-mal-3.md) — Åpen søyle for usikker gruppe er bare testet i koden, ikke sett i skjermbilder
-- [ ] 2026-12-08 [mal-3](945-2026-12-08-23-40-06-mal-3.md) — Irene: godta at andelene over søylene står uten «%» med 200 % tekst
-- [ ] 2026-12-08 [mal-3](945-2026-12-08-23-40-06-mal-3.md) — README (#77) skal beskrive mal 3 før merge
+- [x] 2026-12-08 [mal-3](945-2026-12-08-23-40-06-mal-3.md) — Irene: godta at andelene over søylene står uten «%» med 200 % tekst (løst 2026-12-10)
+- [x] 2026-12-08 [mal-3](945-2026-12-08-23-40-06-mal-3.md) — README (#77) skal beskrive mal 3 før merge (løst 2026-12-10)
 - [x] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Med 200 % tekst er etiketten «Høyeste forrige sesong» kuttet i venstre kant av grafen (mal 2, influensa) (løst 2026-12-08)
 - [x] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Trekanten for toppuka er halvveis kuttet når toppuka er første eller siste uke i grafen (løst 2026-12-08)
 - [ ] 2026-12-08 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — Irene: godkjenne PRD-diffen for mal 3; ved commit slås SM-4 sammen med setningene fra #89
@@ -132,3 +132,10 @@
 - [ ] 2026-12-08 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — Med 200 % tekst berører sesongnavnene i grafen for mal 2 linjene
 - [ ] 2026-12-10 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — Irene: se gjennom PR #103, merkingen av kommentarene (ikke merget)
 - [ ] 2026-12-10 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — `logg-8-des-kveld` er pushet, men har ingen PR, så loggen for 8.12 kveld er ikke i main
+- [ ] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Irene: legge sm4-vurdering.md i rotmappen; SM-4 ny runde er ikke gjort
+- [ ] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Irene: sette 7-4 til done i sprint-status (#89 er merget)?
+- [ ] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Irene: fjerne worktreene story-8-mal3 og prd-mal3 (#102 er merget)?
+- [ ] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Irene: PR for logg-8-des-kveld, så loggene kommer inn i main?
+- [ ] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — README har ikke noe skjermbilde
+- [ ] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Mal.tittel brukes ikke lenger i appen etter #78
+

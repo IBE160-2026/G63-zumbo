@@ -114,6 +114,8 @@ def test_fanen_uke_for_uke_er_valgt_og_mot_i_fjor_er_nummer_to(
         ),
         # «Mot i fjor» er fane nummer to, uten sesong (FR-1, FR-23).
         ("/sammenlign?virus=influensa&alder=alle", "", "Mot i fjor"),
+        # «Aldersgrupper» er fane nummer tre, med sesongen (FR-1, FR-33).
+        ("/aldersgrupper?virus=influensa&sesong=2025%2F2026", "", "Aldersgrupper"),
     ]
 
 

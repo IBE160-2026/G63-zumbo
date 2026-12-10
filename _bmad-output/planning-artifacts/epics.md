@@ -173,9 +173,9 @@ Brukeren kan velge RSV og SARS-CoV-2 i mal 1. Droppes hvis mal 1 for influensa i
 Testsettet med 10 spørsmål viser at tallene, kildehenvisningene og varslene er riktige. KI-forklaringene er gjennomgått, og den endelige README-en er testet ved å følge den fra en ny klone av repoet. **Fast frist: appen er ferdig 6. desember.** Veiledende: 4.–6. desember. Testspørsmålene (7.1) kan hentes tidligere.
 **Dekker:** SM-1–SM-4, FR-6, NFR-1, NFR-9, AD-11 (lokal kjøring)
 
-### Epic 8: Mal 2 og valgfritt
-Mal 2 er med i v1 og er ikke lenger strekkmål. Den bygges før innleveringen 15. desember, når mal 1 virker for alle tre virus og testene består (PRD kapittel 5). Mal 2 har alt mal 1 har, også KI-forklaring. Mal 3 er også med i v1, men får egne stories først når Irene har bestemt hva den skal vise. Vercel er fortsatt valgfritt (AD-11). *Endret 7. desember 2026: Irenes beslutning.*
-**Dekker:** FR-23, FR-24, AD-11 (Vercel, valgfritt)
+### Epic 8: Mal 2, mal 3 og valgfritt
+Mal 2 er med i v1 og er ikke lenger strekkmål. Den bygges før innleveringen 15. desember, når mal 1 virker for alle tre virus og testene består (PRD kapittel 5). Mal 2 har alt mal 1 har, også KI-forklaring. Mal 3 er også med i v1, men får egne stories først når Irene har bestemt hva den skal vise. Vercel er fortsatt valgfritt (AD-11). *Endret 7. desember 2026: Irenes beslutning.* Mal 3 (aldersfordeling) har story 8.4 og 8.5 (FR-33, FR-34). *Endret 8. desember 2026: Irenes beslutning.*
+**Dekker:** FR-23, FR-24, FR-33, FR-34, AD-11 (Vercel, valgfritt)
 
 ## Felles ferdigkriterier for utviklerstories
 
@@ -875,9 +875,9 @@ slik at jeg kan prøve appen selv (NFR-1, NFR-9).
 
 ---
 
-## Epic 8: Mal 2 og valgfritt
+## Epic 8: Mal 2, mal 3 og valgfritt
 
-Mal 2 er med i v1 og er ikke lenger strekkmål. Den bygges før innleveringen 15. desember, når mal 1 virker for alle tre virus og testene består (PRD kapittel 5). Mal 2 har alt mal 1 har, også KI-forklaring. Mal 3 er også med i v1, men får egne stories først når Irene har bestemt hva den skal vise. Vercel er fortsatt valgfritt (AD-11). *Endret 7. desember 2026: Irenes beslutning.*
+Mal 2 er med i v1 og er ikke lenger strekkmål. Den bygges før innleveringen 15. desember, når mal 1 virker for alle tre virus og testene består (PRD kapittel 5). Mal 2 har alt mal 1 har, også KI-forklaring. Mal 3 er også med i v1, men får egne stories først når Irene har bestemt hva den skal vise. Vercel er fortsatt valgfritt (AD-11). *Endret 7. desember 2026: Irenes beslutning.* Mal 3 (aldersfordeling) har story 8.4 og 8.5 (FR-33, FR-34). *Endret 8. desember 2026: Irenes beslutning.*
 
 ### Story 8.1: Mal 2 – to sesonger og kontrollregler per sesong
 
@@ -930,3 +930,44 @@ slik at jeg kan prøve den raskt (AD-11).
 **Og** cachen ligger i `/tmp/fhi-helsedata-cache`, og README sier at den er flyktig og bare gjelder én instans (AD-4, AD-11)
 **Og** en test sjekker at `VERCEL` i miljøet gir cachemappen i `/tmp`
 **Og** lenken og datoen for publiseringen står i README
+
+### Story 8.4: Mal 3 – aldersgrupper, periode og kontrollregler per gruppe
+
+*Lagt til 8. desember 2026: Irenes beslutning.*
+
+Som Sara
+vil jeg se andelen positive for hver aldersgruppe de siste ukene,
+slik at jeg ser hvilke aldersgrupper som har mest smitte nå (FR-33, FR-34).
+
+**Akseptansekriterier:**
+
+**Gitt** mal 1 for alle tre virus
+**Når** `tjeneste` lager svar for mal 3 for et virus og en sesong
+**Så** hentes de seks aldersgruppene som seks utvalg, slik mal 2 henter to sesonger, så mellomlageret og reglene brukes uendret (FR-33)
+**Og** perioden er de 4 siste ukene med tall i sesongen, de samme for alle gruppene. Har sesongen færre enn 4 uker med tall, brukes alle ukene så langt (FR-33)
+**Og** andelen for hver gruppe er summen av positive delt på summen av tester i perioden, og uker med skjulte tall telles ikke med (FR-33)
+**Og** en gruppe er usikker med under 30 tester i sum, skjult antall tester i minst én uke eller flere positive enn tester i sum (FR-33, FR-10)
+**Og** R1–R4 beregnes per gruppe over ukene i perioden, R6 gjelder gruppa med høyest andel, og R5 kan ikke slå inn. Hver begrunnelse begynner med gruppa (FR-34)
+**Og** tester med konstruerte data dekker grensetilfellene for R1–R4 og R6 i perioden, og færre enn 4 uker
+**Og** tester mot lagrede API-svar fra FHIs oppdatering 3.12.2026 dekker alle tre virus i 2026/2027
+**Og** mal 3 har KI-forklaring etter FR-20–FR-22, med prompten i `prompts/forklaring-mal3.md`: reglene fra mal 1 og de tre reglene for mal 3 (FR-33)
+**Og** 2 lagrede forklaringer for mal 3 er laget med Claude Code via abonnementet, uten API-nøkkel, og en test sjekker at promptene er lik dem appen lager (SM-4)
+
+### Story 8.5: Mal 3 – søyler, tabell og lenker
+
+*Lagt til 8. desember 2026: Irenes beslutning.*
+
+Som Sara
+vil jeg se aldersgruppene som søyler og i en tabell,
+slik at jeg kan sammenligne dem raskt, også på telefonen (FR-33).
+
+**Akseptansekriterier:**
+
+**Gitt** svaret fra story 8.4
+**Når** brukeren velger fanen «Aldersgrupper», eller lenken «Se aldersgruppene» under viruskortet på forsiden
+**Så** vises mal 3, og hele spørsmålet står som overskrift under fanene. Virus og sesong følger med, aldersgruppen gjør det ikke (FR-1, FR-27)
+**Og** grafen har stående søyler med andelen over hver søyle, også uten mus. Trykk, mus eller tastatur viser tester og positive prøver. En usikker gruppe har åpen søyle og teksten «usikker» (FR-33, FR-10)
+**Og** tabellen har én rad per aldersgruppe med andel, «Tester (sum)» og positive prøver, og fotnoten om at summen av tester ikke er antall personer (FR-33)
+**Og** nøkkeltallene «Perioden», «Høyest andel» og «Lavest andel» står over grafen (FR-33, FR-30)
+**Og** varselet, kildehenvisningen, begrepsforklaringene, «Du ser nå», «Hent nyeste tall nå», «Les mer hos FHI», telefonlenken og KI-forklaringen vises som for mal 1
+**Og** tester dekker fanene, lenken på forsiden, søylene i JSON-blokken og tabellen

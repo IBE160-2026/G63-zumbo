@@ -171,6 +171,7 @@ def test_siden_har_fanene_og_hele_spørsmålet(klient: TestClient) -> None:
     assert [(unescape(a), b, c) for a, b, c in lenker] == [
         ("/resultat?mal=1&virus=rsv&sesong=2026%2F2027&alder=alle", "", "Uke for uke"),
         ("/sammenlign?virus=rsv&alder=alle", ' aria-current="page"', "Mot i fjor"),
+        ("/aldersgrupper?virus=rsv&sesong=2026%2F2027", "", "Aldersgrupper"),
     ]
     assert '<h2 class="sporsmal">Sammenlign RSV denne sesongen med forrige</h2>' in html
     # Ingen sesongvalg i mal 2, bare aldersgruppe.
@@ -197,6 +198,8 @@ def test_aldersgruppen_følger_med_mellom_fanene() -> None:
             False,
         ),
         ("Mot i fjor", "/sammenlign?virus=rsv&alder=0-4", True),
+        # Aldersgruppen følger ikke med til mal 3 (FR-1).
+        ("Aldersgrupper", "/aldersgrupper?virus=rsv&sesong=2026%2F2027", False),
     ]
 
 

@@ -45,9 +45,12 @@ from backend.domene import (
     STANDARD_ALDERSGRUPPE,
     VIRUS,
     Dataserie,
+    Gruppetall,
     UgyldigUtvalg,
     Uke,
     Utvalg,
+    høyest,
+    lavest,
 )
 from backend.formatering import (
     andel,
@@ -56,6 +59,8 @@ from backend.formatering import (
     endring,
     forskjell,
     kildetekst,
+    periode,
+    periodetekst,
     spørsmål,
     tall,
     tidspunkt,
@@ -64,6 +69,8 @@ from backend.formatering import (
 )
 from backend.tjeneste import (
     FHI_NEDE_LAGRET,
+    GRUPPER,
+    Aldersfordeling,
     Forklaring,
     ManglerNøkkel,
     Resultat,
@@ -211,6 +218,8 @@ class Viruskort:
     adresse: str
     sammenlign: str = ""
     """Lenken «Sammenlign med forrige sesong» under kortet (FR-23)."""
+    aldersgrupper: str = ""
+    """Lenken «Se aldersgruppene» under kortet (FR-27, FR-33)."""
     andel: str | None = None
     uke: str | None = None
     usikker: bool = False
@@ -226,9 +235,10 @@ def viruskort(utvalg: Utvalg, resultat: Resultat | None) -> Viruskort:
     navn = KORTNAVN.get(utvalg.virus, VIRUS[utvalg.virus].navn)
     adresse = resultatadresse(utvalg)
     sammenlign = sammenligningsadresse(utvalg.virus, utvalg.aldersgruppe)
+    grupper = aldersgruppeadresse(utvalg.virus, utvalg.sesong)
     siste = siste_uke_med_andel(resultat.serie if resultat else None)
     if resultat is None or siste is None:
-        return Viruskort(navn, adresse, sammenlign)
+        return Viruskort(navn, adresse, sammenlign, grupper)
     hentet = None
     if resultat.sist_lagrede and resultat.kilde is not None:
         hentet = tidspunkt(resultat.kilde.hentet)
@@ -236,6 +246,7 @@ def viruskort(utvalg: Utvalg, resultat: Resultat | None) -> Viruskort:
         navn,
         adresse,
         sammenlign,
+        grupper,
         andel=andel(siste.andel),
         uke=uke(siste),
         usikker=siste.usikker,
@@ -443,9 +454,78 @@ maler.env.filters.update(
 )
 
 
-FANER = {1: "Uke for uke", 2: "Mot i fjor"}
+FANER = {1: "Uke for uke", 2: "Mot i fjor", 3: "Aldersgrupper"}
 """Korte navn på malene i fanene på resultatsiden (FR-1, Irenes beslutning
-7.12.2026). «Aldersgrupper» (mal 3) kommer når malen er bygget."""
+7.12.2026)."""
+
+
+# --- Mal 3: aldersgruppene (FR-33, FR-34) ---
+
+
+def aldersgruppeadresse(virus: str, sesong: str) -> str:
+    """`/aldersgrupper` for mal 3 med virus og sesong (FR-33)."""
+    return "/aldersgrupper?" + urlencode({"virus": virus, "sesong": sesong})
+
+
+@dataclass(frozen=True)
+class Nøkkeltall3:
+    """Nøkkeltallene over grafen i mal 3 (FR-33): perioden og gruppene med
+    høyest og lavest andel."""
+
+    periode: str
+    høyest: Gruppetall | None
+    lavest: Gruppetall | None
+
+
+def nøkkeltall3(fordeling: Aldersfordeling) -> Nøkkeltall3 | None:
+    """Nøkkeltallene, eller `None` når ingen gruppe har andel (FR-33)."""
+    topp = høyest(fordeling.grupper)
+    if topp is None:
+        return None
+    return Nøkkeltall3(periode(fordeling.periode), topp, lavest(fordeling.grupper))
+
+
+def gruppenavn(gruppe: Gruppetall) -> str:
+    """«80+ år» for gruppa."""
+    return ALDERSGRUPPER[gruppe.aldersgruppe].etikett
+
+
+def grafdata3(fordeling: Aldersfordeling) -> dict[str, Any]:
+    """Søylene i grafen for mal 3, i JSON-blokken `#aldersdata` (FR-33).
+
+    Andelen er avrundet som i tabellen, og `andelstekst` er ferdig formatert,
+    så søylene og tabellen viser det samme. `kort` er navnet uten «år», til
+    aksen på smal skjerm.
+    """
+    grupper = fordeling.grupper
+    return {
+        "grupper": [gruppenavn(g) for g in grupper],
+        "kort": [gruppenavn(g).removesuffix(" år") for g in grupper],
+        "andel": [
+            float(avrundet(g.andel)) if g.andel is not None else None for g in grupper
+        ],
+        "andelstekst": [andel(g.andel) for g in grupper],
+        "tester": [tall(g.tester) for g in grupper],
+        "positive": [tall(g.positive) for g in grupper],
+        "usikker": [g.usikker for g in grupper],
+        "topp": next((i for i, g in enumerate(grupper) if g is høyest(grupper)), None),
+    }
+
+
+def alternativtekst3(fordeling: Aldersfordeling) -> str:
+    """Tekst for skjermleser og uten JavaScript: andelen for hver gruppe i
+    perioden (FR-9, FR-33)."""
+    navn = VIRUS[fordeling.virus].navn
+    if navn[1:].islower():
+        navn = navn[0].lower() + navn[1:]
+    deler = [
+        f"{gruppenavn(g)} {andel(g.andel)}" + (" (usikker)" if g.usikker else "")
+        for g in fordeling.grupper
+    ]
+    return (
+        f"Søylediagram over andel positive for {navn} i hver aldersgruppe, "
+        f"{periodetekst(fordeling.periode)}: " + ", ".join(deler) + "."
+    )
 
 
 def er_lokal(vert: str | None) -> bool:
@@ -469,7 +549,9 @@ def faner(valgt: dict[str, str]) -> list[tuple[str, str, bool]]:
     """(navn, adresse, valgt) for hver fane (FR-1).
 
     Virus og aldersgruppe følger med til den andre fanen. Til «Uke for uke»
-    følger også sesongen med. «Mot i fjor» har ingen sesong (FR-23).
+    følger også sesongen med. «Mot i fjor» har ingen sesong (FR-23). Til
+    «Aldersgrupper» følger virus og sesong med, men ikke aldersgruppen (FR-1,
+    FR-33). Fra mal 3 er aldersgruppen «alle».
     """
     adresser = {
         1: "/resultat?"
@@ -482,6 +564,7 @@ def faner(valgt: dict[str, str]) -> list[tuple[str, str, bool]]:
             }
         ),
         2: sammenligningsadresse(valgt["virus"], valgt["alder"]),
+        3: aldersgruppeadresse(valgt["virus"], valgt["sesong"]),
     }
     return [(navn, adresser[nr], str(nr) == valgt["mal"]) for nr, navn in FANER.items()]
 
@@ -596,6 +679,18 @@ def lag_app(
             if request.query_params.get(NYESTE):
                 adresse += "&" + urlencode({NYESTE: request.query_params[NYESTE]})
             return RedirectResponse(adresse, status_code=303)
+        if (
+            request.query_params.get("mal") == "3"
+            and request.query_params.get("virus", "").strip()
+        ):
+            # Mal 3 har sin egen side (FR-33, AD-9).
+            adresse = aldersgruppeadresse(
+                request.query_params.get("virus", ""),
+                request.query_params.get("sesong", ""),
+            )
+            if request.query_params.get(NYESTE):
+                adresse += "&" + urlencode({NYESTE: request.query_params[NYESTE]})
+            return RedirectResponse(adresse, status_code=303)
         tjeneste: Tjeneste = request.app.state.tjeneste
         nå = klokke()
         sesonger = tjeneste.sesonger(nå)
@@ -696,6 +791,14 @@ def lag_app(
             adresse = sammenligningsadresse(utvalg.virus, utvalg.aldersgruppe)
             resultater = [sml.denne, sml.forrige]
             if any(r is not None and r.sist_lagrede for r in resultater):
+                adresse += "&" + urlencode({NYESTE: str(int(nå.timestamp()))})
+            return RedirectResponse(adresse, status_code=303)
+        if utvalg.mal == 3:
+            fordeling = tjeneste.aldersfordeling(
+                utvalg.virus, utvalg.sesong, nå, tving=True
+            )
+            adresse = aldersgruppeadresse(utvalg.virus, utvalg.sesong)
+            if any(r.sist_lagrede for r in fordeling.resultater):
                 adresse += "&" + urlencode({NYESTE: str(int(nå.timestamp()))})
             return RedirectResponse(adresse, status_code=303)
         resultat = tjeneste.svar(utvalg, nå, tving=True)
@@ -813,6 +916,142 @@ def lag_app(
             },
         )
 
+    @app.get("/aldersgrupper", response_class=HTMLResponse)
+    def aldersgruppeside(request: Request) -> Response:
+        """Siden for mal 3: andelen for hver aldersgruppe i perioden (FR-33,
+        FR-34, AD-9).
+
+        Uten virus sendes brukeren til forsiden med `303`. Virus og sesong
+        sjekkes i `Utvalg.fra_parametre`, med mal 3 og alle aldersgrupper. Hver
+        gruppe hentes som et utvalg i mal 1 (`tjeneste`).
+        """
+        virus_ = request.query_params.get("virus", "").strip()
+        if not virus_:
+            return RedirectResponse("/", status_code=303)
+        tjeneste: Tjeneste = request.app.state.tjeneste
+        nå = klokke()
+        sesonger = tjeneste.sesonger(nå)
+        sesong_ = request.query_params.get("sesong", "") or sesonger[-1]
+        parametre = {
+            "mal": "3",
+            "virus": virus_,
+            "sesong": sesong_,
+            "alder": STANDARD_ALDERSGRUPPE,
+        }
+        feilmelding: str | None = None
+        fordeling: Aldersfordeling | None = None
+        try:
+            utvalg = Utvalg.fra_parametre(parametre, sesonger)
+        except UgyldigUtvalg as feil:
+            feilmelding = str(feil)
+        else:
+            fordeling = tjeneste.aldersfordeling(utvalg.virus, utvalg.sesong, nå)
+            forsøk = _mislykket_forsøk(request.query_params.get(NYESTE), nå)
+            if forsøk is not None:
+                fordeling = replace(
+                    fordeling,
+                    resultater=tuple(
+                        _merk_sist_lagrede(r, forsøk) for r in fordeling.resultater
+                    ),
+                )
+        virus = VIRUS.get(virus_)
+        valgt = {
+            "mal": "3",
+            "virus": virus.nøkkel if virus else "",
+            "sesong": _valgt(sesong_, list(reversed(sesonger))),
+            "alder": STANDARD_ALDERSGRUPPE,
+        }
+        har_tall = fordeling is not None and bool(fordeling.grupper)
+        # Samme melding fra flere grupper vises bare én gang, for eksempel når
+        # FHI ikke svarer (FR-8).
+        meldinger = (
+            list(dict.fromkeys(r.melding for r in fordeling.resultater if r.melding))
+            if fordeling
+            else []
+        )
+        sist_lagret = (
+            min(
+                (
+                    r.kilde.hentet
+                    for r in fordeling.resultater
+                    if r.sist_lagrede and r.kilde
+                ),
+                default=None,
+            )
+            if fordeling
+            else None
+        )
+        uten_tall = (
+            [
+                ALDERSGRUPPER[r.utvalg.aldersgruppe].etikett
+                for r in fordeling.resultater
+                if r.serie is None
+            ]
+            if fordeling
+            else []
+        )
+        return maler.TemplateResponse(
+            request,
+            "aldersgrupper.html",
+            {
+                "virusnavn": virus.navn if virus else None,
+                "fhi_lenker": (
+                    [*FHI_LENKER.felles, virus.smittevernhåndbok] if virus else []
+                ),
+                "sesonger": sesonger,
+                "valgt": valgt,
+                "faner": faner(valgt) if virus else [],
+                "sporsmal": (
+                    spørsmål(Utvalg(3, valgt["virus"], valgt["sesong"]))
+                    if virus
+                    else None
+                ),
+                "feilmelding": feilmelding,
+                "fordeling": fordeling,
+                "meldinger": meldinger,
+                "sist_lagret": sist_lagret,
+                "uten_tall": uten_tall,
+                "har_tall": har_tall,
+                "du_ser_naa": (
+                    f"{virus.navn}, sesongen {valgt['sesong']}, "
+                    + (
+                        "alle seks aldersgrupper"
+                        if len(fordeling.grupper) == len(GRUPPER)
+                        else f"{len(fordeling.grupper)} av 6 aldersgrupper"
+                    )
+                    + f", {periode(fordeling.periode)}"
+                    if har_tall and virus and fordeling
+                    else None
+                ),
+                "tall": nøkkeltall3(fordeling) if har_tall and fordeling else None,
+                "grafdata": grafdata3(fordeling) if har_tall and fordeling else None,
+                "alternativ": (
+                    alternativtekst3(fordeling) if har_tall and fordeling else None
+                ),
+                "regelutslag": [
+                    (ALDERSGRUPPER[g].etikett, u)
+                    for g, u in (fordeling.regelutslag if fordeling else ())
+                ],
+                "kilde": fordeling.kilde if fordeling else None,
+                "etiketter": {g.nøkkel: g.etikett for g in ALDERSGRUPPER.values()},
+                "periodetekst": periodetekst(fordeling.periode) if fordeling else "",
+                "delelenke": (
+                    str(request.base_url).rstrip("/")
+                    + aldersgruppeadresse(valgt["virus"], valgt["sesong"])
+                    if har_tall
+                    else None
+                ),
+                "lokal": er_lokal(request.url.hostname),
+                "forklaringsadresse": "/forklaring?" + urlencode(parametre)
+                if har_tall
+                else None,
+                "begreper": BEGREPER,
+                "tynt_datagrunnlag": next(
+                    b.html_id for b in BEGREPER if b.nøkkel == TYNT_DATAGRUNNLAG
+                ),
+            },
+        )
+
     @app.get("/forklaring", response_class=HTMLResponse)
     def forklaring(request: Request) -> Response:
         """KI-forklaringen for utvalget som et HTML-fragment (FR-20, FR-22, AD-9).
@@ -838,6 +1077,10 @@ def lag_app(
             sml = tjeneste.sammenligning(utvalg.virus, utvalg.aldersgruppe, nå)
             resultat = sml.denne
             utfall = tjeneste.forklaring_sammenligning(sml, nå)
+        elif utvalg.mal == 3:
+            fordeling = tjeneste.aldersfordeling(utvalg.virus, utvalg.sesong, nå)
+            resultat = fordeling.resultat or Resultat(utvalg)
+            utfall = tjeneste.forklaring_aldersfordeling(fordeling, nå)
         else:
             resultat = tjeneste.svar(utvalg, nå)
             utfall = tjeneste.forklaring(resultat, nå)

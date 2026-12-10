@@ -104,13 +104,13 @@ Tabell 733 («Oversikt luftveisagens», fylkestall) er ikke med i v1. Det tidlig
 | --- | --- | --- | --- |
 | Mal 1 – utvikling uke for uke | «Vis andel positive tester for [virus] i sesongen [sesong]» | Virus, sesong, aldersgruppe (valgfri) | v1 |
 | Mal 2 – sammenligning av sesonger | «Sammenlign [virus] denne sesongen med forrige» | Virus, aldersgruppe (valgfri) | v1 |
-| Mal 3 – aldersfordeling | Bestemmes senere | Bestemmes senere | v1 |
+| Mal 3 – aldersfordeling | «Sammenlign aldersgruppene for [virus] i sesongen [sesong]» | Virus, sesong | v1 |
 
-*Endret 7. desember 2026: Irenes beslutning.* v1 har tre maler. Mal 2 er ikke lenger strekkmål. Alle tre malene har KI-forklaring (kapittel 6.6). Mal 2 har alt mal 1 har: graf, tabell, usikre uker, varsel, kildehenvisning, begrepsforklaringer, KI-forklaring, «Hent nyeste tall nå» og «Les mer hos FHI». Mal 3 har minst graf, tabell, varsel, kildehenvisning og KI-forklaring. Mal 3 er aldersfordeling. Hva den ellers skal vise, bestemmer Irene senere.
+*Endret 7. desember 2026: Irenes beslutning.* v1 har tre maler. Mal 2 er ikke lenger strekkmål. Alle tre malene har KI-forklaring (kapittel 6.6). Mal 2 har alt mal 1 har: graf, tabell, usikre uker, varsel, kildehenvisning, begrepsforklaringer, KI-forklaring, «Hent nyeste tall nå» og «Les mer hos FHI». Mal 3 er aldersfordeling (FR-33, FR-34). Den er så lik mal 1 som mulig: faner, «Du ser nå», varsel, nøkkeltall, graf, tabell, kildehenvisning, begrepsforklaringer, KI-forklaring, «Hent nyeste tall nå», «Les mer hos FHI» og lenken for å åpne siden på telefonen. *Endret 8. desember 2026: Irenes beslutning.*
 
 Rekkefølge: Mal 1 bygges ferdig og testes for influensa før RSV og SARS-CoV-2 legges til. Mal 2 påbegynnes først når mal 1 virker for alle tre virusene og testene består.
 
-Mal 4 (fylker) er ikke med (se kapittel 9). Mal 3 er aldersfordeling. Spørsmålet og feltene bestemmes senere. *Endret 7. desember 2026: Irenes beslutning.*
+Mal 4 (fylker) er ikke med (se kapittel 9). Mal 3 er aldersfordeling. *Endret 7. desember 2026: Irenes beslutning.* Spørsmålet og feltene står i tabellen over og i FR-33. *Endret 8. desember 2026: Irenes beslutning.*
 
 ## 6. Funksjoner og krav
 
@@ -171,10 +171,10 @@ Brukeren velger mal og fyller ut feltene i malen. Realiserer UJ-1 og UJ-2.
 
 Brukeren kan velge en mal fra en liste.
 
-- Listen viser mal 1 og mal 2. Mal 3 vises når den er bygget. *Endret 7. desember 2026: Irenes beslutning.*
+- Listen viser mal 1, mal 2 og mal 3. *Endret 7. desember 2026: Irenes beslutning.* *Endret 8. desember 2026: Irenes beslutning.*
 - Hver mal vises som et spørsmål på vanlig norsk, ikke som tabellnavn eller kode.
 - På resultatsiden velges malen med faner med korte navn som får plass på 375 px: «Uke for uke» (mal 1), «Mot i fjor» (mal 2) og «Aldersgrupper» (mal 3). Hele spørsmålet står som overskrift under fanene. Fanen som er valgt, har tykk strek under og fet skrift, ikke bare farge. *Endret 7. desember 2026: Irenes beslutning.*
-- Virus og sesong følger med når brukeren bytter fane. Aldersgruppen følger med mellom mal 1 og mal 2, men ikke til mal 3. Til mal 2 er bygget, vises bare «Uke for uke». *Endret 7. desember 2026: Irenes beslutning.*
+- Virus og sesong følger med når brukeren bytter fane. Aldersgruppen følger med mellom mal 1 og mal 2, men ikke til mal 3. *Endret 7. desember 2026: Irenes beslutning.* Går brukeren fra mal 3 til mal 1 eller mal 2, er aldersgruppen «Alle aldersgrupper». Går brukeren fra mal 2 til mal 3, er sesongen den siste sesongen med data, fordi mal 2 ikke har sesongvalg. *Endret 8. desember 2026: Irenes beslutning.*
 
 #### FR-2: Velge virus
 
@@ -332,7 +332,7 @@ Appen har faste, korte forklaringer på enkel norsk for disse begrepene: andel p
 
 Appen sjekker hvert utvalg mot seks faste kontrollregler (R6 er lagt til 7. desember 2026: Irenes beslutning). Hvis minst én slår inn, vises et varsel om tynt datagrunnlag. Reglene beregnes i koden, ikke av KI, og gir samme svar hver gang for de samme tallene. Realiserer UJ-2.
 
-Alle reglene beregnes over **ukene i utvalget**: ukene i valgt sesong (uke 40 til uke 20, eller til siste publiserte uke) for valgt virus og aldersgruppe.
+Alle reglene beregnes over **ukene i utvalget**: ukene i valgt sesong (uke 40 til uke 20, eller til siste publiserte uke) for valgt virus og aldersgruppe. I mal 3 er det ukene i perioden for hver aldersgruppe (FR-34). *Endret 8. desember 2026: Irenes beslutning.*
 
 **Hvilke regler slår inn i ekte data?** Vi sjekket tallene 20.11.2026 for SARS-CoV-2 (alle aldersgrupper) og RSV (0–4 og 80+ år) med vanlig klinisk praksis. Alle uker hadde minst 129 tester, og ingen verdier var skjult. R2 og R3 slo derfor ikke inn for noen av disse utvalgene. Varsler i ekte data kommer fra R1 (smale aldersgrupper tidlig i sesongen som pågår, for eksempel RSV 80+ år i 2026/2027 med 6 positive prøver), R4 (de første ukene av en ny sesong) og R5 (sesongen 2024/2025). R2 og R3 beholdes som sikring, for eksempel hvis FHI endrer dataene eller fyrtårnsystemet tas med senere, og testes med konstruerte testdata.
 
@@ -375,7 +375,7 @@ Appen viser varsel når utvalget har færre enn 3 uker med data.
 
 Appen viser varsel når utvalget har minst én uke som starter før 1. mars 2025, og minst én uke som slutter 1. mars 2025 eller senere.
 
-- Sesongen 2024/2025 gir alltid varsel etter R5. Sesongene 2025/2026 og 2026/2027 gir aldri varsel etter R5.
+- I mal 1 gir sesongen 2024/2025 alltid varsel etter R5. Sesongene 2025/2026 og 2026/2027 gir aldri varsel etter R5. I mal 3 kan R5 ikke slå inn (FR-34). *Endret 8. desember 2026: Irenes beslutning.*
 - Begrunnelse: Fra 1. mars 2025 er alle norske mikrobiologiske laboratorier med i MSIS-labdatabasen, så tall før og etter kan ikke sammenlignes direkte (FHI, metadata for tabell 724, 729 og 731).
 
 #### FR-29: R6 – toppuka er usikker
@@ -472,7 +472,48 @@ Kontrollreglene R1–R6 beregnes for hver sesong for seg. Varselet vises hvis mi
 - Tidlig i sesongen som pågår kan R1 og R4 slå inn for «denne sesongen».
 - En uke 53 som bare finnes i den ene sesongen, telles ikke som manglende uke i R3 for den andre sesongen.
 
-### 6.8 Om appen
+### 6.8 Mal 3 – aldersfordeling
+
+*Lagt til 8. desember 2026: Irenes beslutning.* Mal 3 viser hvordan andelen positive fordeler seg på aldersgruppene de siste ukene. Når noe ikke er bestemt her, er mal 3 så lik mal 1 som mulig.
+
+#### FR-33: Sammenligne aldersgruppene
+
+Brukeren kan velge mal 3, virus og sesong, og se andelen positive for hver aldersgruppe i de 4 siste ukene med tall.
+
+- Mal 3 velges med fanen «Aldersgrupper», som er fane nummer tre (FR-1), eller med lenken «Se aldersgruppene» under hvert viruskort på forsiden (FR-27). Hele spørsmålet står som overskrift under fanene, for eksempel «Sammenlign aldersgruppene for influensa i sesongen 2026/2027».
+- Brukeren velger virus og sesong som i mal 1 (FR-2, FR-3). Mal 3 har ikke noe valg for aldersgruppe. Standardsesongen er den siste sesongen med data.
+- Mal 3 viser de seks aldersgruppene i kapittel 3, fra yngst til eldst: 0–4, 5–14, 15–29, 30–64, 65–79 og 80+ år. «Alle aldersgrupper» og «Ukjent alder» er ikke med.
+- **Perioden** er de 4 siste ukene med tall i sesongen, de samme 4 ukene for alle gruppene. I en avsluttet sesong er det uke 17–20. I sesongen som pågår er det de 4 siste publiserte ukene. Har sesongen færre enn 4 uker med tall, brukes alle ukene så langt, og siden sier hvor mange det er, for eksempel «Perioden: uke 40–41 (2 uker med tall så langt)».
+- **Andelen for hver gruppe er samlet:** summen av positive prøver delt på summen av tester i de 4 ukene, ikke gjennomsnittet av de 4 ukeandelene. Andelen avrundes til én desimal som i tabellen i mal 1 (FR-11).
+- **Summen av tester kalles ikke personer.** Samme person kan være testet i flere av ukene. Kolonnen heter «Tester (sum)», og under tabellen står «Tester er summen av testene i de 4 ukene. Samme person kan være testet i flere uker, så tallet er ikke antall personer.»
+- **Usikker gruppe:** En gruppe er usikker etter samme regel som en usikker uke (FR-10), brukt på summen: færre enn 30 tester i sum, skjult antall tester i minst én av ukene, eller flere positive prøver enn tester i sum. Usikre grupper markeres i grafen og tabellen.
+- Uker med skjulte tall telles ikke med i summen, som i R1 (FR-14).
+- **Graf:** stående søyler, én for hver aldersgruppe. Andelen står alltid over hver søyle, også uten mus og på utskrift. Trykk, mus eller tastatur på en søyle viser tester og positive prøver for gruppa. En usikker gruppe har åpen søyle (bare ramme) og teksten «usikker» over søylen, ikke bare en annen farge (FR-10). Grafen har en tekstbeskrivelse for skjermleser, som i FR-9. Overskriften sier perioden, for eksempel «Influensa, andel positive per aldersgruppe, uke 45–48».
+- **Tabell:** én rad for hver aldersgruppe, med aldersgruppe, andel positive, tester (sum) og positive prøver (sum). Alle seks radene vises også på smal skjerm, så mal 3 har ingen kort tabell. Usikre grupper har stjerne og fotnote som usikre uker i mal 1.
+- **Nøkkeltall over grafen,** som i FR-30: «Perioden» (for eksempel «uke 45–48»), «Høyest andel» (gruppa og andelen) og «Lavest andel» (gruppa og andelen). «Høyest andel» velges blant alle gruppene med andel, også usikre grupper. Er gruppa usikker, står «usikker» ved tallet, og for «Høyest andel» slår R6 inn (FR-34). Andelene sammenlignes uavrundet. Har flere grupper nøyaktig samme andel, er det den yngste.
+- Kildehenvisningen (FR-12), begrepsforklaringene (FR-13), «Du ser nå» (FR-32), «Hent nyeste tall nå» (FR-25), «Les mer hos FHI» (FR-28) og lenken for å åpne siden på telefonen (FR-31) vises som for mal 1.
+- Mal 3 har KI-forklaring etter FR-20–FR-22. Språkmodellen får tallene for hver aldersgruppe, perioden og resultatet av kontrollreglene. Prompten står i en egen fil (`prompts/forklaring-mal3.md`), med de samme reglene som prompten for mal 1 og i tillegg:
+  - Sammenlign gruppene i samme periode, og si hvilken gruppe som har høyest andel.
+  - Ikke kall summen av tester et antall personer.
+  - Si hvilken gruppe et varsel eller en usikker gruppe gjelder.
+
+#### FR-34: Kontrollregler for mal 3
+
+Kontrollreglene R1–R6 beregnes for hver aldersgruppe for seg, som i mal 1, der de kan regnes ut. «Ukene i utvalget» er ukene i perioden (FR-33), ikke hele sesongen. Varselet vises hvis minst én regel slår inn for minst én gruppe. Hver begrunnelse begynner med gruppa, for eksempel «80+ år: Utvalget har bare 6 kjente positive prøver …». Reglene, grensene og tekstene er de samme som i mal 1.
+
+- **R1** (FR-14): summen av positive prøver for gruppa i perioden er mindre enn 20.
+- **R2** (FR-15): mer enn 20 % av ukene i perioden har færre enn 30 tester for gruppa. Med 4 uker er 1 uke 25 %, så én slik uke gir varsel.
+- **R3** (FR-16): mer enn 20 % av ukene i perioden er manglende for gruppa. Med 4 uker gir én manglende uke varsel.
+- **R4** (FR-17): gruppa har færre enn 3 uker med tall i perioden. Det skjer alltid når perioden har færre enn 3 uker, altså i de to første ukene av en ny sesong.
+- **R6** (FR-29): gruppa med «Høyest andel» (FR-33) er usikker. Begrunnelsen er den samme som i mal 1: nøkkeltallet «Høyest andel» trekker blikket mot den gruppa, og en andel med få tester kan være tilfeldig. Gruppa har 29 tester i sum → varsel. 30 tester → ikke varsel etter R6. R6 gjelder bare gruppa med høyest andel, ikke de andre usikre gruppene, som markeres i grafen og tabellen.
+
+**Regler som ikke kan slå inn i mal 3:**
+
+- **R5** (FR-18) kan ikke slå inn. Perioden er de 4 siste ukene med tall i én sesong, enten tidlig i sesongen (oktober–desember) eller uke 17–20 (april–mai). Den går derfor aldri over 1. mars 2025. I sesongen 2024/2025 er perioden uke 17–20 i 2025, som er etter 1. mars 2025.
+
+Grensetilfellene for R1–R4 og R6 i mal 3 testes med konstruerte data, som for mal 1 (SM-3).
+
+### 6.9 Om appen
 
 #### FR-26: Hvorfor ikke bare spørre en chatbot?
 
@@ -494,6 +535,7 @@ En testperson sa 25. november 2026, ordrett: «at appen mangler overganger som e
 
 - Forsiden har overskrift, introteksten «Se hvordan influensa, RSV og koronavirus utvikler seg uke for uke i Norge, med tall fra Folkehelseinstituttet. Appen sier fra når tallene er for usikre til å trekke konklusjoner, og forklarer ordene underveis.», tre kort, teksten fra FR-26 og avsenderlinjen.
 - Hvert kort viser virusnavnet, andelen positive i siste uke med tall for sesongen som pågår og alle aldre, og hvilken uke det gjelder.
+- Under hvert kort står lenkene «Sammenlign med forrige sesong» (mal 2, FR-23) og «Se aldersgruppene» (mal 3, FR-33). «Se aldersgruppene» åpner mal 3 for viruset i sesongen som pågår. *Endret 8. desember 2026: Irenes beslutning.*
 - Mangler tallene, for eksempel fordi FHI ikke svarer, sier kortet det i stedet for å vise feil tall eller en feilside (FR-8).
 - Et klikk på et kort åpner en egen resultatside for viruset, med sesongen som pågår og alle aldre valgt. Der kan sesong og aldersgruppe endres som før, og en tydelig lenke går tilbake til forsiden.
 - Gamle adresser med valg sendes videre til resultatsiden, så ingen lenker blir ødelagt.
@@ -600,7 +642,7 @@ Hentet fra `docs/sjekkliste.md` og bekreftet av gruppen 20. november 2026. Hoved
 - Overvåkingstype: vanlig klinisk praksis.
 - Graf, tabell, usikre uker, begrepsforklaringer, kildehenvisning, varsel (R1–R6) og KI-forklaring. Alle tre malene har KI-forklaring. *Endret 7. desember 2026: Irenes beslutning.*
 - Mal 2, sammenligning av sesonger (FR-23, FR-24), med alt mal 1 har, også KI-forklaring. *Endret 7. desember 2026: Irenes beslutning.*
-- Mal 3, med minst graf, tabell, varsel, kildehenvisning og KI-forklaring. Resten av innholdet bestemmer Irene senere. *Endret 7. desember 2026: Irenes beslutning.*
+- Mal 3, aldersfordeling (FR-33, FR-34), med det mal 1 har, også KI-forklaring. *Endret 7. desember 2026: Irenes beslutning.* *Endret 8. desember 2026: Irenes beslutning.*
 - Mellomlagring og feilmelding når FHI-API-et ikke svarer.
 - Knappen «Hent nyeste tall nå» (FR-25, lagt til 20. november 2026).
 - Teksten «Hvorfor ikke bare spørre en chatbot?» (FR-26, lagt til 24. november 2026, på forsiden fra 25. november 2026).
@@ -626,8 +668,8 @@ Hentet fra `docs/sjekkliste.md` og bekreftet av gruppen 20. november 2026. Hoved
 
 - **SM-1: Korrekte tall.** Et fast testsett med 10 malspørsmål fordelt på influensa, RSV og SARS-CoV-2, med fasit hentet manuelt fra FHI. Mål: 10 av 10 gir samme tall som fasiten. Automatiske tester mot lagrede API-svar. For utvalg i sesongen som pågår, er kravet at fasiten og API-svaret er fra samme FHI-oppdatering (samme «sist oppdatert»), ikke at de er hentet samme dag. Testen sjekker at API-svaret er hentet før neste oppdatering torsdag kl. 13. *Endret 1. desember 2026: Irenes beslutning.* Validerer FR-2, FR-3, FR-4, FR-6.
 - **SM-2: Kildehenvisning.** Mål: 100 % av svarene i testsettet har korrekt kildehenvisning. Automatiske tester. Validerer FR-12.
-- **SM-3: Riktig varsel.** Testsettet har utvalg som kan velges i appen, både der varselet skal vises og der det ikke skal vises. Eksempler på utvalg som kan gi varsel er smale aldersgrupper tidlig i sesongen som pågår (R1, for eksempel RSV 80+ år i 2026/2027) og sesongen 2024/2025, som alltid gir varsel etter R5. De konkrete tilfellene bekreftes når testsettet lages fra ekte tall. R2 og R3 slår ikke inn i ekte data per 20.11.2026 (se kapittel 6.5), så de testes bare med konstruerte data. Grensetilfellene for hver regel (19/20 positive, 20 %/25 % uker med færre enn 30 tester, 20 %/30 % manglende uker, 2/3 uker, og for R6 en toppuke med 29/30 tester, lagt til 7. desember 2026) testes med konstruerte testdata i `tests/fixtures/`. Mål: riktig varsel med riktig begrunnelse i alle tilfeller. Automatiske tester. Validerer FR-14–FR-19 og FR-29.
-- **SM-4: Forklaringens kvalitet.** KI-forklaringene i testsettet vurderes mot sjekklisten i FR-21. Mål: alle består. Manuell gjennomgang av lagrede forklaringer. Validerer FR-20, FR-21. *Endret 1. desember 2026: Irenes beslutning.* De lagrede forklaringene for testsettet er laget med Claude Code via abonnementet, med modellen Claude Opus 5.5 (`claude-opus-5-5`), i stedet for Haiku (`claude-haiku-5-5`) via API-et, fordi Irene ikke vil betale utover abonnementet. Promptene er bygget med appens egen kode og `prompts/forklaring.md`, og prompt og svar står i `docs/ki-forklaringer.md`. Appen selv bruker fortsatt Haiku via API-et når det finnes en nøkkel. For mal 2 lages 2–3 lagrede forklaringer på samme måte som i story 7.4: prompten lages av appens kode med lagrede API-svar, og svaret skrives av Claude Code via abonnementet, uten API-nøkkel. De vurderes mot FR-21 og de fire reglene for mal 2 i FR-23. *Endret 7. desember 2026: Irenes beslutning.*
+- **SM-3: Riktig varsel.** Testsettet har utvalg som kan velges i appen, både der varselet skal vises og der det ikke skal vises. Eksempler på utvalg som kan gi varsel er smale aldersgrupper tidlig i sesongen som pågår (R1, for eksempel RSV 80+ år i 2026/2027) og sesongen 2024/2025, som alltid gir varsel etter R5 i mal 1 (ikke i mal 3, se FR-34). *Endret 8. desember 2026: Irenes beslutning.* De konkrete tilfellene bekreftes når testsettet lages fra ekte tall. R2 og R3 slår ikke inn i ekte data per 20.11.2026 (se kapittel 6.5), så de testes bare med konstruerte data. Grensetilfellene for hver regel (19/20 positive, 20 %/25 % uker med færre enn 30 tester, 20 %/30 % manglende uker, 2/3 uker, og for R6 en toppuke med 29/30 tester, lagt til 7. desember 2026) testes med konstruerte testdata i `tests/fixtures/`. Mål: riktig varsel med riktig begrunnelse i alle tilfeller. Automatiske tester. Validerer FR-14–FR-19 og FR-29.
+- **SM-4: Forklaringens kvalitet.** KI-forklaringene i testsettet vurderes mot sjekklisten i FR-21. Mål: alle består. Manuell gjennomgang av lagrede forklaringer. Validerer FR-20, FR-21. *Endret 1. desember 2026: Irenes beslutning.* De lagrede forklaringene for testsettet er laget med Claude Code via abonnementet, med modellen Claude Opus 5.5 (`claude-opus-5-5`), i stedet for Haiku (`claude-haiku-5-5`) via API-et, fordi Irene ikke vil betale utover abonnementet. Promptene er bygget med appens egen kode og `prompts/forklaring.md`, og prompt og svar står i `docs/ki-forklaringer.md`. Appen selv bruker fortsatt Haiku via API-et når det finnes en nøkkel. For mal 2 lages 2–3 lagrede forklaringer på samme måte som i story 7.4: prompten lages av appens kode med lagrede API-svar, og svaret skrives av Claude Code via abonnementet, uten API-nøkkel. De vurderes mot FR-21 og de fire reglene for mal 2 i FR-23. *Endret 7. desember 2026: Irenes beslutning.* For mal 3 lages 2–3 lagrede forklaringer på samme måte, og de vurderes mot FR-21 og de tre reglene for mal 3 i FR-33. *Endret 8. desember 2026: Irenes beslutning.*
 
 **Brukertesting**
 
@@ -652,6 +694,8 @@ FR-26 («Hvorfor ikke bare spørre en chatbot?») ble lagt til 24. november 2026
 FR-27 («Forside med viruskort») ble lagt til 25. november 2026 etter Irenes beslutning, etter tilbakemelding fra en testperson. Skissen i kapittel 6.0 viser resultatsiden. Forsiden er beskrevet i FR-27.
 
 Mal 2 ble flyttet fra strekkmål til v1, og mal 3 ble lagt til i v1, 7. desember 2026 etter Irenes beslutning. Alle tre malene har KI-forklaring. Mal 3 er aldersfordeling, og resten av innholdet bestemmes senere.
+
+Innholdet i mal 3 ble bestemt 8. desember 2026 etter Irenes beslutning (FR-33, FR-34): samlet andel per aldersgruppe for de 4 siste ukene med tall, stående søyler med andelen over hver søyle, R1–R6 per gruppe der de kan regnes ut, og lenken «Se aldersgruppene» på forsiden. Mal 3 henter tallene som seks utvalg, ett per aldersgruppe, slik mal 2 henter to sesonger som to utvalg, så arkitekturen er uendret.
 
 Mal 2 bygges etter story 5.3 og bruker fanene, nøkkeltallene, toppuka og R6 derfra (Irenes beslutning 7. desember 2026). KI-forklaringen for mal 2 har fire egne regler og en egen promptfil, slik at prompten for mal 1 er uendret.
 

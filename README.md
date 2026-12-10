@@ -133,7 +133,7 @@ Vil du se de tre utfallene uten en ekte nøkkel, starter du appen med en falsk C
     uv run python scripts/vis_forklaring.py uten-nokkel
     uv run python scripts/vis_forklaring.py feil
 
-Åpne så http://127.0.0.1:8001 (port 8001, så den ikke kolliderer med den vanlige appen), og trykk på et viruskort. Med `forklaring` er teksten den samme faste eksempelteksten på alle sider, også i mal 2 og mal 3, så tallene i den stemmer ikke med grafen. Tallene hentes fra FHI som vanlig, men Claude kalles aldri, og mellomlageret er en midlertidig mappe, så den falske forklaringen havner ikke i `.cache/ki/`. Stopp med Ctrl+C.
+Åpne så http://127.0.0.1:8001 (port 8001, så den ikke kolliderer med den vanlige appen), og trykk på et viruskort. Porten er fast i skriptet. Er port 8001 i bruk, for eksempel av en app du har startet med `--port 8001`, stopper skriptet med `[Errno 48] Address already in use`, og siden du ser på 8001, er den andre appen. Stopp den først. Med `forklaring` er teksten den samme faste eksempelteksten på alle sider, også i mal 2 og mal 3, så tallene i den stemmer ikke med grafen. Tallene hentes fra FHI som vanlig, men Claude kalles aldri, og mellomlageret er en midlertidig mappe, så den falske forklaringen havner ikke i `.cache/ki/`. Stopp med Ctrl+C.
 
 ### Testsettet med fasit
 
@@ -145,12 +145,14 @@ Skriptene i `backend/scripts/` kjøres for hånd fra `backend/`, aldri av testen
 
 - `vis_forklaring.py`: appen med en falsk Claude (se over).
 - `hent_testsett.py`: henter og lagrer FHIs API-svar for de 10 utvalgene i testsettet. Krever nett.
+- `lag_ki_prompter.py`: lager promptene for de lagrede KI-forklaringene for de 10 utvalgene i testsettet (story 7.4) med appens egen kode. Svaret skrives for hånd.
 - `lag_fasit.py`: skriver fasiten fra regnearkene i `fasit-inn/` (`uv run --script scripts/lag_fasit.py`).
 - `hent_influensa_mal2.py`: henter og lagrer FHIs API-svar for influensa 2025/2026 og 2026/2027 til mal 2. Krever nett.
 - `lag_ki_prompter_mal2.py`: lager promptene for de lagrede KI-forklaringene i mal 2 med appens egen kode. Svaret skrives for hånd.
 - `hent_mal3.py`: henter og lagrer FHIs API-svar for de seks aldersgruppene for alle tre virus i 2026/2027 til mal 3. Krever nett.
 - `lag_ki_prompter_mal3.py`: lager promptene for de lagrede KI-forklaringene i mal 3 med appens egen kode. Svaret skrives for hånd.
 - `skjermbilder_utvikling.py`: skjermbilder av appen ved milepæler, i `docs/skjermbilder/utvikling/`. Krever Playwright og Chromium; se toppen av skriptet.
+- `skjermbilder.py`: skjermbilder av appen slik den er nå, med lagrede data, i `docs/skjermbilder/<dato>/`. Krever også Playwright og Chromium; se toppen av skriptet.
 
 ### Mellomlager
 

@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-20-2026 23:52
-last_updated: 12-08-2026 14:57
+last_updated: 12-10-2026 12:40
 project: fhi-helsedata
 project_key: NOKEY
 tracking_system: file-system
@@ -101,6 +101,6 @@ development_status:
   8-1-mal-2-to-sesonger-og-kontrollregler-per-sesong-strekkmål: done
   8-2-mal-2-graf-og-tabell-strekkmål: done
   8-3-publisere-på-vercel-valgfritt: backlog
-  8-4-mal-3-aldersgrupper-periode-og-kontrollregler: review
-  8-5-mal-3-søyler-tabell-og-lenker: review
+  8-4-mal-3-aldersgrupper-periode-og-kontrollregler: done
+  8-5-mal-3-søyler-tabell-og-lenker: done
   epic-8-retrospective: optional

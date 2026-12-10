@@ -5,9 +5,17 @@ standardbiblioteket. Reglene regnes over alle forventede uker i serien (AD-3).
 Grensene står i PRD kapittel 6.5 og skal aldri svekkes for å gi færre varsler.
 """
 
+from collections.abc import Sequence
 from datetime import date, timedelta
 
-from backend.domene import GRENSE_USIKKER_UKE, Dataserie, Regelutslag
+from backend.domene import (
+    ALDERSGRUPPER,
+    GRENSE_USIKKER_UKE,
+    Dataserie,
+    Gruppetall,
+    Regelutslag,
+    høyest,
+)
 
 GRENSE_POSITIVE = 20
 """R1: færre positive prøver enn dette gir utslag (FR-14)."""
@@ -158,3 +166,51 @@ def vurder(serie: Dataserie) -> list[Regelutslag]:
     """
     utslag = (regel(serie) for regel in (_r1, _r2, _r3, _r4, _r5, _r6))
     return [u for u in utslag if u is not None]
+
+
+def _r6_gruppe(gruppe: Gruppetall) -> Regelutslag | None:
+    """R6 i mal 3: gruppa med høyest andel er usikker (FR-34, Irenes beslutning
+    8.12.2026). Begrunnelsen er den samme som i mal 1: nøkkeltallet «Høyest
+    andel» trekker blikket mot den gruppa, og en andel med få tester kan være
+    tilfeldig."""
+    if not gruppe.usikker:
+        return None
+    if gruppe.skjulte_tester:
+        grunn = "antall tester er skjult i minst én uke i perioden"
+    elif gruppe.flere_positive_enn_tester:
+        grunn = "den har flere positive prøver enn tester i perioden"
+    elif gruppe.tester == 1:
+        grunn = "den har bare 1 test i perioden"
+    else:
+        grunn = f"den har bare {gruppe.tester} tester i perioden"
+    navn = ALDERSGRUPPER[gruppe.aldersgruppe].etikett
+    return Regelutslag(
+        "R6",
+        f"Gruppa med høyest andel, {navn}, er usikker fordi {grunn}. "
+        "Den høyeste søylen kan derfor være tilfeldig.",
+    )
+
+
+def vurder_aldersgrupper(
+    grupper: Sequence[Gruppetall],
+) -> list[tuple[str, Regelutslag]]:
+    """Kontrollreglene for mal 3, som `(aldersgruppe, Regelutslag)` (FR-34).
+
+    R1–R4 regnes for hver gruppe over ukene i perioden, med de samme grensene
+    og tekstene som i mal 1. R6 gjelder bare gruppa med høyest andel
+    (`domene.høyest`). R5 kan ikke slå inn, fordi perioden er de 4 siste ukene
+    med tall i én sesong og aldri går over 1. mars 2025. Utslagene står i
+    rekkefølgen til gruppene, og R6 står sist for sin gruppe.
+    """
+    topp = høyest(grupper)
+    utslag: list[tuple[str, Regelutslag]] = []
+    for gruppe in grupper:
+        for regel in (_r1, _r2, _r3, _r4):
+            treff = regel(gruppe.serie)
+            if treff is not None:
+                utslag.append((gruppe.aldersgruppe, treff))
+        if gruppe is topp:
+            treff = _r6_gruppe(gruppe)
+            if treff is not None:
+                utslag.append((gruppe.aldersgruppe, treff))
+    return utslag

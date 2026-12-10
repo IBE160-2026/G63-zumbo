@@ -1,0 +1,165 @@
+{
+ "hentet": "2026-12-08T22:23:51Z",
+ "svar": {
+  "class": "dataset",
+  "version": "2.0",
+  "href": null,
+  "label": "RESPIaggr RSV antall og andel",
+  "updated": "2026-12-03T11:36:24.827343+00:00",
+  "source": null,
+  "id": [
+   "dateusedforstatistics",
+   "aldersgruppe",
+   "surveillancetype",
+   "rsvtype",
+   "MEASURE_TYPE"
+  ],
+  "size": [
+   9,
+   1,
+   1,
+   1,
+   3
+  ],
+  "role": {
+   "time": null,
+   "geo": [],
+   "metric": [
+    "MEASURE_TYPE"
+   ]
+  },
+  "dimension": {
+   "dateusedforstatistics": {
+    "label": "År og uke",
+    "category": {
+     "index": [
+      "2026-w40",
+      "2026-w41",
+      "2026-w42",
+      "2026-w43",
+      "2026-w44",
+      "2026-w45",
+      "2026-w46",
+      "2026-w47",
+      "2026-w48"
+     ],
+     "label": {
+      "2026-w40": "2026-w40",
+      "2026-w41": "2026-w41",
+      "2026-w42": "2026-w42",
+      "2026-w43": "2026-w43",
+      "2026-w44": "2026-w44",
+      "2026-w45": "2026-w45",
+      "2026-w46": "2026-w46",
+      "2026-w47": "2026-w47",
+      "2026-w48": "2026-w48"
+     }
+    }
+   },
+   "aldersgruppe": {
+    "label": "Aldersgruppe",
+    "category": {
+     "index": [
+      "5-14 år"
+     ],
+     "label": {
+      "5-14 år": "5-14 år"
+     }
+    }
+   },
+   "surveillancetype": {
+    "label": "Overvåkingstype",
+    "category": {
+     "index": [
+      "NONSTL"
+     ],
+     "label": {
+      "NONSTL": "Non-Sentinel"
+     }
+    }
+   },
+   "rsvtype": {
+    "label": "RS-virus type",
+    "category": {
+     "index": [
+      "A+B"
+     ],
+     "label": {
+      "A+B": "RS-virus (A+B)"
+     }
+    }
+   },
+   "MEASURE_TYPE": {
+    "label": "Måltall",
+    "category": {
+     "index": [
+      "Detections",
+      "Tests",
+      "pos_rate"
+     ],
+     "label": {
+      "Detections": "Påvisninger",
+      "Tests": "Testede",
+      "pos_rate": "Andel (%)"
+     },
+     "unit": {
+      "Detections": {
+       "decimals": 0,
+       "label": "Antall",
+       "symbol": null,
+       "position": null
+      },
+      "Tests": {
+       "decimals": 0,
+       "label": "Antall",
+       "symbol": null,
+       "position": null
+      },
+      "pos_rate": {
+       "decimals": 2,
+       "label": "Prosent",
+       "symbol": "%",
+       "position": "End"
+      }
+     }
+    }
+   }
+  },
+  "value": [
+   0,
+   183,
+   0,
+   0,
+   155,
+   0,
+   0,
+   182,
+   0,
+   1,
+   226,
+   0.4424779,
+   1,
+   212,
+   0.4716981,
+   1,
+   221,
+   0.4524887,
+   0,
+   275,
+   0,
+   1,
+   283,
+   0.3533569,
+   1,
+   357,
+   0.2801121
+  ],
+  "status": "",
+  "extension": {
+   "flags": {
+    "index": [],
+    "label": {}
+   }
+  }
+ }
+}

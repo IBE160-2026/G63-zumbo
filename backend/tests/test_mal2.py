@@ -171,6 +171,7 @@ def test_siden_har_fanene_og_hele_spørsmålet(klient: TestClient) -> None:
     assert [(unescape(a), b, c) for a, b, c in lenker] == [
         ("/resultat?mal=1&virus=rsv&sesong=2026%2F2027&alder=alle", "", "Uke for uke"),
         ("/sammenlign?virus=rsv&alder=alle", ' aria-current="page"', "Mot i fjor"),
+        ("/aldersgrupper?virus=rsv&sesong=2026%2F2027", "", "Aldersgrupper"),
     ]
     assert '<h2 class="sporsmal">Sammenlign RSV denne sesongen med forrige</h2>' in html
     # Ingen sesongvalg i mal 2, bare aldersgruppe.
@@ -197,6 +198,8 @@ def test_aldersgruppen_følger_med_mellom_fanene() -> None:
             False,
         ),
         ("Mot i fjor", "/sammenlign?virus=rsv&alder=0-4", True),
+        # Aldersgruppen følger ikke med til mal 3 (FR-1).
+        ("Aldersgrupper", "/aldersgrupper?virus=rsv&sesong=2026%2F2027", False),
     ]
 
 
@@ -602,7 +605,17 @@ def test_tabellboksen_holder_skjermlesertekstene_inne() -> None:
 def test_app_js_legger_ikke_etiketter_oppå_hverandre() -> None:
     kode = (Path(web.__file__).parent / "static" / "app.js").read_text(encoding="utf-8")
     assert "const kolliderer = (a) =>" in kode
-    assert "if (inni(b) && !kolliderer(b))" in kode
+    assert "if (!inni(b) || kolliderer(b)) {" in kode
+
+
+def test_app_js_legger_ikke_etiketter_oppå_linjene() -> None:
+    """Etikettene i mal 2 velger en plass som ikke treffer linjene, og får
+    mindre skrift når de ellers er bredere enn grafen (Irenes beslutning
+    8.12.2026)."""
+    kode = (Path(web.__file__).parent / "static" / "app.js").read_text(encoding="utf-8")
+    assert "const linjetreff = (a) =>" in kode
+    assert "const poeng = linjetreff(b) * 40 + avstand;" in kode
+    assert "passendeSkrift(ctx, tekst_, omraade.width, skrift.size, familie)" in kode
 
 
 # --- Rettinger etter kodegjennomgangen ---

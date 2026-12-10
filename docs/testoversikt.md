@@ -2,7 +2,7 @@
 
 *Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker. Oppdatert igjen samme dag: «Les mer hos FHI» (story 3.9) og testsettet mot fasiten (story 7.2 og 7.3). Oppdatert 3. desember 2026: story 5.2 del 1 (varselet, forklaringen under grafen, kolonnerekkefølgen, rullehintet og 200 % tekst). Oppdatert 7. desember 2026: story 5.3 (telefon: faner, nøkkeltall, R6, toppuka i grafen, kort tabell, «Du ser nå» og lenken til telefonen). Oppdatert samme dag: mal 2 (story 8.1 og 8.2).*
 
-Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 695 testfunksjoner i 37 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
+Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 696 testfunksjoner i 37 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
 
 **Merking:**
 
@@ -762,6 +762,7 @@ Story 8.1 og 8.2. Tallene sammenlignes med Irenes fasit for RSV 2025/2026 og 202
 - `test_forklaringen_uten_nøkkel`: KI-forklaringen for mal 3 uten nøkkel.
 - ◦ `test_app_js_tegner_søyler_med_andelen_over`: `app.js` tegner søyler med andelen over, lik størrelse på andelene, aldersgrupper på to linjer ved behov og åpen søyle for usikker gruppe.
 - `test_en_gruppe_uten_tall_vises_ikke_og_siden_sier_det`: Mangler tallene for én gruppe, vises de andre, og siden sier hvilken som mangler.
+- ◦ `test_lenkene_under_kortene_renner_ikke_ut_over_seksjonen_under`: Hvert punkt på forsiden er en kolonne, så lenkene under kortene ikke legger seg oppå «Hvorfor ikke bare spørre en chatbot?».
 
 ### KI-forklaringene for mal 3 – `test_ki_mal3.py`
 
@@ -859,5 +860,5 @@ Disse testene sjekker testoppsettet i `pyproject.toml` (sperren mot nett), ikke 
 ## Sammendrag av merkingen
 
 - ⚠️ **1 test** kan ikke feile på grunn av appen: `test_neste_oppdatering_etter_26_november_er_3_desember_kl_13`. Den tester en hjelpefunksjon i selve testfila. `test_setningstellingen` og `test_kontrastberegningen` tester nå appens egne tekster og farger (endret 2. desember 2026).
-- ◦ **53 tester** kan nesten ikke feile. De sjekker fixturene, README, testsettets fasit og lagrede API-svar, `.env.example`, testoppsettet eller en fast verdi (for eksempel at tidsgrensen er 10 sekunder).
+- ◦ **54 tester** kan nesten ikke feile. De sjekker fixturene, README, testsettets fasit og lagrede API-svar, `.env.example`, testoppsettet eller en fast verdi (for eksempel at tidsgrensen er 10 sekunder).
 - Resten, 641 tester, kjører koden i appen (talt 8. desember 2026).

@@ -523,3 +523,21 @@ def test_en_gruppe_uten_tall_vises_ikke_og_siden_sier_det(
     assert "5 av 6 aldersgrupper, uke 45–48" in tekst
     assert "Det finnes ingen tall for 80+ år, så den gruppa er ikke med." in tekst
     assert "0–4 år 9,4 %" in tekst
+
+
+def test_lenkene_under_kortene_renner_ikke_ut_over_seksjonen_under() -> None:
+    """Hvert punkt på forsiden er en kolonne der kortet fyller plassen og
+    lenkene står under. Med `height: 100%` på kortet rant lenkene ut og la seg
+    oppå «Hvorfor ikke bare spørre en chatbot?» (Irenes beslutning 10.12.2026).
+    At ingenting overlapper, er sjekket i nettleseren på skjermbildene i
+    `docs/skjermbilder/2026-12-10-forside/`."""
+    css = (Path(web.__file__).parent / "static" / "style.css").read_text("utf-8")
+    li = re.search(r"\.viruskort > li \{(.*?)\}", css, re.DOTALL)
+    assert li and "display: flex;" in li[1] and "flex-direction: column;" in li[1]
+    kort = re.search(r"\n\.kort \{(.*?)\}", css, re.DOTALL)
+    assert kort and "flex: 1 1 auto;" in kort[1]
+    assert "height: 100%" not in kort[1]
+    # Teksten i seksjonen er ikke endret, og den står etter kortene.
+    mal = (Path(web.__file__).parent / "templates" / "forside.html").read_text("utf-8")
+    assert mal.index('class="viruskort"') < mal.index('class="om-appen"')
+    assert "Hvorfor ikke bare spørre en chatbot?" in mal

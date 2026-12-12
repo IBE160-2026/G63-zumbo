@@ -24,7 +24,7 @@ Merkingen:
 5. **Sprint-status:**
    - 7-4 står som `review` selv om #89 er merget.
    - 7-5 og 7-6 står som `backlog`.
-   - 5-2 står som `in-progress`.
+   - 5-2 står som `in-progress`. *Endret 12. desember 2026: Irenes beslutning.* Del 1 er det som ble gjort i story 5.2. Del 2 avsluttes ikke nå.
 
 ## Sprint-status (main)
 
@@ -34,7 +34,7 @@ Merkingen:
 | 2 Henting og regler | ✅ done | |
 | 3 Siden | ✅ done | |
 | 4 KI-forklaring | ✅ done | |
-| 5 Brukertesting | ❓ in-progress | 5.1 done, med fire testpersoner, ikke fem. 5.2 in-progress, del 1 er merget i #94. 5.3 done (#96). |
+| 5 Brukertesting | ❓ in-progress | 5.1 done, med fire testpersoner, ikke fem. 5.2 in-progress, del 1 er merget i #94. Del 1 er det som ble gjort, og del 2 avsluttes ikke nå (Irenes beslutning 12.12.2026). 5.3 done (#96). |
 | 6 RSV og SARS-CoV-2 | ✅ done | |
 | 7 Testsett og README | ❓ in-progress | 7.1–7.3 done. 7.4 står som `review`, men #89 er merget. 7.5 (Irenes vurdering, SM-4) og 7.6 (README, #77) står som `backlog`. |
 | 8 Mal 2, mal 3 og valgfritt | ❓ in-progress | 8.1 og 8.2 done (#97). 8.4 og 8.5 står som `review` på main og settes til `done` i [#104](https://github.com/IBE160-2026/G63-zumbo/pull/104). 8.3 (Vercel) er valgfritt og backlog. |
@@ -153,7 +153,7 @@ Merkingen:
 |---|---|---|
 | NFR-1 Virker uten KI-nøkkel | ✅ | Testene, og den nye klonen 10.12 |
 | NFR-2 Under 5 sekunder med mellomlagrede tall | ❓ | Ikke målt i nettleser |
-| NFR-3 Enkel norsk | ❓ | Brukertesten med fire personer. 5.2 er ikke ferdig |
+| NFR-3 Enkel norsk | ❓ | Brukertesten med fire personer. Av 5.2 ble bare del 1 gjort (Irenes beslutning 12.12.2026) |
 | NFR-4 Kontrast | ✅ | `test_stil.py` |
 | NFR-5 Tastatur og fokus | ✅ | `test_stil.py`. Radene i tabellen viser punktet eller søylen i grafen |
 | NFR-6 Alternativtekst og tabell | ✅ | Alle tre malene |

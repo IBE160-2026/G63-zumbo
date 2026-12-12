@@ -1,7 +1,10 @@
 # Mal 3, utvalg 2: rsv, 2026/2027, aldersgruppene
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
-- Dato: 8. desember 2026
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
+- Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter_mal3.py`.
 
 ## Prompt
@@ -15,7 +18,7 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 
 - Skriv på norsk bokmål.
 - Skriv høyst 120 ord.
-- Bruk enkle ord og korte setninger.
+- Bruk enkle ord og korte setninger, med høyst to tall i hver setning, så teksten er lett å følge.
 - Skriv vanlig tekst i ett eller to avsnitt, uten overskrifter, punktlister eller tabeller.
 - Fortell hva tallene viser: hvilke aldersgrupper som har høyest og lavest andel positive i perioden, og hvor store forskjellene er.
 
@@ -30,7 +33,8 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 - Tester er personer som ble testet den uka. Ikke skriv at et antall personer var syke.
 - Ikke legg sammen testede over flere uker og kall summen et antall personer. Samme person kan telles i flere uker.
 - Ikke nevn når tallene ble hentet. Det står ved siden av forklaringen.
-- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord.
+- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord. Ikke skriv «vær forsiktig». Skriv for eksempel «Tallene er usikre fordi …».
+- Er en andel 0,0 %, men det finnes positive prøver, skriv det nøyaktige antallet positive. Skriv «ingen påvist» bare når det er 0 positive.
 
 ## Regler for aldersgruppene
 
@@ -64,6 +68,6 @@ Kilde: MSIS-labdatabase og Referanselaboratoriet for RS-virus, Folkehelseinstitu
 
 ## Svar
 
-Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. For RSV i uke 45–48 har gruppen 0–4 år høyest andel, med 2,2 %. De andre gruppene ligger lavere: 5–14 år har 0,3 %, 15–29 år har 0,2 %, og 30–64 år, 65–79 år og 80+ år har 0,1 %.
+Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Tallene gjelder RSV i uke 45–48, samlet for hver aldersgruppe. Gruppen 0–4 år har høyest andel, med 2,2 %. Gruppen 5–14 år har 0,3 %. Gruppen 15–29 år har 0,2 %. Gruppene 30–64 år, 65–79 år og 80+ år har 0,1 %.
 
-Tallene for 5–14 år, 15–29 år, 30–64 år, 65–79 år og 80+ år er usikre. Hver av disse gruppene har færre enn 20 positive prøver i perioden, fra 3 til 17. Med så få positive prøver kan andelen bli tilfeldig. Testene er summen over fire uker, ikke antall personer.
+Tallene er usikre for alle gruppene unntatt 0–4 år. Det er fordi hver av dem har færre enn 20 positive prøver. Med så få positive kan andelen bli tilfeldig. Testene er summen over fire uker, ikke antall personer.

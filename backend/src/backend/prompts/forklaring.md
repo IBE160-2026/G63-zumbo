@@ -6,9 +6,10 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 
 - Skriv på norsk bokmål.
 - Skriv høyst 120 ord.
-- Bruk enkle ord og korte setninger.
+- Bruk enkle ord og korte setninger, med høyst to tall i hver setning, så teksten er lett å følge.
 - Skriv vanlig tekst i ett eller to avsnitt, uten overskrifter, punktlister eller tabeller.
-- Fortell hva tallene viser: om andelen positive går opp, ned eller holder seg jevn gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Fortell hva tallene viser: hvor det er oppgang, nedgang eller stabilt gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Ikke kall andelen «lav», «svært lav» eller «høy». Beskriv heller bevegelsen med ordene oppgang, nedgang eller stabil. Stabil betyr at andelen endret seg mindre enn 0,5 prosentpoeng fra uka før. Ikke skriv tallet for endringen.
 
 ## Regler
 
@@ -21,7 +22,8 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 - Tester er personer som ble testet den uka. Ikke skriv at et antall personer var syke.
 - Ikke legg sammen testede over flere uker og kall summen et antall personer. Samme person kan telles i flere uker.
 - Ikke nevn når tallene ble hentet. Det står ved siden av forklaringen.
-- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord.
+- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord. Ikke skriv «vær forsiktig». Skriv for eksempel «Tallene er usikre fordi …».
+- Er en andel 0,0 %, men det finnes positive prøver, skriv det nøyaktige antallet positive. Skriv «ingen påvist» bare når det er 0 positive.
 
 ## Dataene
 

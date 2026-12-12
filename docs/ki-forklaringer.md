@@ -3,14 +3,21 @@
 Forklaringene for de 10 utvalgene i testsettet, med prompten slik appen bygger den og svaret. Laget med `backend/scripts/lag_ki_prompter.py`; hvert utvalg ligger også i `backend/tests/fixtures/ki/testsett/`.
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
-- Dato: 1. desember 2026
+- Dato: 10. desember 2026
 
 *Endret 1. desember 2026: Irenes beslutning.* Forklaringene er laget med Claude Code via abonnementet i stedet for Haiku via API-et, fordi Irene ikke vil betale utover abonnementet. Svarene er skrevet uten å se fasiten eller forventet varsel utover det prompten selv inneholder. Vurderingen mot FR-21 gjøres i story 7.5.
+
+*Endret 10. desember 2026: Irenes beslutning.* Ny runde etter Irenes vurdering i `docs/sm4-vurdering.md`. Promptene har fått de fem endringene derfra, og forklaringene er laget på nytt. Gamle og nye svar står ved siden av hverandre i `docs/sm4-ny-runde.md`.
+
+*Endret 12. desember 2026: Irenes beslutning etter SM-4.* Svarene fra 10. desember er laget i samtale og er ikke gyldige: de ble skrevet av Claude Opus 5.5 i samme samtale som Irenes vurdering. Forklaringene er laget på nytt med Claude Haiku 5.5 som egen agent, med bare prompten, i `backend/tests/fixtures/ki/haiku/`. Opus- og Haiku-svarene står side om side i `docs/sm4-ny-runde.md`.
 
 ## Utvalg 1: influensa, 2024/2025, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
-- Dato: 1. desember 2026
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
+- Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
 ### Prompt
@@ -24,9 +31,10 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 
 - Skriv på norsk bokmål.
 - Skriv høyst 120 ord.
-- Bruk enkle ord og korte setninger.
+- Bruk enkle ord og korte setninger, med høyst to tall i hver setning, så teksten er lett å følge.
 - Skriv vanlig tekst i ett eller to avsnitt, uten overskrifter, punktlister eller tabeller.
-- Fortell hva tallene viser: om andelen positive går opp, ned eller holder seg jevn gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Fortell hva tallene viser: hvor det er oppgang, nedgang eller stabilt gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Ikke kall andelen «lav», «svært lav» eller «høy». Beskriv heller bevegelsen med ordene oppgang, nedgang eller stabil. Stabil betyr at andelen endret seg mindre enn 0,5 prosentpoeng fra uka før. Ikke skriv tallet for endringen.
 
 ## Regler
 
@@ -39,7 +47,8 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 - Tester er personer som ble testet den uka. Ikke skriv at et antall personer var syke.
 - Ikke legg sammen testede over flere uker og kall summen et antall personer. Samme person kan telles i flere uker.
 - Ikke nevn når tallene ble hentet. Det står ved siden av forklaringen.
-- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord.
+- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord. Ikke skriv «vær forsiktig». Skriv for eksempel «Tallene er usikre fordi …».
+- Er en andel 0,0 %, men det finnes positive prøver, skriv det nøyaktige antallet positive. Skriv «ingen påvist» bare når det er 0 positive.
 
 ## Dataene
 
@@ -90,14 +99,17 @@ Kilde: MSIS-labdatabase og Referanselaboratoriet for influensa, Folkehelseinstit
 
 ### Svar
 
-Tallene viser andel positive for influensa i sesongen 2024/2025 for alle aldersgrupper. Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Andelen var lavest i uke 40, med 0,4 %. Den gikk opp nesten hver uke gjennom høsten og vinteren og var høyest i uke 8, med 34,6 %. Etter det gikk den ned igjen, til 2,6 % i uke 20.
+Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Sesongen startet med 0,4 % i uke 40. Fra uke 47 var det oppgang nesten hver uke. Andelen var høyest i uke 8, med 34,6 %. Etter uke 8 var det nedgang fram til uke 18. I uke 18 og 19 var andelen den samme. I uke 20 var den 2,6 %.
 
-Vær forsiktig når du sammenligner ukene. Fra 1. mars 2025 er alle norske laboratorier med i tallene, så tallene før og etter den datoen kan ikke sammenlignes direkte.
+Tallene er usikre fordi perioden går over 1. mars 2025. Fra da av er alle norske laboratorier med i tallene. Derfor kan tallene før og etter ikke sammenlignes direkte.
 
 ## Utvalg 2: influensa, 2025/2026, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
-- Dato: 1. desember 2026
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
+- Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
 ### Prompt
@@ -111,9 +123,10 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 
 - Skriv på norsk bokmål.
 - Skriv høyst 120 ord.
-- Bruk enkle ord og korte setninger.
+- Bruk enkle ord og korte setninger, med høyst to tall i hver setning, så teksten er lett å følge.
 - Skriv vanlig tekst i ett eller to avsnitt, uten overskrifter, punktlister eller tabeller.
-- Fortell hva tallene viser: om andelen positive går opp, ned eller holder seg jevn gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Fortell hva tallene viser: hvor det er oppgang, nedgang eller stabilt gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Ikke kall andelen «lav», «svært lav» eller «høy». Beskriv heller bevegelsen med ordene oppgang, nedgang eller stabil. Stabil betyr at andelen endret seg mindre enn 0,5 prosentpoeng fra uka før. Ikke skriv tallet for endringen.
 
 ## Regler
 
@@ -126,7 +139,8 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 - Tester er personer som ble testet den uka. Ikke skriv at et antall personer var syke.
 - Ikke legg sammen testede over flere uker og kall summen et antall personer. Samme person kan telles i flere uker.
 - Ikke nevn når tallene ble hentet. Det står ved siden av forklaringen.
-- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord.
+- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord. Ikke skriv «vær forsiktig». Skriv for eksempel «Tallene er usikre fordi …».
+- Er en andel 0,0 %, men det finnes positive prøver, skriv det nøyaktige antallet positive. Skriv «ingen påvist» bare når det er 0 positive.
 
 ## Dataene
 
@@ -177,12 +191,17 @@ Kilde: MSIS-labdatabase og Referanselaboratoriet for influensa, Folkehelseinstit
 
 ### Svar
 
-Tallene viser andel positive for influensa i sesongen 2025/2026 for alle aldersgrupper. Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Andelen gikk raskt opp gjennom høsten, fra 0,9 % i uke 40 til det høyeste i uke 51, med 28,8 %. Etter det gikk den ned. Fra uke 2 til uke 8 holdt den seg nokså jevn, mellom 15,1 % og 17,2 %. Så falt den videre utover våren. Den laveste andelen var i uke 20, med 0,8 %.
+Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Sesongen startet med 0,9 % i uke 40. Deretter var det oppgang hver uke fram til uke 50. Andelen var høyest i uke 51, med 28,8 %. Etter uke 51 var det nedgang fram til uke 2.
+
+Fra uke 2 til uke 8 var andelen dels stabil, med noen små oppganger og nedganger. Fra uke 9 var det nedgang igjen. Fra uke 16 til uke 20 var andelen stabil. I uke 20 var den 0,8 %.
 
 ## Utvalg 3: influensa, 2025/2026, 0-4
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
-- Dato: 1. desember 2026
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
+- Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
 ### Prompt
@@ -196,9 +215,10 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 
 - Skriv på norsk bokmål.
 - Skriv høyst 120 ord.
-- Bruk enkle ord og korte setninger.
+- Bruk enkle ord og korte setninger, med høyst to tall i hver setning, så teksten er lett å følge.
 - Skriv vanlig tekst i ett eller to avsnitt, uten overskrifter, punktlister eller tabeller.
-- Fortell hva tallene viser: om andelen positive går opp, ned eller holder seg jevn gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Fortell hva tallene viser: hvor det er oppgang, nedgang eller stabilt gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Ikke kall andelen «lav», «svært lav» eller «høy». Beskriv heller bevegelsen med ordene oppgang, nedgang eller stabil. Stabil betyr at andelen endret seg mindre enn 0,5 prosentpoeng fra uka før. Ikke skriv tallet for endringen.
 
 ## Regler
 
@@ -211,7 +231,8 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 - Tester er personer som ble testet den uka. Ikke skriv at et antall personer var syke.
 - Ikke legg sammen testede over flere uker og kall summen et antall personer. Samme person kan telles i flere uker.
 - Ikke nevn når tallene ble hentet. Det står ved siden av forklaringen.
-- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord.
+- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord. Ikke skriv «vær forsiktig». Skriv for eksempel «Tallene er usikre fordi …».
+- Er en andel 0,0 %, men det finnes positive prøver, skriv det nøyaktige antallet positive. Skriv «ingen påvist» bare når det er 0 positive.
 
 ## Dataene
 
@@ -262,12 +283,17 @@ Kilde: MSIS-labdatabase og Referanselaboratoriet for influensa, Folkehelseinstit
 
 ### Svar
 
-Tallene viser andel positive for influensa blant barn fra 0 til 4 år i sesongen 2025/2026. Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Andelen var lav i starten, 0,6 % i uke 40, og steg kraftig fra uke 44 til uke 51. Den var høyest i uke 51, med 37,9 %. Etter det gikk andelen nedover, med noen små hopp opp igjen underveis. Fra uke 13 og ut sesongen lå den mellom 0,5 % og 1,9 %. Den laveste andelen var i uke 18, med 0,5 %.
+Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Tallene gjelder barn fra 0 til 4 år. I uke 40 var andelen 0,6 %. Fra uke 46 var det oppgang hver uke. Andelen var høyest i uke 51, med 37,9 %.
+
+Etter uke 51 var det mest nedgang, med noen små oppganger underveis. Fra uke 17 til uke 20 var andelen stabil. I uke 20 var den 0,9 %.
 
 ## Utvalg 4: rsv, 2024/2025, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
-- Dato: 1. desember 2026
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
+- Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
 ### Prompt
@@ -281,9 +307,10 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 
 - Skriv på norsk bokmål.
 - Skriv høyst 120 ord.
-- Bruk enkle ord og korte setninger.
+- Bruk enkle ord og korte setninger, med høyst to tall i hver setning, så teksten er lett å følge.
 - Skriv vanlig tekst i ett eller to avsnitt, uten overskrifter, punktlister eller tabeller.
-- Fortell hva tallene viser: om andelen positive går opp, ned eller holder seg jevn gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Fortell hva tallene viser: hvor det er oppgang, nedgang eller stabilt gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Ikke kall andelen «lav», «svært lav» eller «høy». Beskriv heller bevegelsen med ordene oppgang, nedgang eller stabil. Stabil betyr at andelen endret seg mindre enn 0,5 prosentpoeng fra uka før. Ikke skriv tallet for endringen.
 
 ## Regler
 
@@ -296,7 +323,8 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 - Tester er personer som ble testet den uka. Ikke skriv at et antall personer var syke.
 - Ikke legg sammen testede over flere uker og kall summen et antall personer. Samme person kan telles i flere uker.
 - Ikke nevn når tallene ble hentet. Det står ved siden av forklaringen.
-- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord.
+- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord. Ikke skriv «vær forsiktig». Skriv for eksempel «Tallene er usikre fordi …».
+- Er en andel 0,0 %, men det finnes positive prøver, skriv det nøyaktige antallet positive. Skriv «ingen påvist» bare når det er 0 positive.
 
 ## Dataene
 
@@ -347,14 +375,17 @@ Kilde: MSIS-labdatabase og Referanselaboratoriet for RS-virus, Folkehelseinstitu
 
 ### Svar
 
-Tallene viser andel positive for RSV i sesongen 2024/2025 for alle aldersgrupper. Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Andelen var lavest i uke 41, med 0,0 %. Den gikk sakte opp gjennom høsten og vinteren og var høyest i uke 11, med 10,2 %. Fra uke 11 til uke 14 lå den mellom 9,5 % og 10,2 %. Etter det gikk den ned, til 3,2 % i uke 20.
+Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Fra uke 40 til uke 49 var andelen stabil fra uke til uke. I uke 41 står andelen som 0,0 %. Likevel var 6 prøver positive. Fra uke 50 var det oppgang i de fleste ukene. Andelen var høyest i uke 11, med 10,2 %. Fra uke 14 til uke 18 var det nedgang. Uke 18 og 19 har like tall. I uke 20 var andelen 3,2 %.
 
-Vær forsiktig når du sammenligner ukene. Fra 1. mars 2025 er alle norske laboratorier med i tallene, så tallene før og etter den datoen kan ikke sammenlignes direkte.
+Tallene er usikre fordi perioden går over 1. mars 2025. Fra da av er alle norske laboratorier med i tallene. Derfor kan tallene før og etter ikke sammenlignes direkte.
 
 ## Utvalg 5: rsv, 2025/2026, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
-- Dato: 1. desember 2026
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
+- Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
 ### Prompt
@@ -368,9 +399,10 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 
 - Skriv på norsk bokmål.
 - Skriv høyst 120 ord.
-- Bruk enkle ord og korte setninger.
+- Bruk enkle ord og korte setninger, med høyst to tall i hver setning, så teksten er lett å følge.
 - Skriv vanlig tekst i ett eller to avsnitt, uten overskrifter, punktlister eller tabeller.
-- Fortell hva tallene viser: om andelen positive går opp, ned eller holder seg jevn gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Fortell hva tallene viser: hvor det er oppgang, nedgang eller stabilt gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Ikke kall andelen «lav», «svært lav» eller «høy». Beskriv heller bevegelsen med ordene oppgang, nedgang eller stabil. Stabil betyr at andelen endret seg mindre enn 0,5 prosentpoeng fra uka før. Ikke skriv tallet for endringen.
 
 ## Regler
 
@@ -383,7 +415,8 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 - Tester er personer som ble testet den uka. Ikke skriv at et antall personer var syke.
 - Ikke legg sammen testede over flere uker og kall summen et antall personer. Samme person kan telles i flere uker.
 - Ikke nevn når tallene ble hentet. Det står ved siden av forklaringen.
-- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord.
+- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord. Ikke skriv «vær forsiktig». Skriv for eksempel «Tallene er usikre fordi …».
+- Er en andel 0,0 %, men det finnes positive prøver, skriv det nøyaktige antallet positive. Skriv «ingen påvist» bare når det er 0 positive.
 
 ## Dataene
 
@@ -434,12 +467,17 @@ Kilde: MSIS-labdatabase og Referanselaboratoriet for RS-virus, Folkehelseinstitu
 
 ### Svar
 
-Tallene viser andel positive for RSV i sesongen 2025/2026 for alle aldersgrupper. Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Andelen var lavest i starten av sesongen, med 0,2 % i uke 40, 41 og 42. Den gikk opp nesten hver uke gjennom høsten og vinteren og var høyest i uke 10, med 16,7 %. Etter det gikk den ned hver uke, til 2,3 % i uke 20.
+Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. I uke 40 var andelen 0,2 %. Fram til uke 48 var den stabil fra uke til uke. Fra uke 49 var det mest oppgang. Oppgangen fortsatte etter nyttår, med en liten nedgang i uke 2. Andelen var høyest i uke 10, med 16,7 %.
+
+Fra uke 11 til uke 18 var det nedgang hver uke. I uke 19 og 20 var andelen stabil. I uke 20 var den 2,3 %.
 
 ## Utvalg 6: rsv, 2026/2027, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
-- Dato: 1. desember 2026
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
+- Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
 ### Prompt
@@ -453,9 +491,10 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 
 - Skriv på norsk bokmål.
 - Skriv høyst 120 ord.
-- Bruk enkle ord og korte setninger.
+- Bruk enkle ord og korte setninger, med høyst to tall i hver setning, så teksten er lett å følge.
 - Skriv vanlig tekst i ett eller to avsnitt, uten overskrifter, punktlister eller tabeller.
-- Fortell hva tallene viser: om andelen positive går opp, ned eller holder seg jevn gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Fortell hva tallene viser: hvor det er oppgang, nedgang eller stabilt gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Ikke kall andelen «lav», «svært lav» eller «høy». Beskriv heller bevegelsen med ordene oppgang, nedgang eller stabil. Stabil betyr at andelen endret seg mindre enn 0,5 prosentpoeng fra uka før. Ikke skriv tallet for endringen.
 
 ## Regler
 
@@ -468,7 +507,8 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 - Tester er personer som ble testet den uka. Ikke skriv at et antall personer var syke.
 - Ikke legg sammen testede over flere uker og kall summen et antall personer. Samme person kan telles i flere uker.
 - Ikke nevn når tallene ble hentet. Det står ved siden av forklaringen.
-- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord.
+- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord. Ikke skriv «vær forsiktig». Skriv for eksempel «Tallene er usikre fordi …».
+- Er en andel 0,0 %, men det finnes positive prøver, skriv det nøyaktige antallet positive. Skriv «ingen påvist» bare når det er 0 positive.
 
 ## Dataene
 
@@ -493,12 +533,15 @@ Kilde: MSIS-labdatabase og Referanselaboratoriet for RS-virus, Folkehelseinstitu
 
 ### Svar
 
-Tallene viser andel positive for RSV i sesongen 2026/2027 for alle aldersgrupper, fra uke 40 til uke 46. Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Andelen var lav hele perioden. Den var lavest i uke 40 til 43, med 0,1 %. Deretter gikk den litt opp, til 0,2 % i uke 44 og 0,3 % i uke 45 og 46, som er de høyeste ukene så langt.
+Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Tallene gjelder RSV fra uke 40 til uke 46 i sesongen som pågår. Andelen var stabil fra uke til uke i hele perioden. I uke 40 var andelen 0,1 %. I uke 46 var den 0,3 %. I uke 40 var 7 prøver positive. I uke 46 var 18 prøver positive.
 
 ## Utvalg 7: rsv, 2026/2027, 80+
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
-- Dato: 1. desember 2026
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
+- Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
 ### Prompt
@@ -512,9 +555,10 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 
 - Skriv på norsk bokmål.
 - Skriv høyst 120 ord.
-- Bruk enkle ord og korte setninger.
+- Bruk enkle ord og korte setninger, med høyst to tall i hver setning, så teksten er lett å følge.
 - Skriv vanlig tekst i ett eller to avsnitt, uten overskrifter, punktlister eller tabeller.
-- Fortell hva tallene viser: om andelen positive går opp, ned eller holder seg jevn gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Fortell hva tallene viser: hvor det er oppgang, nedgang eller stabilt gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Ikke kall andelen «lav», «svært lav» eller «høy». Beskriv heller bevegelsen med ordene oppgang, nedgang eller stabil. Stabil betyr at andelen endret seg mindre enn 0,5 prosentpoeng fra uka før. Ikke skriv tallet for endringen.
 
 ## Regler
 
@@ -527,7 +571,8 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 - Tester er personer som ble testet den uka. Ikke skriv at et antall personer var syke.
 - Ikke legg sammen testede over flere uker og kall summen et antall personer. Samme person kan telles i flere uker.
 - Ikke nevn når tallene ble hentet. Det står ved siden av forklaringen.
-- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord.
+- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord. Ikke skriv «vær forsiktig». Skriv for eksempel «Tallene er usikre fordi …».
+- Er en andel 0,0 %, men det finnes positive prøver, skriv det nøyaktige antallet positive. Skriv «ingen påvist» bare når det er 0 positive.
 
 ## Dataene
 
@@ -552,14 +597,17 @@ Kilde: MSIS-labdatabase og Referanselaboratoriet for RS-virus, Folkehelseinstitu
 
 ### Svar
 
-Tallene viser andel positive for RSV blant personer som er 80 år eller eldre, i sesongen 2026/2027, fra uke 40 til uke 46. Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Andelen var svært lav hele perioden. Den var høyest i uke 41, med 0,3 %, og lavest i uke 43 og 44, med 0,0 %, da ingen prøver var positive. De andre ukene var den 0,1 %.
+Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Tallene gjelder personer som er 80 år eller eldre. Andelen var stabil fra uke til uke, mellom 0,0 % og 0,3 %. I uke 43 og 44 var det ingen påvist. I de andre ukene var det 1 eller 2 positive prøver.
 
-Tallene er usikre. Utvalget har bare 6 positive prøver, og det trengs minst 20 for et sikkert tall. Små endringer kan derfor se store ut.
+Tallene er usikre fordi det bare er 6 positive prøver i utvalget. Det trengs minst 20 for et sikkert tall. Med så få positive kan én prøve mer eller mindre endre andelen mye.
 
 ## Utvalg 8: sars-cov-2, 2024/2025, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
-- Dato: 1. desember 2026
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
+- Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
 ### Prompt
@@ -573,9 +621,10 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 
 - Skriv på norsk bokmål.
 - Skriv høyst 120 ord.
-- Bruk enkle ord og korte setninger.
+- Bruk enkle ord og korte setninger, med høyst to tall i hver setning, så teksten er lett å følge.
 - Skriv vanlig tekst i ett eller to avsnitt, uten overskrifter, punktlister eller tabeller.
-- Fortell hva tallene viser: om andelen positive går opp, ned eller holder seg jevn gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Fortell hva tallene viser: hvor det er oppgang, nedgang eller stabilt gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Ikke kall andelen «lav», «svært lav» eller «høy». Beskriv heller bevegelsen med ordene oppgang, nedgang eller stabil. Stabil betyr at andelen endret seg mindre enn 0,5 prosentpoeng fra uka før. Ikke skriv tallet for endringen.
 
 ## Regler
 
@@ -588,7 +637,8 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 - Tester er personer som ble testet den uka. Ikke skriv at et antall personer var syke.
 - Ikke legg sammen testede over flere uker og kall summen et antall personer. Samme person kan telles i flere uker.
 - Ikke nevn når tallene ble hentet. Det står ved siden av forklaringen.
-- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord.
+- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord. Ikke skriv «vær forsiktig». Skriv for eksempel «Tallene er usikre fordi …».
+- Er en andel 0,0 %, men det finnes positive prøver, skriv det nøyaktige antallet positive. Skriv «ingen påvist» bare når det er 0 positive.
 
 ## Dataene
 
@@ -639,14 +689,17 @@ Kilde: MSIS-labdatabase og Referanselaboratoriet for koronavirus med utbruddspot
 
 ### Svar
 
-Tallene viser andel positive for SARS-CoV-2, viruset som gir covid-19, i sesongen 2024/2025 for alle aldersgrupper. Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Andelen var høyest i starten av sesongen, med 7,6 % i uke 41. Deretter gikk den sakte ned gjennom høsten og vinteren og var lavest i uke 10, med 0,9 %. Etter det gikk den litt opp igjen, til 2,2 % i uke 20.
+Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. SARS-CoV-2 er viruset som gir covid-19. Andelen var høyest i uke 41, med 7,6 %. I uke 42 var det en nedgang. Fra uke 43 til uke 52 var andelen stabil fra uke til uke. Etter nyttår var det nedgang i flere uker. Fra uke 8 til uke 17 var andelen stabil igjen. I uke 18 var det en oppgang. Uke 18 og 19 har like tall. I uke 20 var andelen 2,2 %.
 
-Vær forsiktig når du sammenligner ukene. Fra 1. mars 2025 er alle norske laboratorier med i tallene, så tallene før og etter den datoen kan ikke sammenlignes direkte.
+Tallene er usikre fordi perioden går over 1. mars 2025. Fra da av er alle norske laboratorier med i tallene. Derfor kan tallene før og etter ikke sammenlignes direkte.
 
 ## Utvalg 9: sars-cov-2, 2025/2026, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
-- Dato: 1. desember 2026
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
+- Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
 ### Prompt
@@ -660,9 +713,10 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 
 - Skriv på norsk bokmål.
 - Skriv høyst 120 ord.
-- Bruk enkle ord og korte setninger.
+- Bruk enkle ord og korte setninger, med høyst to tall i hver setning, så teksten er lett å følge.
 - Skriv vanlig tekst i ett eller to avsnitt, uten overskrifter, punktlister eller tabeller.
-- Fortell hva tallene viser: om andelen positive går opp, ned eller holder seg jevn gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Fortell hva tallene viser: hvor det er oppgang, nedgang eller stabilt gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Ikke kall andelen «lav», «svært lav» eller «høy». Beskriv heller bevegelsen med ordene oppgang, nedgang eller stabil. Stabil betyr at andelen endret seg mindre enn 0,5 prosentpoeng fra uka før. Ikke skriv tallet for endringen.
 
 ## Regler
 
@@ -675,7 +729,8 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 - Tester er personer som ble testet den uka. Ikke skriv at et antall personer var syke.
 - Ikke legg sammen testede over flere uker og kall summen et antall personer. Samme person kan telles i flere uker.
 - Ikke nevn når tallene ble hentet. Det står ved siden av forklaringen.
-- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord.
+- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord. Ikke skriv «vær forsiktig». Skriv for eksempel «Tallene er usikre fordi …».
+- Er en andel 0,0 %, men det finnes positive prøver, skriv det nøyaktige antallet positive. Skriv «ingen påvist» bare når det er 0 positive.
 
 ## Dataene
 
@@ -726,12 +781,17 @@ Kilde: MSIS-labdatabase og Referanselaboratoriet for koronavirus med utbruddspot
 
 ### Svar
 
-Tallene viser andel positive for SARS-CoV-2, viruset som gir covid-19, i sesongen 2025/2026 for alle aldersgrupper. Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Andelen var høyest i uke 40, med 6,6 %. Den gikk ned gjennom høsten og lå mellom 3,3 % og 4,3 % fra uke 47 til uke 8, med en liten økning i uke 4 til 7. Etter det falt den videre utover våren og var lavest i uke 19 og 20, med 0,3 %.
+Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. SARS-CoV-2 er viruset som gir covid-19. Andelen var høyest i uke 40, med 6,6 %. Fram til uke 49 var det nedgang i noen uker og stabilt i andre. Fra uke 50 til uke 3 var andelen stabil.
+
+I uke 4 var det en oppgang. Fram til uke 7 var andelen stabil igjen. Fra uke 8 til uke 11 var det nedgang. Etter det var andelen stort sett stabil. Den var lavest de to siste ukene. Da var den 0,3 %.
 
 ## Utvalg 10: sars-cov-2, 2026/2027, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
-- Dato: 1. desember 2026
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
+- Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
 ### Prompt
@@ -745,9 +805,10 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 
 - Skriv på norsk bokmål.
 - Skriv høyst 120 ord.
-- Bruk enkle ord og korte setninger.
+- Bruk enkle ord og korte setninger, med høyst to tall i hver setning, så teksten er lett å følge.
 - Skriv vanlig tekst i ett eller to avsnitt, uten overskrifter, punktlister eller tabeller.
-- Fortell hva tallene viser: om andelen positive går opp, ned eller holder seg jevn gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Fortell hva tallene viser: hvor det er oppgang, nedgang eller stabilt gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Ikke kall andelen «lav», «svært lav» eller «høy». Beskriv heller bevegelsen med ordene oppgang, nedgang eller stabil. Stabil betyr at andelen endret seg mindre enn 0,5 prosentpoeng fra uka før. Ikke skriv tallet for endringen.
 
 ## Regler
 
@@ -760,7 +821,8 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 - Tester er personer som ble testet den uka. Ikke skriv at et antall personer var syke.
 - Ikke legg sammen testede over flere uker og kall summen et antall personer. Samme person kan telles i flere uker.
 - Ikke nevn når tallene ble hentet. Det står ved siden av forklaringen.
-- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord.
+- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord. Ikke skriv «vær forsiktig». Skriv for eksempel «Tallene er usikre fordi …».
+- Er en andel 0,0 %, men det finnes positive prøver, skriv det nøyaktige antallet positive. Skriv «ingen påvist» bare når det er 0 positive.
 
 ## Dataene
 
@@ -785,4 +847,4 @@ Kilde: MSIS-labdatabase og Referanselaboratoriet for koronavirus med utbruddspot
 
 ### Svar
 
-Tallene viser andel positive for SARS-CoV-2, viruset som gir covid-19, i sesongen 2026/2027 for alle aldersgrupper, fra uke 40 til uke 46. Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Andelen har gått opp hver uke i perioden. Den var lavest i uke 40, med 2,3 %, og høyest i uke 46, med 6,7 %.
+Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. SARS-CoV-2 er viruset som gir covid-19. Tallene gjelder uke 40 til uke 46 i sesongen som pågår. I uke 40 var andelen 2,3 %. Fram til uke 42 var den stabil. Fra uke 43 var det mest oppgang. I uke 46 var andelen 6,7 %. Det er den høyeste andelen så langt.

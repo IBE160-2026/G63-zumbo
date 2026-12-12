@@ -25,7 +25,7 @@ Det er Haiku-svarene som vurderes. Appen bruker Haiku (`claude-haiku-5-5`) via A
 
 ## Tekst 2: satt tilbake slik modellen skrev den
 
-Opus-svaret til tekst 2 ble rettet for hånd 10. desember: «oppgang hver uke fram til uke 50» ble endret til «oppgang nesten hver uke fram til uke 50». Rettingen er tatt bort, og teksten står nå slik modellen skrev den. Gjenopprettingen bygger på notatet om rettingen fra samme økt: bare ordet «nesten» ble lagt til.
+Opus-svaret til tekst 2 ble rettet for hånd 10. desember: «oppgang hver uke fram til uke 50» ble endret til «oppgang nesten hver uke fram til uke 50». Rettingen er tatt bort, og teksten står nå slik modellen skrev den. Teksten er gjenopprettet fra et notat om rettingen fra samme økt, der det står at bare ordet «nesten» ble lagt til. Den er ikke sjekket mot originalen, fordi den opprinnelige samtaleloggen ligger utenfor arbeidsmappen.
 
 **Funn:** Teksten bryter regelen om stabil. Fra uke 41 til uke 42 gikk andelen fra 1,6 % til 2,0 %. Det er 0,4 prosentpoeng, altså stabil etter regelen (under 0,5 prosentpoeng), men teksten kaller hele perioden fra uke 40 til uke 50 oppgang hver uke. Haiku-svaret til tekst 2 har det samme bruddet: «Andelen gikk opp fra uke 40 til uke 50.»
 

@@ -32,6 +32,11 @@ MODELL = "Claude Opus 5.5 (claude-opus-5-5)"
 DATO = "10. desember 2026"
 """Ny runde etter Irenes vurdering i `docs/sm4-vurdering.md` (første runde: 8. desember)."""
 IKKE_SKREVET = "(Svaret er ikke skrevet ennå.)"
+GYLDIGHET = (
+    "Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,\n"
+    "  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes\n"
+    "  beslutning 12. desember 2026)"
+)
 SESONG = "2026/2027"
 
 UTVALG = {1: "influensa", 2: "rsv"}
@@ -76,6 +81,7 @@ def main() -> int:
         sti.write_text(
             f"# Mal 3, utvalg {nr}: {virus}, 2026/2027, aldersgruppene\n\n"
             f"- Modell: {MODELL} i Claude Code, via abonnementet\n"
+            f"- Gyldighet: {GYLDIGHET}.\n"
             f"- Dato: {DATO}\n"
             "- Prompten er laget med `scripts/lag_ki_prompter_mal3.py`.\n\n"
             f"## Prompt\n\n~~~~markdown\n{prompt(nr)}\n~~~~\n\n## Svar\n\n{svar}\n",

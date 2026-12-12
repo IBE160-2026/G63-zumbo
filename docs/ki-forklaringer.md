@@ -9,9 +9,14 @@ Forklaringene for de 10 utvalgene i testsettet, med prompten slik appen bygger d
 
 *Endret 10. desember 2026: Irenes beslutning.* Ny runde etter Irenes vurdering i `docs/sm4-vurdering.md`. Promptene har fått de fem endringene derfra, og forklaringene er laget på nytt. Gamle og nye svar står ved siden av hverandre i `docs/sm4-ny-runde.md`.
 
+*Endret 12. desember 2026: Irenes beslutning etter SM-4.* Svarene fra 10. desember er laget i samtale og er ikke gyldige: de ble skrevet av Claude Opus 5.5 i samme samtale som Irenes vurdering. Forklaringene er laget på nytt med Claude Haiku 5.5 som egen agent, med bare prompten, i `backend/tests/fixtures/ki/haiku/`. Opus- og Haiku-svarene står side om side i `docs/sm4-ny-runde.md`.
+
 ## Utvalg 1: influensa, 2024/2025, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
 - Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
@@ -101,6 +106,9 @@ Tallene er usikre fordi perioden går over 1. mars 2025. Fra da av er alle norsk
 ## Utvalg 2: influensa, 2025/2026, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
 - Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
@@ -183,13 +191,16 @@ Kilde: MSIS-labdatabase og Referanselaboratoriet for influensa, Folkehelseinstit
 
 ### Svar
 
-Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Sesongen startet med 0,9 % i uke 40. Deretter var det oppgang nesten hver uke fram til uke 50. Andelen var høyest i uke 51, med 28,8 %. Etter uke 51 var det nedgang fram til uke 2.
+Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Sesongen startet med 0,9 % i uke 40. Deretter var det oppgang hver uke fram til uke 50. Andelen var høyest i uke 51, med 28,8 %. Etter uke 51 var det nedgang fram til uke 2.
 
 Fra uke 2 til uke 8 var andelen dels stabil, med noen små oppganger og nedganger. Fra uke 9 var det nedgang igjen. Fra uke 16 til uke 20 var andelen stabil. I uke 20 var den 0,8 %.
 
 ## Utvalg 3: influensa, 2025/2026, 0-4
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
 - Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
@@ -279,6 +290,9 @@ Etter uke 51 var det mest nedgang, med noen små oppganger underveis. Fra uke 17
 ## Utvalg 4: rsv, 2024/2025, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
 - Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
@@ -368,6 +382,9 @@ Tallene er usikre fordi perioden går over 1. mars 2025. Fra da av er alle norsk
 ## Utvalg 5: rsv, 2025/2026, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
 - Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
@@ -457,6 +474,9 @@ Fra uke 11 til uke 18 var det nedgang hver uke. I uke 19 og 20 var andelen stabi
 ## Utvalg 6: rsv, 2026/2027, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
 - Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
@@ -518,6 +538,9 @@ Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøv
 ## Utvalg 7: rsv, 2026/2027, 80+
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
 - Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
@@ -581,6 +604,9 @@ Tallene er usikre fordi det bare er 6 positive prøver i utvalget. Det trengs mi
 ## Utvalg 8: sars-cov-2, 2024/2025, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
 - Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
@@ -670,6 +696,9 @@ Tallene er usikre fordi perioden går over 1. mars 2025. Fra da av er alle norsk
 ## Utvalg 9: sars-cov-2, 2025/2026, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
 - Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
@@ -759,6 +788,9 @@ I uke 4 var det en oppgang. Fram til uke 7 var andelen stabil igjen. Fra uke 8 t
 ## Utvalg 10: sars-cov-2, 2026/2027, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
 - Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 

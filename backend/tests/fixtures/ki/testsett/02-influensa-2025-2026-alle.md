@@ -1,6 +1,9 @@
 # Utvalg 2: influensa, 2025/2026, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
 - Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
@@ -83,6 +86,6 @@ Kilde: MSIS-labdatabase og Referanselaboratoriet for influensa, Folkehelseinstit
 
 ## Svar
 
-Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Sesongen startet med 0,9 % i uke 40. Deretter var det oppgang nesten hver uke fram til uke 50. Andelen var høyest i uke 51, med 28,8 %. Etter uke 51 var det nedgang fram til uke 2.
+Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Sesongen startet med 0,9 % i uke 40. Deretter var det oppgang hver uke fram til uke 50. Andelen var høyest i uke 51, med 28,8 %. Etter uke 51 var det nedgang fram til uke 2.
 
 Fra uke 2 til uke 8 var andelen dels stabil, med noen små oppganger og nedganger. Fra uke 9 var det nedgang igjen. Fra uke 16 til uke 20 var andelen stabil. I uke 20 var den 0,8 %.

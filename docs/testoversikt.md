@@ -1,8 +1,8 @@
 # Testoversikt
 
-*Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker. Oppdatert igjen samme dag: «Les mer hos FHI» (story 3.9) og testsettet mot fasiten (story 7.2 og 7.3). Oppdatert 3. desember 2026: story 5.2 del 1 (varselet, forklaringen under grafen, kolonnerekkefølgen, rullehintet og 200 % tekst). Oppdatert 7. desember 2026: story 5.3 (telefon: faner, nøkkeltall, R6, toppuka i grafen, kort tabell, «Du ser nå» og lenken til telefonen). Oppdatert samme dag: mal 2 (story 8.1 og 8.2).*
+*Laget 26. november 2026 fra `backend/tests/` på `main` (commit `ac6c5ee`). Oppdatert 1. desember 2026: testene for begrepet «Test og positiv prøve» og «Andel positive», og regelen i prompten om ikke å summere testede over flere uker. Oppdatert igjen samme dag: «Les mer hos FHI» (story 3.9) og testsettet mot fasiten (story 7.2 og 7.3). Oppdatert 3. desember 2026: story 5.2 del 1 (varselet, forklaringen under grafen, kolonnerekkefølgen, rullehintet og 200 % tekst). Oppdatert 7. desember 2026: story 5.3 (telefon: faner, nøkkeltall, R6, toppuka i grafen, kort tabell, «Du ser nå» og lenken til telefonen). Oppdatert samme dag: mal 2 (story 8.1 og 8.2). Oppdatert 12. desember 2026: KI-forklaringene laget på nytt med Haiku (SM-4).*
 
-Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 697 testfunksjoner i 37 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
+Oversikten har én linje per testfunksjon, gruppert etter modulen i appen som testes. Det er 702 testfunksjoner i 38 filer. En parametrisert test (`@pytest.mark.parametrize`) står som én linje, selv om pytest kjører den flere ganger.
 
 **Merking:**
 
@@ -775,6 +775,14 @@ Story 8.1 og 8.2. Tallene sammenlignes med Irenes fasit for RSV 2025/2026 og 202
 - `test_rsv_svaret_sier_hvilke_grupper_varselet_gjelder`: Svaret for RSV nevner gruppene varselet gjelder.
 - `test_promptfila_har_reglene_fra_mal_1_og_tre_egne`: Prompten for mal 3 har reglene fra mal 1 og de tre reglene for mal 3.
 - `test_tjenesten_lager_samme_prompt_som_skriptet`: `Tjeneste` lager samme prompt som skriptet, og andre gang brukes den lagrede forklaringen.
+
+### KI-forklaringene laget med Haiku – `test_ki_haiku.py`
+
+- ◦ `test_femten_forklaringer_en_per_opus_forklaring`: Det finnes 15 Haiku-svar, ett for hver lagret Opus-forklaring, og hvert peker på en prompt som finnes.
+- ◦ `test_fila_sier_modell_dato_og_at_den_ikke_er_rettet`: Hver fil sier at svaret er fra Haiku som egen agent, ikke et API-kall, datoen, og at det ikke er rettet.
+- ◦ `test_svaret_er_skrevet_og_på_høyst_120_ord`: Hvert svar er skrevet og har høyst 120 ord.
+- ◦ `test_hvert_tall_i_svaret_står_i_prompten`: Hvert tall i svaret står i prompten (K1).
+- ◦ `test_opus_svarene_er_merket_ikke_gyldige`: Opus-svarene i `testsett/`, `mal2/` og `mal3/` er merket «laget i samtale, ikke gyldig».
 
 ### Stil og tilgjengelighet – `test_stil.py`
 

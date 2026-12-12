@@ -146,3 +146,4 @@
 - [ ] 2026-12-12 [sm4-haiku-og-liste-12-des](943-2026-12-12-12-52-30-sm4-haiku-og-liste-12-des.md) — #77: skjermbilde av forsiden og mal 3 i README
 - [ ] 2026-12-12 [sm4-haiku-og-liste-12-des](943-2026-12-12-12-52-30-sm4-haiku-og-liste-12-des.md) — Irene: legge regnearkene for fasiten til mal 3 i fasit-inn/
 - [ ] 2026-12-12 [sm4-haiku-og-liste-12-des](943-2026-12-12-12-52-30-sm4-haiku-og-liste-12-des.md) — #105 oppdateres sist, når alt annet er merget
+- [ ] 2026-12-12 [sm4-haiku-og-liste-12-des](943-2026-12-12-12-52-30-sm4-haiku-og-liste-12-des.md) — eventuell ny runde fordi regel 3 ikke var nok (funn 1–3 i sm4-ny-runde.md), ikke gjort

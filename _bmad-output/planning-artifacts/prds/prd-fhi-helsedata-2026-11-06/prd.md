@@ -705,7 +705,7 @@ Mal 2 ble flyttet fra strekkmål til v1, og mal 3 ble lagt til i v1, 7. desember
 
 Innholdet i mal 3 ble bestemt 8. desember 2026 etter Irenes beslutning (FR-33, FR-34): samlet andel per aldersgruppe for de 4 siste ukene med tall, stående søyler med andelen over hver søyle, R1–R6 per gruppe der de kan regnes ut, og lenken «Se aldersgruppene» på forsiden. Mal 3 henter tallene som seks utvalg, ett per aldersgruppe, slik mal 2 henter to sesonger som to utvalg, så arkitekturen er uendret.
 
-Mal 2 bygges etter story 5.3 og bruker fanene, nøkkeltallene, toppuka og R6 derfra (Irenes beslutning 7. desember 2026). KI-forklaringen for mal 2 har fire egne regler og en egen promptfil, slik at prompten for mal 1 er uendret. *Endret 12. desember 2026: Irenes beslutning etter SM-4.* Etter vurderingen i SM-4 fikk alle tre promptene, også mal 1, de fem reglene i FR-21 og FR-23, og de lagrede forklaringene ble laget på nytt med Haiku.
+Mal 2 bygges etter story 5.3 og bruker fanene, nøkkeltallene, toppuka og R6 derfra (Irenes beslutning 7. desember 2026). KI-forklaringen for mal 2 har fire egne regler og en egen promptfil. *Endret 12. desember 2026: Irenes beslutning etter SM-4.* Etter vurderingen i SM-4 fikk alle tre promptene, også mal 1, de fem reglene i FR-21 og FR-23, og de lagrede forklaringene ble laget på nytt med Haiku.
 
 FR-29–FR-32 ble lagt til 7. desember 2026 etter Irenes beslutning, i story 5.3 (brukeropplevelse på telefon). Telefonen ble prioritert foran mal 2. FR-32 bygger på funn 1 fra brukertesten (løsning B og C i `docs/brukertest-forslag.md`).
 

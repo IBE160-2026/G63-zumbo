@@ -54,6 +54,19 @@ Endring 1, 2 og 4 står i den felles lista «Regler», som er lik i alle tre pro
 
 Mal 3 viser én samlet andel per aldersgruppe for de 4 siste ukene med tall, ikke utvikling uke for uke. Det finnes derfor ingen «uka før» å regne oppgang, nedgang eller stabil fra. Regelen ville bare gitt tekst om bevegelse som ikke vises på siden. Irene godkjente 12. desember 2026 at endring 3 utelates for mal 3. Det står i FR-21 og FR-33 i PRD-en.
 
+## Funn etter vurdering av Haiku-svarene
+
+*Irenes beslutning 12. desember 2026 (natt): Funnene godtas som de er. Det blir ingen ny runde, og verken prompten eller Haiku-svarene endres.*
+
+1. **Tekst 2 (mal 1, influensa 2025/2026):** «Andelen gikk opp fra uke 40 til uke 50» bryter regel 3. Uke 42 var stabil: 1,6 % til 2,0 %, altså 0,4 prosentpoeng. Opus-teksten har samme feil.
+2. **Tekst 3 (mal 1, influensa 0–4 år):** «Fra uke 14 til uke 20 var andelen stabil». Uke 16 var oppgang: 1,2 % til 1,9 %, altså 0,7 prosentpoeng. Det bryter regel 3.
+3. **Tekst 9 (mal 1, SARS-CoV-2 2025/2026):** «Fra uke 14 og ut perioden var andelen stabil». Uke 14 gikk ned: 1,5 % til 1,0 %, altså 0,5 prosentpoeng, og det er ikke under 0,5. Det bryter regel 3.
+4. **Tekst 8:** «Andelen var stabil i de første ukene» skjuler nedgangen i uke 42, fra 7,6 % til 6,6 %. Det vurderes som uklart, ikke som brudd.
+5. **Ordvalget:** Haiku bruker «gikk opp», «gikk ned» og «steg» i stedet for oppgang og nedgang i flere tekster, blant annet 2, 3, 5, 8, 9, 10 og 13. Dette registreres som et funn om regel 3.
+6. **Tekst 10** nevner ikke SARS-CoV-2 som navn. Det registreres.
+
+Prompten for mal 1 ble endret i denne runden. Funn 1–3 viser at regel 3 ikke var nok. Dette er grunnlaget for en eventuell ny runde, og den er ikke gjort.
+
 ## Forklaringene side om side
 
 Nummereringen 1–13 er den samme som i vurderingen. 14 og 15 er mal 3, som ikke var med i vurderingen. Første runde står under hver tabell.

@@ -127,16 +127,22 @@
 - [x] 2026-12-08 [skjermbilder-readme-status](947-2026-12-08-15-12-33-skjermbilder-readme-status.md) — Trekanten for toppuka er halvveis kuttet når toppuka er første eller siste uke i grafen (løst 2026-12-08)
 - [ ] 2026-12-08 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — Irene: godkjenne PRD-diffen for mal 3; ved commit slås SM-4 sammen med setningene fra #89
 - [ ] 2026-12-08 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — Kommentaren i #89 viser til docs/sm4-vurdering.md, som ikke finnes i repoet
-- [ ] 2026-12-08 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — sprint-status: 7-4 står som review selv om #89 er merget
+- [x] 2026-12-08 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — sprint-status: 7-4 står som review selv om #89 er merget (løst 2026-12-12)
 - [ ] 2026-12-08 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — Mappetreet i arkitekturen mangler mal 2 (/sammenlign, sammenlign.html, _deler.html, nye skript)
 - [ ] 2026-12-08 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — Med 200 % tekst berører sesongnavnene i grafen for mal 2 linjene
 - [ ] 2026-12-10 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — Irene: se gjennom PR #103, merkingen av kommentarene (ikke merget)
-- [ ] 2026-12-10 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — `logg-8-des-kveld` er pushet, men har ingen PR, så loggen for 8.12 kveld er ikke i main
+- [x] 2026-12-10 [pr-kommentarer](946-2026-12-08-23-17-07-pr-kommentarer.md) — `logg-8-des-kveld` er pushet, men har ingen PR, så loggen for 8.12 kveld er ikke i main (løst 2026-12-12)
 - [x] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Irene: legge sm4-vurdering.md i rotmappen; SM-4 ny runde er ikke gjort (løst 2026-12-10, PR #106)
-- [ ] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Irene: sette 7-4 til done i sprint-status (#89 er merget)?
-- [ ] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Irene: fjerne worktreene story-8-mal3 og prd-mal3 (#102 er merget)?
-- [ ] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Irene: PR for logg-8-des-kveld, så loggene kommer inn i main?
+- [x] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Irene: sette 7-4 til done i sprint-status (#89 er merget)? (løst 2026-12-12)
+- [x] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Irene: fjerne worktreene story-8-mal3 og prd-mal3 (#102 er merget)? (løst 2026-12-12)
+- [x] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Irene: PR for logg-8-des-kveld, så loggene kommer inn i main? (løst 2026-12-12)
 - [ ] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — README har ikke noe skjermbilde
-- [ ] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Mal.tittel brukes ikke lenger i appen etter #78
-- [ ] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Irene: vurdere de nye KI-forklaringene i #106
-- [ ] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Irene: føre de nye promptreglene inn i FR-21 og FR-23?
+- [x] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Mal.tittel brukes ikke lenger i appen etter #78 (Irene: Mal.tittel står, løst 2026-12-12)
+- [x] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Irene: vurdere de nye KI-forklaringene i #106 (erstattet av Haiku-svarene, løst 2026-12-12)
+- [x] 2026-12-10 [liste-10-des](944-2026-12-10-13-05-00-liste-10-des.md) — Irene: føre de nye promptreglene inn i FR-21 og FR-23? (løst 2026-12-12)
+- [ ] 2026-12-12 [sm4-haiku-og-liste-12-des](943-2026-12-12-12-52-30-sm4-haiku-og-liste-12-des.md) — Irene: vurdere de 15 Haiku-svarene i #106
+- [ ] 2026-12-12 [sm4-haiku-og-liste-12-des](943-2026-12-12-12-52-30-sm4-haiku-og-liste-12-des.md) — Haiku-svarene er laget med agent i Claude Code, ikke via API-et; bare en ekte kjøring med nøkkel prøver promptene slik sensor gjør
+- [ ] 2026-12-12 [sm4-haiku-og-liste-12-des](943-2026-12-12-12-52-30-sm4-haiku-og-liste-12-des.md) — Ny PR: mappetreet i arkitekturen med mal 2 og mal 3
+- [ ] 2026-12-12 [sm4-haiku-og-liste-12-des](943-2026-12-12-12-52-30-sm4-haiku-og-liste-12-des.md) — #77: skjermbilde av forsiden og mal 3 i README
+- [ ] 2026-12-12 [sm4-haiku-og-liste-12-des](943-2026-12-12-12-52-30-sm4-haiku-og-liste-12-des.md) — Irene: legge regnearkene for fasiten til mal 3 i fasit-inn/
+- [ ] 2026-12-12 [sm4-haiku-og-liste-12-des](943-2026-12-12-12-52-30-sm4-haiku-og-liste-12-des.md) — #105 oppdateres sist, når alt annet er merget

@@ -1,7 +1,10 @@
 # Utvalg 1: influensa, 2024/2025, alle
 
 - Modell: Claude Opus 5.5 (claude-opus-5-5) i Claude Code, via abonnementet
-- Dato: 1. desember 2026
+- Gyldighet: Laget i samtale, ikke gyldig. Svaret ble skrevet i samme samtale som Irenes vurdering,
+  så det er ikke en ren kjøring av prompten. Se `docs/sm4-ny-runde.md` (Irenes
+  beslutning 12. desember 2026).
+- Dato: 10. desember 2026
 - Prompten er laget med `scripts/lag_ki_prompter.py`.
 
 ## Prompt
@@ -15,9 +18,10 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 
 - Skriv på norsk bokmål.
 - Skriv høyst 120 ord.
-- Bruk enkle ord og korte setninger.
+- Bruk enkle ord og korte setninger, med høyst to tall i hver setning, så teksten er lett å følge.
 - Skriv vanlig tekst i ett eller to avsnitt, uten overskrifter, punktlister eller tabeller.
-- Fortell hva tallene viser: om andelen positive går opp, ned eller holder seg jevn gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Fortell hva tallene viser: hvor det er oppgang, nedgang eller stabilt gjennom perioden, og hvilke uker som har høyest og lavest andel.
+- Ikke kall andelen «lav», «svært lav» eller «høy». Beskriv heller bevegelsen med ordene oppgang, nedgang eller stabil. Stabil betyr at andelen endret seg mindre enn 0,5 prosentpoeng fra uka før. Ikke skriv tallet for endringen.
 
 ## Regler
 
@@ -30,7 +34,8 @@ Du skriver en kort forklaring av tall fra Folkehelseinstituttet (FHI) til en per
 - Tester er personer som ble testet den uka. Ikke skriv at et antall personer var syke.
 - Ikke legg sammen testede over flere uker og kall summen et antall personer. Samme person kan telles i flere uker.
 - Ikke nevn når tallene ble hentet. Det står ved siden av forklaringen.
-- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord.
+- Hvis det står regelutslag under, skal forklaringen si at tallene er usikre, og hvorfor, med enkle ord. Ikke skriv «vær forsiktig». Skriv for eksempel «Tallene er usikre fordi …».
+- Er en andel 0,0 %, men det finnes positive prøver, skriv det nøyaktige antallet positive. Skriv «ingen påvist» bare når det er 0 positive.
 
 ## Dataene
 
@@ -81,6 +86,6 @@ Kilde: MSIS-labdatabase og Referanselaboratoriet for influensa, Folkehelseinstit
 
 ## Svar
 
-Tallene viser andel positive for influensa i sesongen 2024/2025 for alle aldersgrupper. Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Andelen var lavest i uke 40, med 0,4 %. Den gikk opp nesten hver uke gjennom høsten og vinteren og var høyest i uke 8, med 34,6 %. Etter det gikk den ned igjen, til 2,6 % i uke 20.
+Andel positive betyr hvor mange prosent av de testede som hadde en positiv prøve. Sesongen startet med 0,4 % i uke 40. Fra uke 47 var det oppgang nesten hver uke. Andelen var høyest i uke 8, med 34,6 %. Etter uke 8 var det nedgang fram til uke 18. I uke 18 og 19 var andelen den samme. I uke 20 var den 2,6 %.
 
-Vær forsiktig når du sammenligner ukene. Fra 1. mars 2025 er alle norske laboratorier med i tallene, så tallene før og etter den datoen kan ikke sammenlignes direkte.
+Tallene er usikre fordi perioden går over 1. mars 2025. Fra da av er alle norske laboratorier med i tallene. Derfor kan tallene før og etter ikke sammenlignes direkte.

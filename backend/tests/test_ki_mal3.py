@@ -55,7 +55,7 @@ def test_to_forklaringer() -> None:
 def test_fila_har_modell_og_dato(nr: int) -> None:
     tekst = SKRIPT.fil(nr).read_text(encoding="utf-8")
     assert f"- Modell: {MODELL} i Claude Code, via abonnementet" in tekst
-    assert "- Dato: 8. desember 2026" in tekst
+    assert "- Dato: 10. desember 2026" in tekst
 
 
 @pytest.mark.parametrize("nr", NUMRE)

@@ -41,4 +41,4 @@ Fila er fasiten for den lagrede KI-forklaringen for influensa i mal 2 (`backend/
 
 ## Mal 3, aldersgrupper
 
-- Mal 3: aldersgrupper-2026-12-03.xlsx fra statistikk.fhi.no (Statistikk per sykdomstilfelle, Non-Sentinel, sist oppdatert 3.12.2026, uke 45–48 i 2026/2027). Utregningene står fra rad 55 i hvert ark. Formlene er laget med hjelp fra Claude. Alle 18 aldersgrupper og nøkkeltallene stemmer med appen.
+- Mal 3: aldersgrupper-2026-12-03.xlsx fra statistikk.fhi.no (Statistikk per sykdomstilfelle, Non-Sentinel, sist oppdatert 3.12.2026, uke 45–48 i 2026/2027). Utregningene står fra rad 55 i hvert ark. Jeg fikk hjelp fra Claude til formlene, og jeg regnet ut og dobbeltsjekket resultatene selv. Alle 18 aldersgrupper og nøkkeltallene stemmer med appen.

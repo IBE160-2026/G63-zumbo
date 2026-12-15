@@ -148,4 +148,4 @@
 - [ ] 2026-12-12 [sm4-haiku-og-liste-12-des](943-2026-12-12-12-52-30-sm4-haiku-og-liste-12-des.md) — #105 oppdateres sist, når alt annet er merget
 - [ ] 2026-12-12 [sm4-haiku-og-liste-12-des](943-2026-12-12-12-52-30-sm4-haiku-og-liste-12-des.md) — eventuell ny runde fordi regel 3 ikke var nok (funn 1–3 i sm4-ny-runde.md), ikke gjort
 - [ ] 2026-12-13 [sm4-haiku-og-liste-12-des](943-2026-12-12-12-52-30-sm4-haiku-og-liste-12-des.md) — Irene går gjennom teksten i #106 og retter sammenblandingen av rundene
-- [ ] 2026-12-15 [fasit-mal3-hjelp](939-2026-12-15-12-39-31-fasit-mal3-hjelp.md) — PR #112 (tydeligere at Claude bare hjalp med formlene) venter på godkjenning før merge
+- [x] 2026-12-15 [fasit-mal3-hjelp](939-2026-12-15-12-39-31-fasit-mal3-hjelp.md) — PR #112 (tydeligere at Claude bare hjalp med formlene) venter på godkjenning før merge (løst 2026-12-15)

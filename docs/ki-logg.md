@@ -1,6 +1,6 @@
 # KI-logg
 
-*Alle sessionen så langt gjennomgått 7. desember fylt inn der hvor det har vært mangler eller endret formatering. Der jeg ikke husket detaljene, ba jeg chatten om stikkord ut fra commits, PR-er og sesjonsloggene. Teksten og vurderingene har ikke blitt lagret inn i mappen før nå på enkelte steder.*
+*Alle sessionen så langt gjennomgått 7. desember fylt inn der hvor det har vært mangler eller endret formatering. Der jeg ikke husket detaljene, ba jeg chatten om stikkord ut fra commits, PR-er og sesjonsloggene. Teksten og vurderingene har ikke blitt lagret inn i mappen før nå på enkelte steder. Session 11–19 ble skrevet 15. desember på samme måte.*
 
 ## Slik jobbet jeg
 Jeg brukte to KI-verktøy med ulike roller. Jeg bestemte hva appen skulle gjøre og hvorfor. Claude i chat hjalp meg å planlegge og foreslo hvordan det kunne gjøres. Claude Code skrev koden og testene. Jeg kontrollerte resultatet mot FHIs egne tall, mot fasiten jeg regnet ut selv, i nettleseren og med testpersoner.
@@ -126,5 +126,122 @@ Jeg kan ikke lese all koden linje for linje. Derfor ba jeg KI-en gå gjennom kod
 **Jeg kontrollerte:** rettet en unøyaktig påstand fra chatten om hva jeg ba om
 
 **Min vurdering:** Det gikk greit å skrive loggen i ettertid. Der jeg ikke husket detaljene, ba jeg chatten om stikkord. Det var viktig for meg at rollene kom fram, fordi det til tider kunne se ut som om chatten tok alle avgjørelsene. Hvis jeg skulle startet på nytt, ville jeg vært tydeligere på rollefordelingen og mer bevisst på den fra begynnelsen.
+
+---
+
+### Session 11 – Telefonen først og tre maler
+*Dato: 7. desember 2026, ettermiddag*
+
+**Jeg bestemte eller ba om:** at appen skulle ha tre maler, alle med KI-forklaring, og at mal 3 skulle vise aldersgruppene. At telefonen skulle komme før mal 2. Jeg svarte også på spørsmålene før byggingen: endringen vises som nøytrale tall, toppuka velges blant alle ukene og får varsel (R6) når den er usikker, og en lenke i stedet for QR-kode.
+
+**KI foreslo eller gjorde:** Claude Code oppdaterte PRD, epics og arkitektur og bygget telefonstoryen: faner, «Du ser nå», teksten ved knappen, nøkkeltall, markert toppuke og R6. Kodegjennomgangen fant to viktige og syv små feil, som ble rettet.
+
+**Jeg kontrollerte:** sjekket løsningen på min egen telefon og noen utvalg mot regnearket, blant annet at influensa 2025/2026 for alle aldre har høyeste andel 28,8 % i uke 51.
+
+**Min vurdering:** Jeg prioriterte telefonen fordi brukertesten viste at brukerne ikke så hvilket utvalg de så på. «Du ser nå» og teksten ved knappen skulle løse det.
+
+---
+
+### Session 12 – Mal 2
+*Dato: 7. desember 2026, kveld*
+
+**Jeg bestemte eller ba om:** å bygge mal 2 før mal 3. Jeg godkjente endringene i PRD-en med egne endringer: egen promptfil, egne grenser for «få uker» (influensa 10 %, RSV og SARS-CoV-2 tre uker), begge andelene i parentes og nøkkeltallet «Høyeste forrige sesong».
+
+**KI foreslo eller gjorde:** Claude Code bygget mal 2 og skrev to lagrede KI-forklaringer. Kodegjennomgangen fant åtte feil, og sju ble rettet. Én av dem var en feil som mal 2 hadde laget i mal 1.
+
+**Jeg kontrollerte:** at ingenting ble lagt utenfor arbeidsmappen, og endringene i PRD-en før byggingen startet.
+
+**Min vurdering:** Det var riktig å se PRD-endringene før koden ble skrevet. Da kunne jeg endre reglene før de ble bygget inn.
+
+---
+
+### Session 13 – Skjermbilder, README og første runde i SM-4
+*Dato: 8. desember 2026*
+
+**Jeg bestemte eller ba om:** skjermbilder i 375 px og med 200 % tekst, at README-en skulle følges ordrett fra en ny klone, oppdatert sprint-status og en telling av commits med Claude.
+
+**KI foreslo eller gjorde:** Claude Code tok skjermbildene og fulgte README-en. Den første runden med skjermbilder ga ikke 200 % tekst, og Claude Code oppdaget selv at bildene var like de vanlige.
+
+**Jeg kontrollerte:** vurderte de 13 første KI-forklaringene mot fem kriterier. 12 av 13 besto. Tekst 9 hadde for mange tall i én setning.
+
+**Min vurdering:** Skjermbildene viste feil jeg ikke ville sett ellers, for eksempel tekst som ble kuttet med stor skrift. Merknadene fra vurderingen av forklaringene ble til fem endringer i promptene.
+
+---
+
+### Session 14 – Kommentarer og merge etter min liste
+*Dato: 8. desember 2026, kveld*
+
+**Jeg bestemte eller ba om:** at Claude Code skulle følge lista mi over kommentarer og merge i rekkefølge, og stoppe og spørre ved konflikt om tall, regler, PRD eller arkitektur.
+
+**KI foreslo eller gjorde:** Claude Code la inn kommentarene mine merket med [Irene, via Claude Code] og merget ti pull requests. Ved en konflikt i PRD-en stoppet den og spurte.
+
+**Jeg kontrollerte:** valgte at begge sidene av konflikten i PRD-en skulle tas med. Det ble sjekket at uke 18 og 19 i 2025 er like hos FHI for alle tre virusene.
+
+**Min vurdering:** Stoppregelen virket. Claude Code tok ikke valget selv da det kom en konflikt i kravene.
+
+---
+
+### Session 15 – Mal 3
+*Dato: 8. desember 2026, natt*
+
+**Jeg bestemte eller ba om:** godkjente endringene i PRD-en for mal 3. At det ikke skulle lages en ny regel for uke 18 og 19, men at det skulle stå i beskrivelsen.
+
+**KI foreslo eller gjorde:** Claude Code bygget mal 3 med varsel per aldersgruppe, R6 for gruppa med høyest andel, testdata fra FHIs oppdatering 3. desember og to lagrede KI-forklaringer. Grafen ble rettet etter skjermbildene.
+
+**Jeg kontrollerte:** endringene i PRD-en før byggingen, og tallene i fasiten senere (se Session 16).
+
+**Min vurdering:** Mal 3 bygger direkte på funnet fra brukertesten. Alle seks aldersgruppene vises samtidig, slik at brukeren ikke trenger å bytte.
+
+---
+
+### Session 16 – Fasit for mal 3 og andre runde i SM-4
+*Dato: 10. desember 2026*
+
+**Jeg bestemte eller ba om:** en liste med seks punkter: merge av mal 3, en ny runde i SM-4, README, sprint-status, rydding og en innleveringssjekk. Jeg ville laste ned tallene til fasiten for mal 3 før FHI oppdaterte torsdag kl. 13.
+
+**KI foreslo eller gjorde:** Chatten ga meg formlene til fasiten for mal 3. Claude Code merget mal 3 og fulgte README-en fra en ny klone. I andre runde av SM-4 skrev Opus 15 nye forklaringer i samme samtale som vurderingen.
+
+**Jeg kontrollerte:** regnet ut fasiten for mal 3 i Excel. Alle 18 aldersgrupper og nøkkeltallene stemte med appen.
+
+**Min vurdering:** Fasiten for mal 3 ble regnet ut, men fila ble ikke lagret eller committet. Det som bare ligger lokalt, er ikke levert.
+
+---
+
+### Session 17 – SM-4 med Haiku
+*Dato: 12. desember 2026*
+
+**Jeg bestemte eller ba om:** at forklaringene fra andre runde skulle merkes som ugyldige, fordi de var skrevet med vurderingen som kontekst. At alle 15 skulle lages på nytt av en ren Haiku-agent og lagres uten retting. Om natten bestemte jeg å godta funnene uten en ny runde.
+
+**KI foreslo eller gjorde:** Claude Code laget de 15 forklaringene på nytt med Haiku, merket de gamle og rettet PRD-en. 1318 tester var grønne.
+
+**Jeg kontrollerte:** vurderte de 15 Haiku-svarene mot de fem reglene, og fant at tekst 2, 3 og 9 brøt regel 3 ved å sjekke hver uke mot dataene.
+
+**Min vurdering:** Den mekaniske sjekken fant ikke bruddene på regel 3. En test som bare sjekker form, gir falsk trygghet.
+
+---
+
+### Session 18 – Ferdig med koden
+*Dato: 13. desember 2026*
+
+**Jeg bestemte eller ba om:** at appen var ferdig. Jeg skrev vurderingen av Haiku-svarene inn i dokumentet for SM-4 og la inn kommentaren min før jeg merget.
+
+**KI foreslo eller gjorde:** Claude Code rettet beskrivelsen av pull requesten etter at jeg hadde godkjent det.
+
+**Jeg kontrollerte:** merget SM-4 etter at vurderingen og kommentaren var på plass.
+
+**Min vurdering:** Jeg ventet med merge til vurderingen sto i dokumentet, fordi SM-4 handlet om hvordan KI-forklaringene skulle vurderes.
+
+---
+
+### Session 19 – Innlevering
+*Dato: 15. desember 2026*
+
+**Jeg bestemte eller ba om:** å ta innleveringssjekken og kommentarsjekken ut av repoet, å merge README-en og loggene, å legge inn brukertest-resultatet, å lage fasiten for mal 3 på nytt og å merke de to umerkede kommentarene fra Claude Code. Jeg ba også om hjelp til å skrive ferdig refleksjonsrapporten.
+
+**KI foreslo eller gjorde:** Chatten sjekket pull requestene mot GitHub og fant at to kommentarer fortsatt var umerket. Den laget formlene til fasiten for mal 3 på nytt og sjekket at de ga de samme tallene som før. Den satte opp brukertest-resultatet som Markdown og formulerte deler av refleksjonsrapporten ut fra mine stikkord. Claude Code laget og merget pull requestene etter mine instruksjoner, med mine kommentarer.
+
+**Jeg kontrollerte:** godkjente hver kommentar og hver tekst før den ble lagt inn. Ba om å ta bort PR-numre og KI-preg i rapporten. Chatten tok selv feil om hva faglærer ba om i tilbakemeldingen, og rettet det.
+
+**Min vurdering:** Mye ble gjort i siste liten. Fasiten for mal 3 og den nyeste versjonen av refleksjonsnotatet fantes bare lokalt, og begge gikk tapt. Det viser at det som ikke er lagret og committet, ikke finnes.
 
 ---

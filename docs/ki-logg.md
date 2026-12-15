@@ -233,15 +233,4 @@ Jeg kan ikke lese all koden linje for linje. Derfor ba jeg KI-en gå gjennom kod
 
 ---
 
-### Session 19 – Innlevering
-*Dato: 15. desember 2026*
-
-**Jeg bestemte eller ba om:** å ta innleveringssjekken og kommentarsjekken ut av repoet, å merge README-en og loggene, å legge inn brukertest-resultatet, å lage fasiten for mal 3 på nytt og å merke de to umerkede kommentarene fra Claude Code. Jeg ba også om hjelp til å skrive ferdig refleksjonsrapporten.
-
-**KI foreslo eller gjorde:** Chatten sjekket pull requestene mot GitHub og fant at to kommentarer fortsatt var umerket. Den laget formlene til fasiten for mal 3 på nytt og sjekket at de ga de samme tallene som før. Den satte opp brukertest-resultatet som Markdown og formulerte deler av refleksjonsrapporten ut fra mine stikkord. Claude Code laget og merget pull requestene etter mine instruksjoner, med mine kommentarer.
-
-**Jeg kontrollerte:** godkjente hver kommentar og hver tekst før den ble lagt inn. Ba om å ta bort PR-numre og KI-preg i rapporten. Chatten tok selv feil om hva faglærer ba om i tilbakemeldingen, og rettet det.
-
-**Min vurdering:** Mye ble gjort i siste liten. Fasiten for mal 3 og den nyeste versjonen av refleksjonsnotatet fantes bare lokalt, og begge gikk tapt. Det viser at det som ikke er lagret og committet, ikke finnes.
-
 ---

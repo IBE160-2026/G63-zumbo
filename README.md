@@ -56,6 +56,7 @@ Tallene er ukentlige for hele landet fra uke 40 i 2024, fra vanlig klinisk praks
 - [Arkitektur](_bmad-output/planning-artifacts/architecture/architecture.md)
 - [Epics og stories](_bmad-output/planning-artifacts/epics.md). Story-numrene i denne README-en (for eksempel «story 4.3») viser hit.
 - [Sjekkliste](docs/sjekkliste.md) og [KI-logg](docs/ki-logg.md)
+- [Brukertest-manus](docs/brukertest-manus.md), [brukertest-resultat](docs/brukertest-resultat.md), [fasit](fasit-inn/skjema.md) og [SM-4](docs/sm4-ny-runde.md)
 
 ## Kom i gang
 
